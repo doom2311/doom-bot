@@ -116,6 +116,37 @@ def combo(P, parts):
     return out / float(len(ws))
 
 
+def tsmom_blend(P, lookbacks, step):
+    """Trend vote over several lookbacks: the share of `lookbacks` (days) with a positive
+    return sets how much of a coin to hold (0 to 1), sized by 1 / 30-day volatility,
+    re-checked every `step` days in slices. Long only."""
+    close = P["close"]
+    longest = max(lookbacks)
+    vote = sum((close / close.shift(L) - 1 > 0).astype(float) for L in lookbacks) / float(len(lookbacks))
+    inv = _inv_vol(P)
+    base = inv.where(engine._listed(P, longest) & inv.notna())
+    w = (vote * base).div(base.sum(axis=1).replace(0, np.nan), axis=0).fillna(0.0)
+    if step <= 1:
+        return w
+    parts = [engine._every(w.iloc[k:], step).reindex(w.index).fillna(0.0) for k in range(step)]
+    return sum(parts) / float(step)
+
+
+def donchian_hold(P, entry, exit):
+    """Turtle-style channel: buy when a coin closes at its highest close of `entry` days,
+    stay in until it closes at its lowest close of `exit` days. Sized by 1 / volatility,
+    the book grows with the number of coins in a trade. Long only."""
+    close = P["close"]
+    hi = close.rolling(entry, min_periods=entry).max()
+    lo = close.rolling(exit, min_periods=exit).min()
+    state = pd.DataFrame(np.nan, index=close.index, columns=close.columns)
+    state = state.mask(close >= hi, 1.0).mask((close <= lo) | close.isna(), 0.0)
+    pos = state.ffill().fillna(0.0)
+    inv = _inv_vol(P).where(engine._listed(P, entry))
+    raw = (pos * inv).fillna(0.0)
+    return raw.div(inv.sum(axis=1).replace(0, np.nan), axis=0).fillna(0.0)
+
+
 FAMILIES = {
     "weekday_only": weekday_only,
     "breakout_sma": breakout_sma,
@@ -125,5 +156,7 @@ FAMILIES = {
     "funding_filter": funding_filter,
     "rsi_pullback": rsi_pullback,
     "combo": combo,
+    "tsmom_blend": tsmom_blend,
+    "donchian_hold": donchian_hold,
 }
 engine.FAMILIES.update(FAMILIES)
