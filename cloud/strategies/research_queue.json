@@ -267,6 +267,52 @@
    },
    "hypothesis": "Momentum is strongest in assets near their 52-week high (anchoring: traders under-react near the high); a 20-day breakout far below the 1-year high is more likely a bounce.",
    "source": "George & Hwang (2004) The 52-Week High and Momentum Investing, JF 59(5)"
+  },
+  {
+   "name": "mb_ensemble_10_20_50",
+   "registered": "2026-12-15",
+   "challenges": "max_breakout",
+   "family": "combo",
+   "settings": {
+    "parts": [
+     [
+      "max_breakout",
+      {
+       "lookback": 10,
+       "variant": "max"
+      }
+     ],
+     [
+      "max_breakout",
+      {
+       "lookback": 20,
+       "variant": "max"
+      }
+     ],
+     [
+      "max_breakout",
+      {
+       "lookback": 50,
+       "variant": "max"
+      }
+     ]
+    ]
+   },
+   "hypothesis": "One lookback is a guess; averaging 10, 20 and 50-day breakouts (an ensemble, as in trend-following practice) smooths results and depends less on luck in one setting.",
+   "source": "Zarattini, Pagani, Barbon (2025) Catching Crypto Trends, SSRN working paper (Donchian ensemble); Clenow (2013) Following the Trend"
+  },
+  {
+   "name": "ts_btc_regime_200",
+   "registered": "2026-12-15",
+   "challenges": "tsmom_28_5",
+   "family": "regime_filter",
+   "settings": {
+    "base": "tsmom_28_5_sliced",
+    "base_settings": {},
+    "btc_sma": 200
+   },
+   "hypothesis": "The 28-day trend book loses in bear markets (negative in the last 365 days); holding it only while BTC is above its 200-day average (textbook setting) should cut those losses.",
+   "source": "Faber (2007) A Quantitative Approach to Tactical Asset Allocation, JWM"
   }
  ]
 }

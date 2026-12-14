@@ -204,6 +204,14 @@ def breakout_near_high(P, lookback, long_days, within):
     return w.where(close >= (1 - within) * top, 0.0)
 
 
+def regime_filter(P, base, base_settings, btc_sma):
+    """Any rule, but held only while BTC closes above its `btc_sma`-day average."""
+    w = engine.FAMILIES[base](P, **(base_settings or {}))
+    btc = P["close"]["BTC"]
+    on = btc > btc.rolling(btc_sma, min_periods=btc_sma).mean()
+    return w.where(on, 0.0, axis=0)
+
+
 FAMILIES = {
     "weekday_only": weekday_only,
     "breakout_sma": breakout_sma,
@@ -218,5 +226,6 @@ FAMILIES = {
     "regime_short": regime_short,
     "breakout_volume": breakout_volume,
     "breakout_near_high": breakout_near_high,
+    "regime_filter": regime_filter,
 }
 engine.FAMILIES.update(FAMILIES)

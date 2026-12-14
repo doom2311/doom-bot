@@ -33,3 +33,13 @@ One entry per research cycle (times in IST). History tests only, fake money. A N
 - **Data note:** Hyperliquid history has prices but zero volume before each coin started trading there (55 to 691 days per coin); those prices match the market, so they stay in for signals, and the volume filter keeps plain breakouts on those days.
 - **New paper challengers:** none. A `volume` column was added to the price panel (no change to the paper books' rules).
 - Self-tests: all passed (48 checks).
+
+## 2026-12-15 3:08 AM IST (cycle 4)
+
+- **Learned so far:** filters on what to hold beat changes to how to exit or trade direction. The 28-day trend book is weakest (Sharpe 0.90, negative in the last 365 days), so this cycle aims one idea at it.
+- **Ideas added (2):**
+  - `mb_ensemble_10_20_50`: average of 10, 20 and 50-day breakout books (Zarattini, Pagani & Barbon 2025; Clenow 2013). Sharpe 1.44 vs 1.30; older days 1.79 vs 1.62; last 365 days 0.90 vs 0.86; worst drop -8.2 % vs -7.9 %; p = 0.10. **Not kept:** better on every split but the gap could still be luck (needs p < 0.05). Closest idea so far.
+  - `ts_btc_regime_200`: hold the 28-day trend book only while BTC is above its 200-day average (Faber 2007). Sharpe 1.36 vs 0.90; older days 1.54 vs 1.32; last 365 days 0.81 vs -0.13; worst drop -11.4 % vs -13.0 %; p = 0.30. **Not kept:** better on every split, but the gap could be luck.
+- **Pattern:** a BTC regime filter has now improved both books (1.69 vs 1.30 on breakouts, 1.36 vs 0.90 on trend), each time short of the luck bar. One test that each pass alone can't prove; three in a row pointing the same way is worth one combined, pre-registered test next cycle rather than another single filter.
+- **New paper challengers:** none.
+- Self-tests: all passed (50 checks).
