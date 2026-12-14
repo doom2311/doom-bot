@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Doom Bot 2.0</title>
+<link rel="stylesheet" href="/doom.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <h1>Doom Bot <span id="ver">2.0</span></h1>
+    <p class="promise">Paper money only. No real orders are ever sent.</p>
+  </div>
+  <div class="pulse" aria-live="polite">
+    <span class="dot" id="dot"></span>
+    <span id="fresh">Connecting…</span>
+  </div>
+</header>
+
+<main>
+  <section id="positions" aria-labelledby="h-pos">
+    <div class="head">
+      <h2 id="h-pos">Open positions</h2>
+      <p class="total" id="pos-total"></p>
+    </div>
+    <p class="explain">Fake money, live prices. Profit or loss is counted from the entry price shown.</p>
+    <div id="pos-body"><p class="empty">Loading…</p></div>
+  </section>
+
+  <section id="signals" aria-labelledby="h-sig">
+    <div class="head">
+      <h2 id="h-sig">Signal strength</h2>
+      <p class="meta" id="sig-day"></p>
+    </div>
+    <p class="explain">Six trend checks per coin, at the last daily close: is the price higher than 7, 14, 28, 56
+      and 112 days ago, and is it at a 20-day high? Green cells are the checks that say up.
+      <strong>This is how much the checks agree, not a chance of winning.</strong></p>
+    <div id="sig-head"></div>
+    <div id="sig-body"><p class="empty">Loading…</p></div>
+    <div class="notes" id="sig-notes"></div>
+  </section>
+
+  <section id="news" aria-labelledby="h-news">
+    <div class="head">
+      <h2 id="h-news">Big US news coming</h2>
+      <p class="meta" id="news-meta"></p>
+    </div>
+    <p class="explain">Inflation (CPI), Fed decisions and the US jobs report often move BTC hard. Below: how big
+      BTC's moves were after past events of the same kind, resized to this week's jumpiness.
+      <strong>The size is the useful part; the direction is usually a coin flip.</strong></p>
+    <div id="news-body"><p class="empty">Loading…</p></div>
+  </section>
+
+  <section id="accounts" aria-labelledby="h-acc">
+    <div class="head"><h2 id="h-acc">Paper tests so far</h2></div>
+    <p class="explain">Each test started with its own fake money. Judge them after 4 to 8 weeks, not days.</p>
+    <div id="acc-body"><p class="empty">Loading…</p></div>
+  </section>
+
+  <section id="autotest" aria-labelledby="h-auto">
+    <div class="head">
+      <h2 id="h-auto">Automatic testing</h2>
+      <button type="button" id="run-now">Run tests now</button>
+    </div>
+    <p class="explain">While this window is open, the bot re-tests itself once a day after the daily candle closes
+      (about 6:10 AM in India). Once a week it re-runs the full research. You don't need to run anything.</p>
+    <p class="msg" id="run-msg" role="status"></p>
+    <div id="auto-body"><p class="empty">Loading…</p></div>
+  </section>
+
+  <section id="feeds" aria-labelledby="h-feeds">
+    <div class="head"><h2 id="h-feeds">Data feeds</h2></div>
+    <ul id="feed-body" class="feeds"></ul>
+    <details class="log">
+      <summary>Show the log</summary>
+      <pre id="log-body"></pre>
+    </details>
+  </section>
+</main>
+
+<script src="/doom.js"></script>
+</body>
+</html>

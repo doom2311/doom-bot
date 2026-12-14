@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Doom Bot</title>
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<header>
+  <div class="brand"><span id="botname">Doom Bot</span><span class="tag">PAPER ONLY · no orders · no exchange key</span></div>
+  <div class="ticker">
+    <span id="sym">BTC</span>
+    <span id="price">--</span>
+    <span id="change" class="muted"></span>
+    <span class="feed"><span id="dot" class="dot"></span><span id="feed">connecting...</span></span>
+  </div>
+  <div id="regime" class="muted">regime: loading...</div>
+</header>
+
+<div class="layout">
+<aside id="agents">
+  <h2>Agents <span id="agentsupd" class="muted small"></span></h2>
+  <p class="muted small">They filter and size trades. They never open a trade by themselves.</p>
+  <div id="agentlist"></div>
+</aside>
+<main>
+  <section class="card controls">
+    <div class="row">
+      <button id="btn-start" class="primary">Start paper trading</button>
+      <button id="btn-stop">Stop</button>
+      <label class="check">Mode
+        <select id="mode" class="modesel">
+          <option value="forward">3-coin forward tests 1.2, 1.5 and 1.7 (funding, trendline at 1/2/3%): BTC + ETH + SOL, frozen rules (UNPROVEN, fake money)</option>
+          <option value="btc_unproven">BTC only: best strategy even though it didn't pass (UNPROVEN, fake money)</option>
+          <option value="btc">BTC only: only a strategy that passed every check</option>
+        </select>
+      </label>
+    </div>
+    <div class="row">
+      <button id="btn-test">Run full test</button>
+      <button id="btn-learn">Run today's learning</button>
+      <span id="job" class="muted"></span>
+    </div>
+    <div id="msg" class="msg"></div>
+  </section>
+
+  <section class="card wide">
+    <div class="cardhead">
+      <h2>Zones <span id="zinfo" class="muted small"></span></h2>
+      <div class="row tight">
+        <div class="seg" id="zcoin"><button data-v="BTC" class="on">BTC</button><button data-v="ETH">ETH</button><button data-v="SOL">SOL</button></div>
+        <div class="seg" id="ztf"><button data-v="4H" class="on">4H</button><button data-v="15m">15m</button></div>
+        <button id="zonoff">Zones: on</button>
+      </div>
+    </div>
+    <div class="row tight">
+      <button id="zdem">Draw demand (green)</button>
+      <button id="zsup">Draw supply (red)</button>
+      <button id="zdel" disabled>Delete selected zone</button>
+      <span id="zhint" class="muted small">Drag a zone's top or bottom edge to move it. Click a zone to select it.</span>
+    </div>
+    <div id="zwrap" class="zwrap"><div id="zchart" class="chart"></div><div id="zlayer" class="zlayer"></div></div>
+    <p class="muted small">Green = demand (the bot looks for a long there), red = supply (a short). Dashed = your own
+      zone or one you edited. Every change is saved with its time and used only from then on by the "yours" paper
+      tests. A deleted zone never comes back. Zones off = no new zone trades in the "yours" tests.</p>
+    <div class="tablewrap"><table id="zlog"></table></div>
+  </section>
+
+  <section class="card wide">
+    <h2>1.9 research: tests fixed before running</h2>
+    <p class="muted small">Out-of-sample results from research_1_9.py, after costs. "Last 12 months" was never used for
+      tuning. "%/mo at 20%" puts every row at the same risk so they compare fairly.</p>
+    <p id="v19checks" class="small"></p>
+    <div class="tablewrap"><table id="v19research"></table></div>
+    <h2 class="sub">Monte Carlo: 10,000 made-up years from real results</h2>
+    <p class="muted small">Sizes are yearly volatility. ✓ = the largest size where a 30% drop happens in under 5% of years.</p>
+    <div class="tablewrap"><table id="v19mc"></table></div>
+    <h2 class="sub">Profit ladder: what more profit costs</h2>
+    <p class="muted small">Same edges, bigger size. Typical month and year, and the drop that comes with it.
+      ← = the largest size where a 30% drop stays under 5% even if the edge is only half as good.</p>
+    <div class="tablewrap"><table id="v19ladder"></table></div>
+    <h2 class="sub">1.9 paper test (fake money, $1,000 each)</h2>
+    <div class="tablewrap"><table id="v19paper"></table></div>
+    <p id="v19mf" class="muted small"></p>
+    <h2 class="sub">Order book (Crypto.com, recorded every minute while app.py runs)</h2>
+    <p class="muted small">Lean: +1 only buyers waiting, -1 only sellers, within 0.5% of the price. Flow: bought minus
+      sold in the last 5 minutes. This is Crypto.com's book, not Lighter's. It is being recorded so we can judge it in
+      a few weeks; it does not change any trade yet except in the separate paper test below.</p>
+    <div class="tablewrap"><table id="v19book"></table></div>
+    <h2 class="sub">Outside data feeds</h2>
+    <div class="tablewrap"><table id="v19feeds"></table></div>
+    <p id="v19bookf" class="small"></p>
+  </section>
+
+  <section class="card wide">
+    <h2>1.8 research: new strategies <span id="live" class="muted small"></span></h2>
+    <p class="muted small">Out-of-sample results from research_1_8.py, at a 20% yearly volatility target, after costs.
+      "Last 12 months" was never used for tuning. An edge must pass every test including that one.</p>
+    <div class="tablewrap"><table id="v18research"></table></div>
+    <h2 class="sub">Monte Carlo: 10,000 made-up years from real results</h2>
+    <p class="muted small">✓ = the largest size where a 30% drop happens in under 5% of years.</p>
+    <div class="tablewrap"><table id="v18mc"></table></div>
+    <h2 class="sub">1.8 paper test (fake money)</h2>
+    <div id="v18paper"></div>
+    <p id="speed" class="muted small"></p>
+  </section>
+
+  <section class="card wide">
+    <h2>All paper tests (fake money) <span id="testsupd" class="muted small"></span></h2>
+    <p class="muted small">UNPROVEN. Read nothing into any of these before 30 days and 30 trades.</p>
+    <div class="tablewrap"><table id="fwdall"></table></div>
+    <h2 class="sub">Zone paper test</h2>
+    <div class="tablewrap"><table id="zonetests"></table></div>
+    <h2 class="sub">Latest zone-test trades</h2>
+    <div class="tablewrap"><table id="zonetrades"></table></div>
+  </section>
+
+  <section class="card wide">
+    <h2>Forward test 1.2: 3 coins, live Lighter prices, fake money <span id="fwdsince" class="muted"></span></h2>
+    <p class="muted small">UNPROVEN. These are the frozen rules from the 1.1 research (doom_mix_news, one third
+      of the money per coin, 1% risk per trade, cap 5x). They did not pass the checks on history (Sharpe 0.72,
+      needs 0.8). This test shows what they do on days nobody has seen. Read nothing into it before 30 days.</p>
+    <div class="grid four" id="fwdsum"></div>
+    <div id="fwdchart" class="chart small"></div>
+    <div id="fwdlegend" class="legend small"></div>
+    <div id="fwdempty" class="muted">Not started yet. Pick "3-coin forward test" above and press Start.</div>
+    <div class="tablewrap"><table id="fwdcoins"></table></div>
+    <h2 class="sub">Forward-test trades</h2>
+    <div class="tablewrap"><table id="fwdtrades"></table></div>
+  </section>
+
+  <section class="card wide">
+    <h2>Forward test 1.5: book profit at 2R, no time cap <span id="f15since" class="muted"></span></h2>
+    <p class="muted small">UNPROVEN. The only setting that passed in 1.4 (Sharpe 0.80, right on the line, after
+      479 settings tried): the same mix as 1.2, a 3 ATR stop that never moves, and about a third of the trade
+      closed when the price is twice the stop distance in our favour. Fund guard off, 1% risk, cap 5x.
+      It runs beside 1.2 with its own fake money. Read nothing into it before 30 days.</p>
+    <div class="grid four" id="f15sum"></div>
+    <div id="f15chart" class="chart small"></div>
+    <div id="f15legend" class="legend small"></div>
+    <div id="f15empty" class="muted">Not started yet. Run python forward_test.py --catch-up once, or press Start.</div>
+    <div class="tablewrap"><table id="f15coins"></table></div>
+    <h2 class="sub">Forward-test 1.5 trades</h2>
+    <div class="tablewrap"><table id="f15trades"></table></div>
+  </section>
+
+  <section class="card wide">
+    <div class="cardhead">
+      <h2>BTC live chart <span id="chartsrc" class="muted"></span></h2>
+      <div class="seg" id="res">
+        <button data-res="1m" class="on">1m</button><button data-res="5m">5m</button>
+        <button data-res="15m">15m</button><button data-res="1h">1h</button><button data-res="4h">4h</button>
+      </div>
+    </div>
+    <div id="chart" class="chart"></div>
+  </section>
+
+  <section class="card">
+    <h2>BTC paper account</h2>
+    <div id="state" class="pill">stopped</div>
+    <div class="grid" id="account"></div>
+  </section>
+
+  <section class="card">
+    <h2>Position</h2>
+    <div class="grid" id="position"><div class="muted">No open position.</div></div>
+  </section>
+
+  <section class="card wide">
+    <h2>Equity (paper)</h2>
+    <div id="equity" class="chart small"></div>
+    <div id="equity-empty" class="muted">No paper trading yet. Press Start.</div>
+  </section>
+
+  <section class="card wide">
+    <h2>Strategy test <span id="tested" class="muted"></span></h2>
+    <p id="verdict"></p>
+    <div class="tablewrap"><table id="strategies"></table></div>
+    <div id="mix"></div>
+    <div id="research"></div>
+  </section>
+
+  <section class="card">
+    <h2>Daily learning</h2>
+    <div id="champ"></div>
+    <ul id="learnlog" class="log small"></ul>
+  </section>
+
+  <section class="card">
+    <h2>Position sizing</h2>
+    <form id="settings">
+      <label>Method
+        <select name="sizing">
+          <option value="risk">risk per trade (recommended)</option>
+          <option value="vol">volatility target</option>
+          <option value="fixed">fixed leverage</option>
+        </select>
+      </label>
+      <label>Risk per trade, % of account <input name="risk_pct" type="number" step="0.1"></label>
+      <label>Leverage cap, x <input name="max_leverage" type="number" step="1"></label>
+      <label>Volatility target, %/year <input name="vol_target_pct" type="number" step="5"></label>
+      <label>Daily loss limit, % <input name="max_daily_loss_pct" type="number" step="0.5"></label>
+      <button type="submit" class="primary">Save settings</button>
+      <span id="setmsg" class="muted"></span>
+    </form>
+    <p class="muted small">The strategy's own rules stay frozen; only a daily-learning promotion changes them.</p>
+  </section>
+
+  <section class="card wide">
+    <h2>Trades</h2>
+    <div class="tablewrap"><table id="trades"></table></div>
+  </section>
+
+  <section class="card wide">
+    <h2>Log</h2>
+    <pre id="log" class="logbox"></pre>
+  </section>
+</main>
+</div>
+<footer class="muted small">Charts by <a href="https://www.tradingview.com/" target="_blank" rel="noopener">TradingView</a> Lightweight Charts. Prices: Lighter, with Binance as backup.</footer>
+
+<script src="/lightweight-charts.js"></script>
+<script src="/app.js"></script>
+<script src="/v17.js"></script>
+</body>
+</html>

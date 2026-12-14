@@ -1,0 +1,5 @@
+pandas
+numpy
+requests
+scikit-learn
+# torch einops huggingface_hub safetensors tqdm  (optional: only for archive/kronos_check.py, install yourself)
