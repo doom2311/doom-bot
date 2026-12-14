@@ -12,7 +12,7 @@ One entry per research cycle (times in IST). History tests only, fake money. A N
 - **Next:** stay with the breakout family; test pre-registered market-regime rules with textbook settings (not tuned to the near-misses), and a cross-check of breakouts on 4-hour bars if the data allows.
 - Self-tests: all passed (42 checks).
 
-## 2026-12-14 11:25 PM IST (cycle 2: shorting in a falling market)
+## 2026-12-14 11:19 PM IST (cycle 2: shorting in a falling market)
 
 - **Question:** can the bot short? The plain mirror (short every 20-day low, always) already lost: Sharpe 0.43 vs 1.30.
 - **Ideas added (2):** the long breakout book unchanged, plus shorts only while BTC is below its 200-day average (Faber 2007 regime filter; Moskowitz, Ooi & Pedersen 2012 trend shorts), same volatility target and costs.
