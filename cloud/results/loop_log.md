@@ -10,4 +10,4 @@ One entry per research cycle (times in IST). History tests only, fake money. A N
   - `mb_turtle_20_10`: Turtle channel, enter at 20-day high, exit at 10-day low (Faith 2007). Sharpe 0.81 vs 1.30, worst drop -17.0 % vs -7.9 %, p = 0.96. **Discarded:** holding until a 10-day low gives back too much; the daily "still at a high?" exit is better.
 - **New paper challengers:** none.
 - **Next:** stay with the breakout family; test pre-registered market-regime rules with textbook settings (not tuned to the near-misses), and a cross-check of breakouts on 4-hour bars if the data allows.
-- Self-tests: all passed (41 checks).
+- Self-tests: all passed (42 checks).
