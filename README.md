@@ -1,3 +1,8 @@
+> **Cloud paper bot (new, Dec 14 2026):** the `cloud/` folder runs the two paper books
+> (max_breakout and the 28-day trend) on GitHub Actions every day at 5:45 AM IST, with no
+> laptop. Results: `cloud/results/latest.md`. How it works: `cloud/README.md`.
+> Fake money only; no keys anywhere in this repo.
+
 # Doom Bot 2.0
 
 A crypto perpetuals research bot for the Lighter exchange that **tests itself

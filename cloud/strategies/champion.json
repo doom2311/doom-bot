@@ -1,0 +1,25 @@
+{
+ "version": "cloud-1.0",
+ "made": "2026-12-14",
+ "note": "The two rules the laptop bot (Doom Bot 1.9/2.0) already paper-tests, at half size. Settings frozen; never changed inside a daily run.",
+ "books": {
+  "max_breakout": {
+   "family": "max_breakout",
+   "settings": {"lookback": 20, "variant": "max"},
+   "target_vol": 0.10,
+   "start": "2026-12-14",
+   "start_cash": 1000,
+   "oos_sharpe": 1.0,
+   "why": "1.8 lead (backtest Sharpe ~1.0, holdout ~1.0, inside the luck bar): paper at half size"
+  },
+  "tsmom_28_5": {
+   "family": "tsmom_28_5_sliced",
+   "settings": {},
+   "target_vol": 0.10,
+   "start": "2026-12-14",
+   "start_cash": 1000,
+   "oos_sharpe": null,
+   "why": "28-day trend, long only, 5 slices (1.9 H5): paper at half size"
+  }
+ }
+}

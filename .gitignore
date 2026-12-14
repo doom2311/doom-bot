@@ -1,6 +1,6 @@
 __pycache__/
 *.pyc
 .env
-results/
-data/
+/results/
+/data/
 *.tmp
