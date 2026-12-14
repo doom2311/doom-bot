@@ -147,6 +147,41 @@ def donchian_hold(P, entry, exit):
     return raw.div(inv.sum(axis=1).replace(0, np.nan), axis=0).fillna(0.0)
 
 
+def _book(sig, P, listed):
+    """Inverse-volatility weights over the coins with a signal; the book grows with the
+    share of listed coins that have one (like max_breakout)."""
+    inv = _inv_vol(P)
+    raw = (sig * inv).where(listed & inv.notna(), 0.0)
+    w = raw.div(raw.sum(axis=1).replace(0, np.nan), axis=0)
+    share = sig.where(listed, 0.0).sum(axis=1) / listed.sum(axis=1).replace(0, np.nan)
+    return w.mul(share, axis=0).fillna(0.0)
+
+
+def regime_short(P, long_lookback, short_rule, short_lookback, btc_sma, step=1):
+    """Long side: max_breakout(long_lookback). Short side only while BTC closes below its
+    `btc_sma`-day average (bear regime): short_rule "breakdown" shorts coins closing at their
+    lowest close of `short_lookback` days (re-checked daily); "trend" shorts coins whose
+    `short_lookback`-day return is negative (re-checked every `step` days in slices)."""
+    close = P["close"]
+    long_w = engine.max_breakout(P, long_lookback, "max")
+    btc = close["BTC"]
+    bear = btc < btc.rolling(btc_sma, min_periods=btc_sma).mean()
+    listed = engine._listed(P, max(short_lookback, 30))
+    if short_rule == "breakdown":
+        lo = close.rolling(short_lookback, min_periods=short_lookback).min()
+        sig = (close <= lo).astype(float)
+        short_w = _book(sig, P, listed)
+    else:
+        sig = (close / close.shift(short_lookback) - 1 < 0).astype(float)
+        short_w = _book(sig, P, listed)
+        if step > 1:
+            parts = [engine._every(short_w.iloc[k:], step).reindex(short_w.index).fillna(0.0)
+                     for k in range(step)]
+            short_w = sum(parts) / float(step)
+    short_w = short_w.where(bear, 0.0, axis=0)
+    return long_w.sub(short_w.reindex_like(long_w).fillna(0.0), fill_value=0.0)
+
+
 FAMILIES = {
     "weekday_only": weekday_only,
     "breakout_sma": breakout_sma,
@@ -158,5 +193,6 @@ FAMILIES = {
     "combo": combo,
     "tsmom_blend": tsmom_blend,
     "donchian_hold": donchian_hold,
+    "regime_short": regime_short,
 }
 engine.FAMILIES.update(FAMILIES)

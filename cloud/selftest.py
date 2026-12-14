@@ -205,6 +205,15 @@ def test_ideas(P):
     check("weekend rule flat: nothing held on Saturday and Sunday",
           float(flat[(d == 4) | (d == 5)].abs().sum().sum()) == 0.0
           and np.allclose(flat[d < 4].values, base[d < 4].values))
+    rs = ideas.regime_short(P, 20, "trend", 28, 100, 5)
+    btc = P["close"]["BTC"]
+    bull = btc >= btc.rolling(100, min_periods=100).mean()
+    lw = engine.max_breakout(P, 20, "max")
+    check("regime short: no shorts while BTC is above its average, longs unchanged",
+          float(rs[bull].clip(upper=0).abs().sum().sum()) == 0.0
+          and np.allclose(rs[bull].values, lw[bull].values))
+    check("regime short: shorts appear while BTC is below its average",
+          float(rs[~bull].clip(upper=0).abs().sum().sum()) > 0.0)
     Pf = dict(P, funding=P["funding"] * 0 + 0.002)          # 73 %/year: every coin skipped
     check("funding filter: skips coins with costly funding",
           float(ideas.funding_filter(Pf, "max_breakout", {"lookback": 20, "variant": "max"}, 0.30)

@@ -211,6 +211,36 @@
    },
    "hypothesis": "max_breakout exits the day a coin stops making a new high, cutting winners short; the Turtle rule (enter at a 20-day high, exit at a 10-day low) lets trends run and trades less.",
    "source": "Faith (2007) Way of the Turtle; Zarattini, Pagani, Barbon (2025) Catching Crypto Trends, SSRN working paper (Donchian channels on crypto)"
+  },
+  {
+   "name": "mb_bear_short_breakdown",
+   "registered": "2026-12-14",
+   "challenges": "max_breakout",
+   "family": "regime_short",
+   "settings": {
+    "long_lookback": 20,
+    "short_rule": "breakdown",
+    "short_lookback": 20,
+    "btc_sma": 200,
+    "step": 1
+   },
+   "hypothesis": "Shorting every 20-day low lost (mb_long_short), but shorts should only pay in a bear market: short 20-day breakdowns only while BTC is below its 200-day average, keep the long breakout book unchanged.",
+   "source": "Faber (2007) A Quantitative Approach to Tactical Asset Allocation (200-day average regime filter); Moskowitz, Ooi, Pedersen (2012) Time Series Momentum, JFE (trend shorts)"
+  },
+  {
+   "name": "mb_bear_short_trend",
+   "registered": "2026-12-14",
+   "challenges": "max_breakout",
+   "family": "regime_short",
+   "settings": {
+    "long_lookback": 20,
+    "short_rule": "trend",
+    "short_lookback": 28,
+    "btc_sma": 200,
+    "step": 5
+   },
+   "hypothesis": "Same bear-only filter, but short coins whose 28-day return is negative (re-checked every 5 days in slices): slower than breakdowns, so fewer short squeezes.",
+   "source": "Faber (2007) A Quantitative Approach to Tactical Asset Allocation (200-day average regime filter); Moskowitz, Ooi, Pedersen (2012) Time Series Momentum, JFE (trend shorts)"
   }
  ]
 }
