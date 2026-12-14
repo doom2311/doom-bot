@@ -4,6 +4,29 @@ Version numbers: a minor step (1.1) for tuning, a major step (2.0) for new
 strategies or features. Each release lists what worked, what didn't and what
 changed, based on the monthly report.
 
+## Doom Bot 2.0.1 (14 December 2026)
+
+### Why
+- You found that the price chart was missing from the 2.0 dashboard.
+
+### What was wrong
+- The 2.0 page was rebuilt without the 1.9 chart, and `tidy_2_0.py` moved the
+  chart library (`web\lightweight-charts.js`) into `archive\web_old\` on
+  every start, so even a copy put back would have vanished.
+
+### What changed
+- New **Price chart** section, right under open positions: any of the 20 coins,
+  15m / 1h / 4h / 1d candles from Lighter (Binance as backup), the last candle
+  moves with the live price, and dashed lines show where each paper position in
+  that coin was entered. It opens on a coin you hold; your pick is remembered.
+- `chart.py` (new) and `/api/candles` in `app.py`; `live.py` now sends the
+  live prices to the page; `tidy_2_0.py` keeps the chart library.
+- 3 new self-tests (95 in all): tidy keeps the chart file, the candle endpoint
+  checks its inputs and falls back to Binance, the page loads the chart.
+
+### How to update
+- Unzip over your folder as usual; `results\` stays. Open `python app.py`.
+
 ## Doom Bot 2.0 (14 December 2026, built overnight)
 
 ### Why

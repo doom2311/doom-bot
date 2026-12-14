@@ -28,6 +28,21 @@
     <div id="pos-body"><p class="empty">Loading…</p></div>
   </section>
 
+  <section id="pricechart" aria-labelledby="h-chart">
+    <div class="head">
+      <h2 id="h-chart">Price chart</h2>
+      <p class="meta" id="chart-src"></p>
+    </div>
+    <div class="chart-tools">
+      <label>Coin <select id="chart-coin"></select></label>
+      <div class="seg" id="chart-res" role="group" aria-label="Candle size">
+        <button type="button" data-res="15m">15m</button><button type="button" data-res="1h" class="on">1h</button><button type="button" data-res="4h">4h</button><button type="button" data-res="1d">1d</button>
+      </div>
+    </div>
+    <div id="chart" class="chart"></div>
+    <p class="explain" id="chart-note">Dashed lines are where the paper positions in this coin were entered.</p>
+  </section>
+
   <section id="signals" aria-labelledby="h-sig">
     <div class="head">
       <h2 id="h-sig">Signal strength</h2>
@@ -79,6 +94,7 @@
   </section>
 </main>
 
+<script src="/lightweight-charts.js"></script>
 <script src="/doom.js"></script>
 </body>
 </html>

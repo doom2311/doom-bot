@@ -319,7 +319,7 @@ def view(log_lines=()):
     total_pnl = round(sum(known), 2) if known else None
     return {"bot": f"{config.BOT_NAME} {config.VERSION}",
             "now": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-            "prices_ok": prices["ok"],
+            "prices_ok": prices["ok"], "prices": px,
             "positions": positions, "open_pnl_usd": total_pnl,
             "accounts": a19 + a20 + a17, "other_sizes": others, "paper_1_9": s19, "paper_2_0": s20,
             "signals": signals_view(), "news": news_view(), "autotest": autotest_view(),

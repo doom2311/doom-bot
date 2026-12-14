@@ -21,7 +21,7 @@ import shutil
 HERE = os.path.dirname(os.path.abspath(__file__))
 ARCHIVE = os.path.join(HERE, "archive")
 WEB = os.path.join(HERE, "web")
-WEB_2_0 = {"index.html", "doom.css", "doom.js"}
+WEB_2_0 = {"index.html", "doom.css", "doom.js", "lightweight-charts.js"}   # 2.0.1: the chart library stays
 
 
 def _move(src, folder):

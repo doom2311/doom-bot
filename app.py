@@ -12,6 +12,7 @@ There is no Start button any more.
 
 The page shows, top to bottom:
   1. open paper positions with live profit or loss
+  1b. a live price chart for any coin (2.0.1), with the paper entry prices on it
   2. the signal-strength bar for each coin
   3. each paper test's fake money so far
   4. the automatic re-test: what it found
@@ -108,7 +109,8 @@ def live_view():
 # ---------------------------------------------------------------
 STATIC = {"/": ("index.html", "text/html; charset=utf-8"),
           "/doom.js": ("doom.js", "text/javascript; charset=utf-8"),
-          "/doom.css": ("doom.css", "text/css; charset=utf-8")}
+          "/doom.css": ("doom.css", "text/css; charset=utf-8"),
+          "/lightweight-charts.js": ("lightweight-charts.js", "text/javascript; charset=utf-8")}
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -184,6 +186,15 @@ class Handler(BaseHTTPRequestHandler):
                 return self.stream()
             if url.path == "/api/live":
                 return self.send(200, live_view())
+            if url.path == "/api/candles":                  # 2.0.1: the price chart is back
+                import chart
+                from urllib.parse import parse_qs
+                q = {k: v[0] for k, v in parse_qs(url.query).items()}
+                try:
+                    return self.send(200, chart.candles(q.get("coin", "BTC"), q.get("res", "1h"),
+                                                        q.get("count", 300)))
+                except ValueError as e:
+                    return self.send(400, {"error": str(e)})
             return self.send(404, {"error": "not found"})
         except Exception as e:
             return self.send(502, {"error": str(e)})

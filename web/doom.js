@@ -1,4 +1,4 @@
-// Doom Bot 2.0 dashboard. Plain JavaScript, no libraries.
+// Doom Bot 2.0 dashboard. Plain JavaScript; the price chart uses TradingView Lightweight Charts (bundled).
 // The server pushes one bundle of data every few seconds (/api/stream);
 // if that connection fails, the page asks /api/live every 5 seconds instead.
 "use strict";
@@ -292,10 +292,118 @@ function render(d) {
   if (d.error) { $("fresh").textContent = "The bot could not build this page: " + d.error; return; }
   last = d; lastAt = Date.now();
   if (d.bot) $("ver").textContent = d.bot.replace(/^Doom Bot\s*/, "");
-  for (const f of [renderPositions, renderSignals, renderNews, renderAccounts, renderAuto, renderFeeds]) {
+  for (const f of [renderPositions, renderChart, renderSignals, renderNews, renderAccounts, renderAuto, renderFeeds]) {
     try { f(d); } catch (e) { console.error(f.name, e); }
   }
 }
+
+// ---------- 1b. price chart (2.0.1: the 1.9 chart is back) ----------
+const CHART_COINS = ["BTC", "ETH", "SOL", "BNB", "XRP", "ADA", "DOGE", "AVAX", "LINK", "DOT", "LTC", "TRX",
+                     "BCH", "ATOM", "NEAR", "UNI", "ETC", "FIL", "AAVE", "XLM"];
+const RES_SEC = {"15m": 900, "1h": 3600, "4h": 14400, "1d": 86400};
+const TZ = -new Date().getTimezoneOffset() * 60;   // the chart shows your own clock
+const PriceChart = (() => {
+  const st = {coin: null, res: "1h", series: null, chart: null, lastBar: null, lines: [], linesKey: "",
+              loading: 0, picked: false};
+  try { st.coin = localStorage.getItem("doom-chart-coin"); st.picked = !!st.coin;
+        st.res = localStorage.getItem("doom-chart-res") || "1h"; } catch (e) {}
+  if (!CHART_COINS.includes(st.coin)) { st.coin = "BTC"; st.picked = false; }
+  if (!RES_SEC[st.res]) st.res = "1h";
+  const sel = $("chart-coin");
+  for (const c of CHART_COINS) sel.append(el("option", {value: c}, c));
+  sel.value = st.coin;
+  for (const b of $("chart-res").querySelectorAll("button")) b.classList.toggle("on", b.dataset.res === st.res);
+
+  if (!window.LightweightCharts) {
+    $("chart").replaceChildren(el("p", {class: "empty"}, "The chart drawing file did not load. Reload the page."));
+    return {live() {}};
+  }
+  const css = getComputedStyle(document.documentElement);
+  const v = (n, f) => (css.getPropertyValue(n) || f).trim();
+  st.chart = LightweightCharts.createChart($("chart"), {
+    autoSize: true,
+    layout: {background: {color: v("--paper", "#fff")}, textColor: v("--muted", "#5B6B7A")},
+    grid: {vertLines: {color: "#EEF2F5"}, horzLines: {color: "#EEF2F5"}},
+    timeScale: {timeVisible: true, secondsVisible: false, borderColor: v("--line", "#D5DDE4")},
+    rightPriceScale: {borderColor: v("--line", "#D5DDE4")}, crosshair: {mode: 0},
+  });
+  st.series = st.chart.addCandlestickSeries({
+    upColor: v("--gain", "#0F7B6C"), downColor: v("--loss", "#B4432F"), borderVisible: false,
+    wickUpColor: v("--gain", "#0F7B6C"), wickDownColor: v("--loss", "#B4432F")});
+
+  async function load() {
+    const ticket = ++st.loading, coin = st.coin, res = st.res;
+    $("chart-src").textContent = `Loading ${coin} ${res}…`;
+    try {
+      const r = await fetch(`/api/candles?coin=${coin}&res=${res}&count=400`, {cache: "no-store"});
+      const d = await r.json();
+      if (ticket !== st.loading) return;              // you picked something else meanwhile
+      if (!r.ok) throw new Error(d.error || r.status);
+      const bars = d.candles.map((c) => ({...c, time: c.time + TZ}));
+      st.series.setData(bars);
+      st.lastBar = bars.length ? {...bars[bars.length - 1]} : null;
+      st.chart.timeScale().fitContent();
+      st.linesKey = "";                               // redraw the entry lines on this series
+      $("chart-src").textContent = `${coin} · ${res} candles from ${d.source}`;
+      if (last) live(last);
+    } catch (e) {
+      if (ticket === st.loading) $("chart-src").textContent = "Could not load candles: " + e.message;
+    }
+  }
+
+  function entryLines(d) {
+    const rows = (d.positions || []).filter((p) => p.coin === st.coin && isNum(p.entry) && p.side !== "hedged");
+    const key = st.coin + "|" + rows.map((p) => `${p.test}:${p.side}:${p.entry}`).join(",");
+    if (key === st.linesKey) return;
+    st.linesKey = key;
+    for (const l of st.lines) st.series.removePriceLine(l);
+    st.lines = rows.map((p) => st.series.createPriceLine({
+      price: p.entry, lineStyle: 2, lineWidth: 1, axisLabelVisible: true,
+      color: p.side === "long" ? v("--gain", "#0F7B6C") : v("--loss", "#B4432F"),
+      title: `${p.side} entry (${p.test})`}));
+    $("chart-note").textContent = rows.length
+      ? "Dashed lines: where the paper positions in this coin were entered (the daily close they were set at)."
+      : `No paper position in ${st.coin} right now.`;
+  }
+
+  // newest live price -> update the last candle (or start the next one)
+  function live(d) {
+    if (!st.picked && d.positions && d.positions.length && !d.positions.some((p) => p.coin === st.coin)) {
+      const c = d.positions.find((p) => CHART_COINS.includes(p.coin));   // start on a coin you hold
+      if (c) { st.coin = c.coin; sel.value = c.coin; st.picked = true; load(); return; }
+    }
+    entryLines(d);
+    const p = (d.prices || {})[st.coin];
+    if (!isNum(p) || p <= 0 || !st.lastBar) return;
+    const step = RES_SEC[st.res];
+    const t = Math.floor(Date.now() / 1000 / step) * step + TZ;
+    if (t > st.lastBar.time) st.lastBar = {time: t, open: p, high: p, low: p, close: p};
+    else if (t === st.lastBar.time) {
+      st.lastBar.high = Math.max(st.lastBar.high, p);
+      st.lastBar.low = Math.min(st.lastBar.low, p);
+      st.lastBar.close = p;
+    } else return;
+    st.series.update(st.lastBar);
+  }
+
+  sel.addEventListener("change", () => {
+    st.coin = sel.value; st.picked = true;
+    try { localStorage.setItem("doom-chart-coin", st.coin); } catch (e) {}
+    load();
+  });
+  $("chart-res").addEventListener("click", (e) => {
+    const b = e.target.closest("button");
+    if (!b || !RES_SEC[b.dataset.res] || b.dataset.res === st.res) return;
+    st.res = b.dataset.res;
+    try { localStorage.setItem("doom-chart-res", st.res); } catch (e2) {}
+    for (const x of $("chart-res").querySelectorAll("button")) x.classList.toggle("on", x === b);
+    load();
+  });
+  load();
+  setInterval(load, 60000);                          // re-sync with the exchange's own candles
+  return {live};
+})();
+function renderChart(d) { PriceChart.live(d); }
 
 // ---------- "updated 3 s ago" ----------
 setInterval(() => {

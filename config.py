@@ -9,7 +9,7 @@ import os
 import sys
 
 BOT_NAME = "Doom Bot"
-VERSION = "2.0"
+VERSION = "2.0.1"
 
 # ---------------------------------------------------------------
 # Which market

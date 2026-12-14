@@ -1752,3 +1752,56 @@ def run_all():
 
 if __name__ == "__main__":
     run_all()
+
+
+def test_201_tidy_keeps_the_chart_library():
+    """2.0.1: the chart file must survive tidy (2.0 moved it to archive, so no chart showed)."""
+    import shutil
+    import tempfile
+    import tidy_2_0 as T
+    tmp = tempfile.mkdtemp()
+    saved = (T.HERE, T.ARCHIVE, T.WEB)
+    try:
+        T.HERE, T.ARCHIVE, T.WEB = tmp, os.path.join(tmp, "archive"), os.path.join(tmp, "web")
+        os.makedirs(T.WEB)
+        for name in ("index.html", "doom.js", "doom.css", "lightweight-charts.js"):
+            with open(os.path.join(T.WEB, name), "w") as f:
+                f.write("x")
+        assert T.tidy(say=lambda *a: None) == []
+        assert os.path.exists(os.path.join(T.WEB, "lightweight-charts.js"))
+    finally:
+        T.HERE, T.ARCHIVE, T.WEB = saved
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+def test_201_chart_candles_checks_its_inputs_and_falls_back():
+    import pandas as pd
+    import chart
+    for bad in (("FAKE", "1h"), ("BTC", "7m")):
+        try:
+            chart.candles(*bad)
+            assert False, bad
+        except ValueError:
+            pass
+    saved = (chart._market_ids, chart._binance)
+    t = pd.date_range(end="2026-12-14", periods=50, freq="1h", tz="UTC")
+    try:
+        chart._cache.clear()
+        chart._market_ids = lambda: {}
+        chart._binance = lambda coin, res, count: pd.DataFrame(
+            {"time": t, "open": 1.0, "high": 2.0, "low": 0.5, "close": 1.5}).tail(count)
+        d = chart.candles("sol", "1h", 30)
+        assert d["coin"] == "SOL" and d["source"] == "Binance" and len(d["candles"]) == 30
+        assert d["candles"][-1]["time"] == int(t[-1].timestamp())
+    finally:
+        chart._market_ids, chart._binance = saved
+        chart._cache.clear()
+
+
+def test_201_page_has_the_chart():
+    here = os.path.dirname(os.path.abspath(__file__))
+    page = open(os.path.join(here, "web", "index.html"), encoding="utf-8").read()
+    js = open(os.path.join(here, "web", "doom.js"), encoding="utf-8").read()
+    assert 'id="chart"' in page and "/lightweight-charts.js" in page
+    assert page.index("/lightweight-charts.js") < page.index("/doom.js")
+    assert "renderChart" in js and os.path.exists(os.path.join(here, "web", "lightweight-charts.js"))
