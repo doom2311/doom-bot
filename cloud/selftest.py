@@ -12,7 +12,9 @@ import tempfile
 import numpy as np
 import pandas as pd
 
-from doom import books, engine, prices
+import json
+
+from doom import books, engine, ideas, prices  # noqa: F401
 
 FAILS = []
 
@@ -170,6 +172,45 @@ def test_panel_from_cache(P):
         shutil.rmtree(tmp)
 
 
+def test_ideas(P):
+    """Every research idea: no lookahead, and the weekend rule does what it says."""
+    q = books.read_json(os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                     "strategies", "research_queue.json"), {"ideas": []})["ideas"]
+    check("research queue: idea names are unique", len({i["name"] for i in q}) == len(q))
+    n = len(P["close"])
+    for i in q:
+        f = engine.FAMILIES.get(i["family"])
+        if f is None:
+            check(f"research idea {i['name']}: family exists", False)
+            continue
+        full = f(P, **i["settings"])
+        ok = True
+        for k in (260, n - 9):
+            wk = f(cut(P, k), **i["settings"])
+            ok &= np.allclose(full.iloc[:k].values, wk.values, equal_nan=True)
+        Q = {key: v.copy() for key, v in P.items()}
+        Q["close"].iloc[-1] *= 3.0
+        Q["ret"] = Q["close"] / Q["close"].shift(1) - 1
+        ok &= np.allclose(f(Q, **i["settings"]).iloc[:-1].values, full.iloc[:-1].values)
+        check(f"no lookahead: research idea {i['name']}", ok)
+    base = engine.max_breakout(P, 20, "max")
+    hold = ideas.weekday_only(P, "max_breakout", {"lookback": 20, "variant": "max"}, "hold")
+    flat = ideas.weekday_only(P, "max_breakout", {"lookback": 20, "variant": "max"}, "flat")
+    d = base.index.dayofweek
+    fri = base.index[d == 4][3]
+    thu = fri - pd.Timedelta(days=1)
+    sat = fri + pd.Timedelta(days=1)
+    check("weekend rule hold: Friday and Saturday keep Thursday's positions",
+          np.allclose(hold.loc[fri], base.loc[thu]) and np.allclose(hold.loc[sat], base.loc[thu]))
+    check("weekend rule flat: nothing held on Saturday and Sunday",
+          float(flat[(d == 4) | (d == 5)].abs().sum().sum()) == 0.0
+          and np.allclose(flat[d < 4].values, base[d < 4].values))
+    Pf = dict(P, funding=P["funding"] * 0 + 0.002)          # 73 %/year: every coin skipped
+    check("funding filter: skips coins with costly funding",
+          float(ideas.funding_filter(Pf, "max_breakout", {"lookback": 20, "variant": "max"}, 0.30)
+                .iloc[10:].abs().sum().sum()) == 0.0)
+
+
 def main():
     P = synthetic()
     test_no_lookahead(P)
@@ -179,6 +220,7 @@ def main():
     test_catch_up(P)
     test_whole_days()
     test_panel_from_cache(P)
+    test_ideas(P)
     print(f"\n{'ALL PASSED' if not FAILS else str(len(FAILS)) + ' FAILED: ' + ', '.join(FAILS)}")
     return 1 if FAILS else 0
 

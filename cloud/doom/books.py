@@ -20,7 +20,7 @@ import os
 
 import pandas as pd
 
-from . import engine
+from . import engine, ideas  # noqa: F401  (ideas adds research families to engine.FAMILIES)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LOG_FIELDS = ["date", "book", "version", "daily_return", "equity", "gross_leverage", "positions"]

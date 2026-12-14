@@ -39,6 +39,26 @@ def drop(r):
     return float((eq / eq.cummax() - 1).min()) * 100
 
 
+def research_section():
+    """What the history tests found in the last 7 days, and what is still queued."""
+    p = os.path.join(RESULTS, "research", "log.csv")
+    queue = books.read_json(os.path.join(ROOT, "strategies", "research_queue.json"), {"ideas": []})["ideas"]
+    out = ["", "## Research this week (history tests)", ""]
+    if not os.path.exists(p):
+        return out + ["No research results yet."]
+    log = pd.read_csv(p, dtype=str)
+    week = log[pd.to_datetime(log["tested_utc"], utc=True) >= pd.Timestamp.now(tz="UTC") - pd.Timedelta(days=7)]
+    for _, r in week.iterrows():
+        out.append(f"- {r['idea']} vs {r['challenges']}: Sharpe {float(r['sharpe']):.2f} vs "
+                   f"{float(r['champ_sharpe']):.2f}, p = {float(r['p_value']):.2f}. **{r['verdict']}**")
+    if not len(week):
+        out.append("No ideas were tested this week.")
+    pending = [i["name"] for i in queue if i["name"] not in set(log["idea"])]
+    out += ["", f"Ideas tested so far: {log['idea'].nunique()}. Waiting in the queue: {len(pending)}"
+            + (f" ({', '.join(pending)})" if pending else " (add next week's ideas to strategies/research_queue.json)") + "."]
+    return out
+
+
 def main():
     specs = books.load_specs(ROOT)
     log = books.read_log(os.path.join(RESULTS, "log.csv"))
@@ -66,6 +86,7 @@ def main():
         verdict = "PROMOTE" if ok else ("WAIT (too few days)" if n < MIN_DAYS else "KEEP CHAMPION")
         lines.append(f"- {cid} vs {champ}: {n} forward days, challenger {both['c'].sum() * 100:+.2f} %, "
                      f"champion {both['k'].sum() * 100:+.2f} %, p = {p:.3f} (bar {bar:.3f}). **{verdict}**")
+    lines += research_section()
     out = "\n".join(lines) + "\n"
     with open(os.path.join(RESULTS, "weekly_review.md"), "w", encoding="utf-8") as f:
         f.write(out)

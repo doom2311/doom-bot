@@ -13,7 +13,9 @@ It never sends an order and holds no keys or secrets.
 | `cloud/results/runs.csv` | Append-only: one row per run (price source, self-tests, ok/failed) |
 | `cloud/results/summary.json` | `latest.md` for scripts |
 | `cloud/results/state.json` | Frozen on the first run: the coin list and the funding unit |
-| `cloud/results/weekly_review.md` | Challenger vs champion (Mondays and manual runs) |
+| `cloud/results/weekly_review.md` | Challenger vs champion, plus the week's research (Sundays and manual runs) |
+| `cloud/results/research/latest.md` | Every queued idea tested on history against the champion |
+| `cloud/results/research/weekend_check.md` | Do Saturday and Sunday really move less? |
 | `cloud/results/latest_error.md` | Only exists while the last run failed to get prices |
 | `cloud/data/daily/<COIN>.csv` | Price cache (daily candles + daily funding), so runs stay short |
 
@@ -42,7 +44,7 @@ no CoinGecko top-100 filter, coins limited to those Lighter lists. Expect small 
    leverage and margin caps, a second engine agrees. If any fail, no book is updated.
 3. `daily.py`: download the newest whole days, recompute every book from its start,
    append the days not logged yet (missed runs are filled in), write the reports.
-4. `weekly_review.py` on Mondays (read-only).
+4. `weekly_review.py` on Sundays (read-only).
 5. Commit `cloud/results` and `cloud/data` back to the repo.
 
 ## Shipping a new version (a session does this, never a daily run)
@@ -60,3 +62,15 @@ no CoinGecko top-100 filter, coins limited to those Lighter lists. Expect small 
    (Actions tab, "Doom Bot daily paper run", Run workflow) and read `latest.md`.
 
 Real money never starts from here.
+
+## Research runs (`.github/workflows/research.yml`)
+
+Every 2 hours on weekdays (UTC). Self-tests first, then `research.py` tests every idea in
+`strategies/research_queue.json` that has no result yet, on Hyperliquid daily prices since
+2023 (`data/research/`). An idea is tested once; a changed idea gets a new name. An idea that
+beats its champion on older and recent days (p < 0.05), survives double costs and doesn't drop
+much deeper starts as a paper challenger from the next day (at most 6 at once). Only the
+weekly review, on forward days, can say PROMOTE.
+
+Because prices are daily, a run between two daily closes has nothing new to test unless new
+ideas were added to the queue; such runs end in about a minute without a commit.

@@ -47,10 +47,10 @@ jobs:
           SELFTESTS: ${{ steps.tests.outcome == 'success' && 'passed' || 'failed' }}
         run: python daily.py
 
-      - name: Weekly review (Mondays, read-only)
+      - name: Weekly review (Sundays, read-only)
         if: ${{ always() && !inputs.probe }}
         run: |
-          if [ "$(date -u +%u)" = "1" ] || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+          if [ "$(date -u +%u)" = "7" ] || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             python weekly_review.py || true
           fi
 
@@ -59,7 +59,7 @@ jobs:
         run: |
           git config user.name "doom-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add results data
+          git add results data strategies/challengers
           if git diff --cached --quiet; then echo "nothing new"; exit 0; fi
           git commit -m "Paper run $(date -u +%Y-%m-%d) (fake money)"
           for i in 1 2 3; do

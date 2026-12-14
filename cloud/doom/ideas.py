@@ -1,0 +1,129 @@
+"""
+ideas.py  -  rule families that research.py tests against the champion books.
+
+Every function takes the daily panel P and returns weights decided at each day's close
+(held the next day), like the families in engine.py. Importing this module adds them to
+engine.FAMILIES, so a challenger registered from research runs as a normal paper book.
+
+Each family only looks at days that have closed (self-tested in selftest.py).
+"""
+import numpy as np
+import pandas as pd
+
+from . import engine
+
+
+def _inv_vol(P):
+    return 1 / P["ret"].rolling(30, min_periods=20).std()
+
+
+def weekday_only(P, base, base_settings=None, mode="hold"):
+    """The base rule, but the bot does not run on Saturday or Sunday (IST morning runs).
+    Those runs would decide at Friday's and Saturday's close, so those rows are skipped.
+    mode "hold": keep Thursday's positions through the weekend (no trades on Sat/Sun).
+    mode "flat": hold nothing on Saturday and Sunday, reopen from Sunday's close."""
+    w = engine.FAMILIES[base](P, **(base_settings or {}))
+    skip = pd.Series(w.index.dayofweek.isin([4, 5]), index=w.index)
+    if mode == "flat":
+        return w.where(~skip, 0.0, axis=0)
+    return w.where(~skip, np.nan, axis=0).ffill().fillna(0.0)
+
+
+def breakout_sma(P, lookback, sma):
+    """max_breakout, but only on coins closing above their `sma`-day average (trend filter)."""
+    w = engine.max_breakout(P, lookback, "max")
+    above = P["close"] > P["close"].rolling(sma, min_periods=sma).mean()
+    return w.where(above, 0.0)
+
+
+def breakout_btc_regime(P, lookback, btc_sma):
+    """max_breakout, but only while BTC closes above its `btc_sma`-day average."""
+    w = engine.max_breakout(P, lookback, "max")
+    btc = P["close"]["BTC"]
+    on = btc > btc.rolling(btc_sma, min_periods=btc_sma).mean()
+    return w.where(on, 0.0, axis=0)
+
+
+def tsmom(P, lookback, step):
+    """Long a coin while its `lookback`-day return is positive, re-checked every `step` days
+    in `step` slices (one per day), sized by 1 / 30-day volatility. Long only."""
+    close = P["close"]
+    up = (close / close.shift(lookback) - 1 > 0).astype(float)
+    inv = _inv_vol(P)
+    base = inv.where(engine._listed(P, lookback) & inv.notna())
+    w = (up * base).div(base.sum(axis=1).replace(0, np.nan), axis=0).fillna(0.0)
+    if step <= 1:
+        return w
+    parts = [engine._every(w.iloc[k:], step).reindex(w.index).fillna(0.0) for k in range(step)]
+    return sum(parts) / float(step)
+
+
+def xs_momentum(P, lookback, top, step):
+    """Long the `top` coins with the best `lookback`-day return (only if that return is
+    positive), re-checked every `step` days in slices, sized by 1 / volatility. Long only."""
+    close = P["close"]
+    mom = (close / close.shift(lookback) - 1).where(engine._listed(P, lookback))
+    rank = mom.rank(axis=1, ascending=False)
+    pick = ((rank <= top) & (mom > 0)).astype(float)
+    inv = _inv_vol(P)
+    raw = (pick * inv).where(inv.notna(), 0.0)
+    w = raw.div(raw.sum(axis=1).replace(0, np.nan), axis=0).fillna(0.0)
+    w = w.mul(pick.sum(axis=1) / float(top), axis=0)          # fewer winners = smaller book
+    if step <= 1:
+        return w
+    parts = [engine._every(w.iloc[k:], step).reindex(w.index).fillna(0.0) for k in range(step)]
+    return sum(parts) / float(step)
+
+
+def funding_filter(P, base, base_settings=None, max_annual=0.30):
+    """The base rule, skipping coins whose last 7 days of funding cost more than
+    `max_annual` a year (a crowded long pays a lot to stay in)."""
+    w = engine.FAMILIES[base](P, **(base_settings or {}))
+    f7 = P["funding"].reindex_like(w).rolling(7, min_periods=3).mean() * 365
+    return w.where(~(f7 > max_annual), 0.0)
+
+
+def _rsi(close, n):
+    d = close.diff()
+    up = d.clip(lower=0).ewm(alpha=1 / n, adjust=False, min_periods=n).mean()
+    dn = (-d.clip(upper=0)).ewm(alpha=1 / n, adjust=False, min_periods=n).mean()
+    return 100 - 100 / (1 + up / dn.replace(0, np.nan))
+
+
+def rsi_pullback(P, sma, n, entry, exit):
+    """Buy a dip in an uptrend: enter when close > `sma`-day average and RSI(n) < entry,
+    stay in until RSI(n) > exit or close falls below the average. Sized by 1 / volatility,
+    the book grows with the number of coins in a trade. Long only."""
+    close = P["close"]
+    trend = close > close.rolling(sma, min_periods=sma).mean()
+    rsi = _rsi(close, n)
+    enter = trend & (rsi < entry)
+    leave = (~trend) | (rsi > exit) | close.isna()
+    state = pd.DataFrame(np.nan, index=close.index, columns=close.columns)
+    state = state.mask(enter, 1.0).mask(leave, 0.0)
+    pos = state.ffill().fillna(0.0)
+    inv = _inv_vol(P).where(engine._listed(P, sma))
+    raw = (pos * inv).fillna(0.0)
+    return raw.div(inv.sum(axis=1).replace(0, np.nan), axis=0).fillna(0.0)
+
+
+def combo(P, parts):
+    """Half the weights of each part (parts: list of [family, settings])."""
+    ws = [engine.FAMILIES[f](P, **(s or {})) for f, s in parts]
+    out = ws[0] * 0.0
+    for w in ws:
+        out = out.add(w.reindex_like(out).fillna(0.0), fill_value=0.0)
+    return out / float(len(ws))
+
+
+FAMILIES = {
+    "weekday_only": weekday_only,
+    "breakout_sma": breakout_sma,
+    "breakout_btc_regime": breakout_btc_regime,
+    "tsmom": tsmom,
+    "xs_momentum": xs_momentum,
+    "funding_filter": funding_filter,
+    "rsi_pullback": rsi_pullback,
+    "combo": combo,
+}
+engine.FAMILIES.update(FAMILIES)
