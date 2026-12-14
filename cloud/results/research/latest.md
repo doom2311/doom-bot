@@ -1,0 +1,26 @@
+# Research (history tests, fake money)
+
+Updated 2026-12-14 15:47 UTC. Prices: Hyperliquid, 2023-01-01 to 2026-12-13, 20 coins. Ideas tested: 14. Strict luck bar for 14 ideas: p < 0.0036.
+
+Funding: real Lighter funding on 23 % of coin-days; the rest assume longs pay 10 %/year.
+
+| Idea | vs | Sharpe | Champion | Last 365 d | Champion 365 d | Worst drop | p | Verdict |
+|---|---|---|---|---|---|---|---|---|
+| mb_btc_regime | max_breakout | 1.69 | 1.30 | 1.12 | 0.86 | -5.9 % | 0.39 | NO EDGE |
+| mb_sma200 | max_breakout | 1.54 | 1.30 | 0.98 | 0.86 | -8.7 % | 0.51 | NO EDGE |
+| mb_50d | max_breakout | 1.45 | 1.30 | 0.28 | 0.86 | -10.2 % | 0.63 | NO EDGE |
+| mb_10d | max_breakout | 1.42 | 1.30 | 1.18 | 0.86 | -7.4 % | 0.55 | NO EDGE |
+| mb_funding_filter | max_breakout | 1.28 | 1.30 | 0.82 | 0.86 | -8.9 % | 0.56 | NO EDGE |
+| mb_weekday_hold | max_breakout | 1.21 | 1.30 | 0.62 | 0.86 | -10.1 % | 0.84 | NO EDGE |
+| combo_mb_ts | max_breakout | 1.15 | 1.30 | 0.28 | 0.86 | -13.4 % | 0.77 | NO EDGE |
+| mb_weekday_flat | max_breakout | 0.94 | 1.30 | 0.95 | 0.86 | -5.5 % | 0.96 | NO EDGE |
+| ts_weekday_hold | tsmom_28_5 | 0.90 | 0.90 | -0.19 | -0.13 | -12.9 % | 0.48 | NO EDGE |
+| ts_56d | tsmom_28_5 | 0.83 | 0.90 | 0.26 | -0.13 | -12.6 % | 0.57 | NO EDGE |
+| ts_rsi_pullback | tsmom_28_5 | 0.58 | 0.90 | 0.07 | -0.13 | -7.3 % | 0.74 | NO EDGE |
+| ts_weekday_flat | tsmom_28_5 | 0.54 | 0.90 | -0.29 | -0.13 | -12.4 % | 0.97 | NO EDGE |
+| mb_long_short | max_breakout | 0.43 | 1.30 | -0.52 | 0.86 | -14.1 % | 0.97 | NO EDGE |
+| ts_xs_top4 | tsmom_28_5 | 0.29 | 0.90 | -1.22 | -0.13 | -22.7 % | 0.98 | NO EDGE |
+
+Weekend days move 77 % as much as weekdays (weekend_check.md).
+
+A NEW CHALLENGER only starts a fake-money paper book. Promotion needs 28+ forward days and the strict check in weekly_review.md.
