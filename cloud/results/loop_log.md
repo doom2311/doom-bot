@@ -43,3 +43,14 @@ One entry per research cycle (times in IST). History tests only, fake money. A N
 - **Pattern:** a BTC regime filter has now improved both books (1.69 vs 1.30 on breakouts, 1.36 vs 0.90 on trend), each time short of the luck bar. Neither result proves it alone, but two books pointing the same way justify one combined, pre-registered test next cycle rather than another single filter.
 - **New paper challengers:** none.
 - Self-tests: all passed (50 checks).
+
+## 2026-12-15 5:08 AM IST (cycle 5)
+
+- **Learned so far:** a BTC regime filter improved the Sharpe of both books in cycle 4. This cycle is the one combined, pre-registered test planned then, with the textbook 200-day setting.
+- **Ideas added (2):**
+  - `mb_btc_regime_200`: breakout book only while BTC is above its 200-day average. Sharpe 1.41 vs 1.30; older days 1.54 vs 1.62, last 365 days 1.06 vs 0.86; worst drop -5.9 % vs -7.9 %; total profit since 2023 +48 % vs +70 %; p = 0.88. **Discarded.**
+  - `combo_regime_200`: half breakout, half 28-day trend, both only while BTC is above its 200-day average. Sharpe 1.60 vs 1.30; older days 1.76 vs 1.62, last 365 days 1.15 vs 0.86; total profit +57 % vs +70 %; worst drop -10.6 % vs -7.9 %; p = 0.71. **Discarded.**
+- **What it means:** regime filters keep the bot in cash more, which smooths the ride (higher Sharpe, shallower drop on the breakout book) but earns less in total. The entry bar asks for more profit per day, not just a smoother ride, so neither qualifies. The best total profit so far is still `mb_ensemble_10_20_50` (+82 % vs +70 %, p = 0.10, cycle 4).
+- **New paper challengers:** none.
+- **Next:** stop adding filters to the breakout book (8 tried, none passes); look for a different source of return to add alongside it.
+- Self-tests: all passed (52 checks).

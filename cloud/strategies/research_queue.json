@@ -313,6 +313,53 @@
    },
    "hypothesis": "The 28-day trend book loses in bear markets (negative in the last 365 days); holding it only while BTC is above its 200-day average (textbook setting) should cut those losses.",
    "source": "Faber (2007) A Quantitative Approach to Tactical Asset Allocation, JWM"
+  },
+  {
+   "name": "mb_btc_regime_200",
+   "registered": "2026-12-15",
+   "challenges": "max_breakout",
+   "family": "regime_filter",
+   "settings": {
+    "base": "max_breakout",
+    "base_settings": {
+     "lookback": 20,
+     "variant": "max"
+    },
+    "btc_sma": 200
+   },
+   "hypothesis": "The same textbook 200-day BTC filter that helped the trend book should help the breakout book (the earlier 100-day version was not a textbook setting).",
+   "source": "Faber (2007) A Quantitative Approach to Tactical Asset Allocation, JWM (200-day average); follows cycle 4's finding that a BTC regime filter helped both books"
+  },
+  {
+   "name": "combo_regime_200",
+   "registered": "2026-12-15",
+   "challenges": "max_breakout",
+   "family": "combo",
+   "settings": {
+    "parts": [
+     [
+      "regime_filter",
+      {
+       "base": "max_breakout",
+       "base_settings": {
+        "lookback": 20,
+        "variant": "max"
+       },
+       "btc_sma": 200
+      }
+     ],
+     [
+      "regime_filter",
+      {
+       "base": "tsmom_28_5_sliced",
+       "base_settings": {},
+       "btc_sma": 200
+      }
+     ]
+    ]
+   },
+   "hypothesis": "One book holding half breakout and half 28-day trend, both only while BTC is above its 200-day average: two signals plus one market filter should be smoother than breakouts alone.",
+   "source": "Faber (2007) A Quantitative Approach to Tactical Asset Allocation, JWM (200-day average); follows cycle 4's finding that a BTC regime filter helped both books"
   }
  ]
 }
