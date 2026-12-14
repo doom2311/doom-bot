@@ -1,0 +1,90 @@
+{
+ "as_of": "2026-12-13",
+ "books": {
+  "champion/max_breakout": {
+   "role": "champion",
+   "name": "max_breakout",
+   "version": "cloud-1.0",
+   "family": "max_breakout",
+   "settings": {
+    "lookback": 20,
+    "variant": "max"
+   },
+   "target_vol": 0.1,
+   "start": "2026-12-14",
+   "days": 0,
+   "start_cash": 1000.0,
+   "equity": 1000.0,
+   "return_pct": 0.0,
+   "sharpe": null,
+   "max_dd_pct": 0.0,
+   "wiped": false,
+   "normal_range": null,
+   "gross_leverage": 0.0,
+   "positions": {},
+   "dollars": {},
+   "ref_prices": {}
+  },
+  "champion/tsmom_28_5": {
+   "role": "champion",
+   "name": "tsmom_28_5",
+   "version": "cloud-1.0",
+   "family": "tsmom_28_5_sliced",
+   "settings": {},
+   "target_vol": 0.1,
+   "start": "2026-12-14",
+   "days": 0,
+   "start_cash": 1000.0,
+   "equity": 1000.0,
+   "return_pct": 0.0,
+   "sharpe": null,
+   "max_dd_pct": 0.0,
+   "wiped": false,
+   "normal_range": null,
+   "gross_leverage": 0.0,
+   "positions": {},
+   "dollars": {},
+   "ref_prices": {}
+  }
+ },
+ "new_rows": 2,
+ "revisions": [],
+ "run_utc": "2026-12-14 15:38",
+ "prices": {
+  "tried": {
+   "Lighter": "ok (18 coins, 102 s)"
+  },
+  "source": "Lighter",
+  "coins": [
+   "BTC",
+   "ETH",
+   "SOL",
+   "BNB",
+   "XRP",
+   "ADA",
+   "DOGE",
+   "AVAX",
+   "LINK",
+   "DOT",
+   "LTC",
+   "TRX",
+   "BCH",
+   "NEAR",
+   "UNI",
+   "FIL",
+   "AAVE",
+   "XLM"
+  ],
+  "missing": [
+   "ATOM",
+   "ETC"
+  ],
+  "funding_unit": "percent",
+  "funding_median_raw": 0.0012
+ },
+ "selftests": "passed",
+ "btc_since_start": [
+  "2026-12-14",
+  0.0
+ ]
+}

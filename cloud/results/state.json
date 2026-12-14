@@ -1,0 +1,27 @@
+{
+ "coins": [
+  "BTC",
+  "ETH",
+  "SOL",
+  "BNB",
+  "XRP",
+  "ADA",
+  "DOGE",
+  "AVAX",
+  "LINK",
+  "DOT",
+  "LTC",
+  "TRX",
+  "BCH",
+  "NEAR",
+  "UNI",
+  "FIL",
+  "AAVE",
+  "XLM"
+ ],
+ "frozen_on": "2026-12-14",
+ "funding_units": {
+  "Lighter": "percent"
+ },
+ "last_source": "Lighter"
+}
