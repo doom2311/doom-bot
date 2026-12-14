@@ -1,6 +1,6 @@
 # Research (history tests, fake money)
 
-Updated 2026-12-14 17:49 UTC. Prices: Hyperliquid (cached), 2023-01-01 to 2026-12-13, 20 coins. Ideas tested: 18. Strict luck bar for 18 ideas: p < 0.0028.
+Updated 2026-12-14 19:38 UTC. Prices: Hyperliquid (cached), 2023-01-01 to 2026-12-13, 20 coins. Ideas tested: 20. Strict luck bar for 20 ideas: p < 0.0025.
 
 Funding: real Lighter funding on 23 % of coin-days; the rest assume longs pay 10 %/year.
 
@@ -10,6 +10,7 @@ Funding: real Lighter funding on 23 % of coin-days; the rest assume longs pay 10
 | mb_sma200 | max_breakout | 1.54 | 1.30 | 0.98 | 0.86 | -8.7 % | 0.51 | NO EDGE |
 | mb_50d | max_breakout | 1.45 | 1.30 | 0.28 | 0.86 | -10.2 % | 0.63 | NO EDGE |
 | mb_10d | max_breakout | 1.42 | 1.30 | 1.18 | 0.86 | -7.4 % | 0.55 | NO EDGE |
+| mb_volume_confirm | max_breakout | 1.28 | 1.30 | 0.90 | 0.86 | -10.9 % | 0.35 | NO EDGE |
 | mb_funding_filter | max_breakout | 1.28 | 1.30 | 0.82 | 0.86 | -8.9 % | 0.56 | NO EDGE |
 | mb_weekday_hold | max_breakout | 1.21 | 1.30 | 0.62 | 0.86 | -10.1 % | 0.84 | NO EDGE |
 | combo_mb_ts | max_breakout | 1.15 | 1.30 | 0.28 | 0.86 | -13.4 % | 0.77 | NO EDGE |
@@ -22,6 +23,7 @@ Funding: real Lighter funding on 23 % of coin-days; the rest assume longs pay 10
 | ts_blend_7_14_28_56 | tsmom_28_5 | 0.74 | 0.90 | -0.17 | -0.13 | -16.0 % | 0.80 | NO EDGE |
 | ts_rsi_pullback | tsmom_28_5 | 0.58 | 0.90 | 0.07 | -0.13 | -7.3 % | 0.74 | NO EDGE |
 | ts_weekday_flat | tsmom_28_5 | 0.54 | 0.90 | -0.29 | -0.13 | -12.4 % | 0.97 | NO EDGE |
+| mb_near_52w_high | max_breakout | 0.52 | 1.30 | -0.60 | 0.86 | -18.6 % | 0.97 | NO EDGE |
 | mb_long_short | max_breakout | 0.43 | 1.30 | -0.52 | 0.86 | -14.1 % | 0.97 | NO EDGE |
 | ts_xs_top4 | tsmom_28_5 | 0.29 | 0.90 | -1.22 | -0.13 | -22.7 % | 0.98 | NO EDGE |
 

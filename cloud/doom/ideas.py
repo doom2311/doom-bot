@@ -182,6 +182,28 @@ def regime_short(P, long_lookback, short_rule, short_lookback, btc_sma, step=1):
     return long_w.sub(short_w.reindex_like(long_w).fillna(0.0), fill_value=0.0)
 
 
+def breakout_volume(P, lookback, vol_days, ratio):
+    """max_breakout, but a breakout counts only on volume at least `ratio` times the average of
+    the previous `vol_days` days. Where volume is unknown (exchange not trading yet), the plain
+    breakout is kept."""
+    w = engine.max_breakout(P, lookback, "max")
+    vol = P["volume"].reindex_like(w)
+    vol = vol.where(vol > 0)
+    avg = vol.rolling(vol_days, min_periods=vol_days).mean().shift(1)
+    unknown = vol.isna() | avg.isna()
+    return w.where((vol >= ratio * avg) | unknown, 0.0)
+
+
+def breakout_near_high(P, lookback, long_days, within):
+    """max_breakout, but only for coins within `within` (e.g. 0.25 = 25 %) of their highest
+    close of the last `long_days` days: a new 20-day high near the 1-year high, not a bounce
+    in a coin far below it."""
+    w = engine.max_breakout(P, lookback, "max")
+    close = P["close"]
+    top = close.rolling(long_days, min_periods=long_days).max()
+    return w.where(close >= (1 - within) * top, 0.0)
+
+
 FAMILIES = {
     "weekday_only": weekday_only,
     "breakout_sma": breakout_sma,
@@ -194,5 +216,7 @@ FAMILIES = {
     "tsmom_blend": tsmom_blend,
     "donchian_hold": donchian_hold,
     "regime_short": regime_short,
+    "breakout_volume": breakout_volume,
+    "breakout_near_high": breakout_near_high,
 }
 engine.FAMILIES.update(FAMILIES)

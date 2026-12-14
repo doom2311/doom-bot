@@ -42,7 +42,8 @@ def synthetic(n_coins=8, days=420, seed=7, end="2026-12-13"):
     prev = close.shift(1)
     return {"close": close, "ret": ret.where(listed),
             "funding": pd.DataFrame(rng.normal(0.0003, 0.0002, close.shape), index=idx, columns=coins),
-            "high_move": hi / prev - 1, "low_move": lo / prev - 1}
+            "high_move": hi / prev - 1, "low_move": lo / prev - 1,
+            "volume": pd.DataFrame(rng.lognormal(10, 0.5, close.shape), index=idx, columns=coins).where(close.notna())}
 
 
 def cut(P, k):

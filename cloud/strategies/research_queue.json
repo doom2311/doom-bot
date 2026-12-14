@@ -241,6 +241,32 @@
    },
    "hypothesis": "Same bear-only filter, but short coins whose 28-day return is negative (re-checked every 5 days in slices): slower than breakdowns, so fewer short squeezes.",
    "source": "Faber (2007) A Quantitative Approach to Tactical Asset Allocation (200-day average regime filter); Moskowitz, Ooi, Pedersen (2012) Time Series Momentum, JFE (trend shorts)"
+  },
+  {
+   "name": "mb_volume_confirm",
+   "registered": "2026-12-15",
+   "challenges": "max_breakout",
+   "family": "breakout_volume",
+   "settings": {
+    "lookback": 20,
+    "vol_days": 20,
+    "ratio": 1.5
+   },
+   "hypothesis": "Breakouts on heavy volume carry real buying and follow through; breakouts on thin volume fail more often (O'Neil's rule: volume at least 40-50 % above average on the breakout day).",
+   "source": "O'Neil (2009) How to Make Money in Stocks; Lee & Swaminathan (2000) Price Momentum and Trading Volume, JF 55(5)"
+  },
+  {
+   "name": "mb_near_52w_high",
+   "registered": "2026-12-15",
+   "challenges": "max_breakout",
+   "family": "breakout_near_high",
+   "settings": {
+    "lookback": 20,
+    "long_days": 365,
+    "within": 0.25
+   },
+   "hypothesis": "Momentum is strongest in assets near their 52-week high (anchoring: traders under-react near the high); a 20-day breakout far below the 1-year high is more likely a bounce.",
+   "source": "George & Hwang (2004) The 52-Week High and Momentum Investing, JF 59(5)"
   }
  ]
 }

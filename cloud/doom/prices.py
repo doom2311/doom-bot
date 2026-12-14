@@ -337,4 +337,5 @@ def panel(coins, folder):
     return {"close": close, "ret": ret.where(listed),
             "funding": col("funding").fillna(0.0),
             "high_move": col("high") / prev - 1, "low_move": col("low") / prev - 1,
+            "volume": col("volume"),
             "source": pd.DataFrame({c: f["source"] for c, f in frames.items()}).reindex(full)}

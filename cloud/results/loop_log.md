@@ -23,3 +23,13 @@ One entry per research cycle (times in IST). History tests only, fake money. A N
 - **New paper challengers:** none.
 - **Next:** a short side that switches off faster when the market turns (e.g. a 50-day BTC filter is a tuned change, so it needs its own pre-registered reason first).
 - Self-tests: all passed (46 checks).
+
+## 2026-12-15 1:08 AM IST (cycle 3)
+
+- **Learned so far:** every change to the breakout book's exit or direction has lost (Turtle hold, mirror shorts, bear shorts). Filters on which breakouts to take came closest (BTC regime 1.69, 200-day average 1.54). So this cycle tests two more entry filters from the literature, with textbook settings.
+- **Ideas added (2):**
+  - `mb_volume_confirm`: take a breakout only on volume at least 1.5x the 20-day average (O'Neil 2009; Lee & Swaminathan 2000). Sharpe 1.28 vs 1.30; older days 1.83 vs 1.62, last 365 days 0.90 vs 0.86; worst drop -10.9 % vs -7.9 %; p = 0.35. **Discarded for now:** about equal to the champion and the gap could be luck; deeper worst drop.
+  - `mb_near_52w_high`: take a breakout only within 25 % of the coin's 1-year high (George & Hwang 2004). Sharpe 0.52 vs 1.30; last 365 days -0.60; worst drop -18.6 %. **Discarded:** in crypto, breakouts far below the yearly high (recoveries) are where much of the profit is.
+- **Data note:** Hyperliquid history has prices but zero volume before each coin started trading there (55 to 691 days per coin); those prices match the market, so they stay in for signals, and the volume filter keeps plain breakouts on those days.
+- **New paper challengers:** none. A `volume` column was added to the price panel (no change to the paper books' rules).
+- Self-tests: all passed (48 checks).
