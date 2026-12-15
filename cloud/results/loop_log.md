@@ -121,3 +121,9 @@ One entry per research cycle (times in IST). History tests only, fake money. A N
 - Check cycles: every other cycle (nights, early mornings, weekends) adds no new rule. It runs one check instead, in turn: paper-book health (daily run on time, books match their rules, catch-up worked), data quality (gaps, stale prices, Hyperliquid vs Lighter), sizing (Monte Carlo at today's vol target), regime (which market state we are in and how the champions did in similar states before).
 - Challenger slots stay at 6 and fill only from ideas that pass at this slower rate.
 - Unchanged: entry bar, Bonferroni promotion after 28+ forward paper days, paper only, no keys.
+
+## 2026-12-15 6:30 PM IST: mb_ensemble_10_20_50 put on paper (USER-APPROVED EXCEPTION, not a pass)
+- What: average of 10, 20 and 50-day breakouts, challenging max_breakout. Research (cycle 4): Sharpe 1.44 vs 1.30, last 365 days 1.79 vs 1.62, total +82% vs +70%, worst drop -8.2% vs -7.9%.
+- It FAILED the entry bar (p = 0.10, bar is 0.05), so it is not a research pass. The user said "Yes, paper test it" on Dec 15, so it runs anyway.
+- Setup: same as the champion. $1,000 fake money, 10% yearly volatility, Lighter prices, start 2026-12-16 (first forward day on the next daily run). Uses 1 of the 6 challenger slots.
+- Promotion unchanged: only through weekly_review.py after 28+ forward paper days and the Bonferroni luck check. Paper only, no keys.

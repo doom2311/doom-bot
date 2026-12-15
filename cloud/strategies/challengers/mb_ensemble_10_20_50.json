@@ -1,0 +1,46 @@
+{
+ "name": "mb_ensemble_10_20_50",
+ "registered": "2026-12-15",
+ "start": "2026-12-16",
+ "challenges": "max_breakout",
+ "family": "combo",
+ "settings": {
+  "parts": [
+   [
+    "max_breakout",
+    {
+     "lookback": 10,
+     "variant": "max"
+    }
+   ],
+   [
+    "max_breakout",
+    {
+     "lookback": 20,
+     "variant": "max"
+    }
+   ],
+   [
+    "max_breakout",
+    {
+     "lookback": 50,
+     "variant": "max"
+    }
+   ]
+  ]
+ },
+ "target_vol": 0.1,
+ "start_cash": 1000,
+ "hypothesis": "One lookback is a guess; averaging 10, 20 and 50-day breakouts (an ensemble, as in trend-following practice) smooths results and depends less on luck in one setting.",
+ "entry": "USER-APPROVED EXCEPTION, not a pass. Failed the p < 0.05 research entry bar (p = 0.10). The user said 'Yes, paper test it' on Dec 15 2026. Promotion still only via weekly_review.py (28+ forward paper days + Bonferroni luck check).",
+ "research": {
+  "sharpe": 1.4444,
+  "sharpe_recent": 1.7865,
+  "champ_sharpe": 1.2998,
+  "p_value": 0.0982,
+  "max_dd_pct": -8.2018,
+  "total_pct": 81.59,
+  "champ_total_pct": 70.45
+ },
+ "oos_sharpe": null
+}
