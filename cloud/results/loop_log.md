@@ -71,7 +71,7 @@ One entry per research cycle (times in IST). History tests only, fake money. A N
 - **Learned so far:** 26 ideas, none passes. Costs were the one part of the breakout book not yet tested.
 - **Idea added (1):**
   - `mb_smooth_half`: move only half way to the breakout book's new target each day (Garleanu & Pedersen 2013). Sharpe 1.05 vs 1.30; older days 1.32 vs 1.62, last 365 days 0.66 vs 0.86; total +67 % vs +70 %; worst drop -14.9 % vs -8.0 %; p = 0.51. **Discarded.**
-- **What it means:** smoothing cut trading costs only from 6.3 % to 6.0 % of the account over four years, because most trading comes from the daily volatility resizing, not from the signal. Being slow to exit made the worst drop almost twice as deep. Costs are not what holds the bot back.
+- **What it means:** smoothing cut trading costs only from 6.3 % to 6.0 % of the account since 2023, because most trading comes from the daily volatility resizing, not from the signal. Being slow to exit made the worst drop almost twice as deep. Costs are not what holds the bot back.
 - **New paper challengers:** none (27 ideas tested).
 - **Next:** one idea per cycle is enough while results keep pointing the same way; next, test a less frequent volatility resize (weekly), since that is where the trading comes from.
 - Self-tests: all passed (55 checks).
