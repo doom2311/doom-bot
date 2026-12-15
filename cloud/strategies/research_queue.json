@@ -404,6 +404,17 @@
    },
    "hypothesis": "The breakout book flips in and out daily; trading only half way to the new target each day (the optimal rule with trading costs) keeps most of the signal while cutting turnover and costs.",
    "source": "Garleanu & Pedersen (2013) Dynamic Trading with Predictable Returns and Transaction Costs, JF 68(6)"
+  },
+  {
+   "name": "mb_relative_btc",
+   "registered": "2026-12-15",
+   "challenges": "max_breakout",
+   "family": "relative_breakout",
+   "settings": {
+    "lookback": 20
+   },
+   "hypothesis": "A coin at a 20-day high only because BTC is rising adds nothing; a coin at a 20-day high measured in BTC is genuinely leading (relative strength), which should be the stronger signal.",
+   "source": "Levy (1967) Relative Strength as a Criterion for Investment Selection, JF 22(4)"
   }
  ]
 }

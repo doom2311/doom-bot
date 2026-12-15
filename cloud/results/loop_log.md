@@ -71,7 +71,16 @@ One entry per research cycle (times in IST). History tests only, fake money. A N
 - **Learned so far:** 26 ideas, none passes. Costs were the one part of the breakout book not yet tested.
 - **Idea added (1):**
   - `mb_smooth_half`: move only half way to the breakout book's new target each day (Garleanu & Pedersen 2013). Sharpe 1.05 vs 1.30; older days 1.32 vs 1.62, last 365 days 0.66 vs 0.86; total +67 % vs +70 %; worst drop -14.9 % vs -8.0 %; p = 0.51. **Discarded.**
-- **What it means:** smoothing cut trading costs only from 6.3 % to 6.0 % of the account since 2023, because most trading comes from the daily volatility resizing, not from the signal. Being slow to exit made the worst drop almost twice as deep. Costs are not what holds the bot back.
+- **What it means:** smoothing cut trading costs only from 6.3 % to 6.0 % of the account since 2023, because the smoothed book still trades a little every day. ~~Most trading comes from the daily volatility resizing.~~ [Correction in cycle 8: resizing is only about 13 % of trading; the rest is the signal itself.] Being slow to exit made the worst drop almost twice as deep. Costs are not what holds the bot back.
 - **New paper challengers:** none (27 ideas tested).
-- **Next:** one idea per cycle is enough while results keep pointing the same way; next, test a less frequent volatility resize (weekly), since that is where the trading comes from.
+- **Next:** one idea per cycle is enough while results keep pointing the same way. ~~Next, test a weekly volatility resize.~~ [Dropped in cycle 8: resizing is too small a share of trading to matter.]
 - Self-tests: all passed (55 checks).
+
+## 2026-12-15 11:08 AM IST (cycle 8)
+
+- **Correction to cycle 7:** I measured where the breakout book's trading comes from: about 13 % from the daily volatility resizing and 87 % from the signal itself. So the planned "weekly resize" idea is dropped; it can't move costs much. Cycle 7's entry is marked with the correction.
+- **Idea added (1):**
+  - `mb_relative_btc`: buy an altcoin when its price in BTC is at a 20-day high, i.e. it is beating BTC (Levy 1967 relative strength). Sharpe 0.31 vs 1.30; older days 1.57 vs 1.62 but last 365 days -1.36 vs 0.86; total +11 % vs +70 %; worst drop -25.7 % vs -8.0 %; p = 0.96. **Discarded:** coins beating BTC in a falling market are often just falling more slowly, so this kept buying in the downturn while the dollar breakout stayed in cash.
+- **Takeaway:** the dollar-price breakout's biggest strength is that it goes to cash in a falling market. Rules that stay invested in a downturn (relative strength, low volatility, shorts) have all lost to it.
+- **New paper challengers:** none (28 ideas tested).
+- Self-tests: all passed (56 checks).

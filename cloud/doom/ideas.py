@@ -258,6 +258,18 @@ def smooth(P, base, base_settings, speed):
     return w.ewm(alpha=speed, adjust=False).mean()
 
 
+def relative_breakout(P, lookback):
+    """Relative strength: buy an altcoin when its price measured in BTC closes at its highest
+    of `lookback` days (it is beating BTC); BTC itself when its dollar price does. Sized by
+    1 / volatility, the book grows with the share of coins with a signal. Long only."""
+    close = P["close"]
+    ratio = close.div(close["BTC"], axis=0)
+    ratio["BTC"] = close["BTC"]
+    hi = ratio.rolling(lookback, min_periods=lookback).max()
+    sig = (ratio >= hi).astype(float)
+    return _book(sig, P, engine._listed(P, lookback))
+
+
 FAMILIES = {
     "weekday_only": weekday_only,
     "breakout_sma": breakout_sma,
@@ -276,5 +288,6 @@ FAMILIES = {
     "low_vol": low_vol,
     "pair_revert": pair_revert,
     "smooth": smooth,
+    "relative_breakout": relative_breakout,
 }
 engine.FAMILIES.update(FAMILIES)
