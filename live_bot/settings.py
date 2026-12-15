@@ -2,7 +2,8 @@
 settings.py - the live runner's settings (live_config.json) and keys (.env).
 
 live_config.json is yours to edit. The runner never changes it. Defaults are safe:
-dry-run (no orders sent), $10 cap, 3 % daily stop, 30 % total stop.
+dry-run (no orders sent), BTC only, one position at Lighter's smallest order, $15 cap,
+no daily stop (your choice on Dec 15), 30 % total stop.
 
 Keys come ONLY from the .env file next to app.py. They are never printed, logged,
 written to the results folder or sent anywhere except Lighter's own signing code.
@@ -18,14 +19,14 @@ KILL_FILE = os.path.join(HERE, "KILL")          # create this file (KILL_SWITCH.
 
 DEFAULTS = {
     "mode": "dry-run",              # "dry-run" or "live". Only YOU change this, in this file.
-    "cap_usd": 10.0,                # the bot sizes as if the account holds at most this much
-    "max_notional_x": 1.0,          # all positions together never above cap_usd x this ($10)
-    "daily_loss_pct": 3.0,          # lose this much of cap_usd in one day: close all until tomorrow
+    "cap_usd": 15.0,                # the bot sizes as if the account holds at most this much
+    "max_notional_x": 1.0,          # all positions together never above cap_usd x this ($15)
+    "daily_loss_pct": 0.0,          # 0 = no daily stop (chosen Dec 15). Above 0: lose this much of cap_usd
+                                    # in one day and everything closes until tomorrow
     "total_stop_pct": 30.0,         # lose this much of the starting value: close all and stop for good
     "max_account_usd": 50.0,        # refuse to run on an account holding more (use a separate wallet)
-    "sizing": "risk_rule",          # "risk_rule" (the paper champion) or "smallest_order" (see LIVE_2_1.md)
-    "coins": ["BTC", "ETH", "SOL", "BNB", "XRP", "ADA", "DOGE", "AVAX", "LINK", "DOT", "LTC",
-              "TRX", "BCH", "NEAR", "UNI", "FIL", "AAVE", "XLM"],
+    "sizing": "smallest_order",     # "smallest_order" (chosen Dec 15) or "risk_rule" (see LIVE_2_1.md)
+    "coins": ["BTC"],               # BTC only (chosen Dec 15 after the $15 size check)
     "lookback": 20,
     "target_vol": 0.10,
     "max_slippage_pct": 1.0,        # a market order never fills worse than this
@@ -63,12 +64,14 @@ def check_config(cfg):
         bad.append("cap_usd must be above 0 and at most 1000")
     if not 0 < float(cfg["max_notional_x"]) <= 3:
         bad.append("max_notional_x must be above 0 and at most 3")
-    if not 0 < float(cfg["daily_loss_pct"]) <= 20:
-        bad.append("daily_loss_pct must be above 0 and at most 20")
+    if not 0 <= float(cfg["daily_loss_pct"]) <= 20:
+        bad.append("daily_loss_pct must be 0 (off) to 20")
     if not 0 < float(cfg["total_stop_pct"]) <= 90:
         bad.append("total_stop_pct must be above 0 and at most 90")
     if cfg["sizing"] not in ("risk_rule", "smallest_order"):
         bad.append("sizing must be 'risk_rule' or 'smallest_order'")
+    if not cfg.get("coins"):
+        bad.append("coins can't be empty")
     if float(cfg["max_account_usd"]) < float(cfg["cap_usd"]):
         bad.append("max_account_usd can't be below cap_usd")
     return bad

@@ -55,13 +55,14 @@ def main():
 
     # ---- sizing rules (pure)
     m = markets()
-    p = runner.plan(cfg(), {"BTC": 0.03, "ETH": 0.05}, {"value": 10.0, "positions": {}}, m)
+    R = dict(cap_usd=10.0, sizing="risk_rule", daily_loss_pct=3.0)          # the first 2.1 settings
+    p = runner.plan(cfg(**R), {"BTC": 0.03, "ETH": 0.05}, {"value": 10.0, "positions": {}}, m)
     ok(not p["orders"] and len(p["skipped"]) == 2,
        "risk rule on $10: positions of $0.30-$0.50 are skipped, not rounded up to Lighter's $10 minimum")
-    p = runner.plan(cfg(), {"BTC": 0.03}, {"value": 5000.0, "positions": {}}, m)
+    p = runner.plan(cfg(**R), {"BTC": 0.03}, {"value": 5000.0, "positions": {}}, m)
     ok(p["equity_used"] == 10.0 and not p["orders"], "a big account is still sized as $10 (cap)")
-    B = dict(sizing="smallest_order", max_notional_x=1.5)
-    p = runner.plan(cfg(sizing="smallest_order"), {"BTC": 0.01}, {"value": 10.0, "positions": {}}, m)
+    B = dict(cap_usd=10.0, sizing="smallest_order", max_notional_x=1.5, daily_loss_pct=3.0)
+    p = runner.plan(cfg(cap_usd=10.0, max_notional_x=1.0), {"BTC": 0.01}, {"value": 10.0, "positions": {}}, m)
     ok(not p["orders"] and p["skipped"],
        "smallest_order with a strict $10 limit: BTC's smallest order ($10.35) is over it, so it is skipped")
     p = runner.plan(cfg(**B), {"BTC": 0.01}, {"value": 10.0, "positions": {}}, m)
@@ -151,10 +152,38 @@ def main():
     ok(not ex.account()["positions"], "a position bigger than the cap (e.g. traded by hand) is closed")
 
     ex, st = fresh()
-    rep = runner.step(cfg(coins=["BTC", "ETH"]), ex, st, out, weights_fn=weights_fn({"BTC": 0.03, "ETH": 0.04}),
-                      today=T0, say=quiet)
-    ok(not ex.sent[1:] and len(rep["skipped"]) == 2 and runner.summary_md(rep, cfg()).count("- Skipped") == 2,
+    rep = runner.step(cfg(coins=["BTC", "ETH"], **R), ex, st, out,
+                      weights_fn=weights_fn({"BTC": 0.03, "ETH": 0.04}), today=T0, say=quiet)
+    ok(not ex.sent[1:] and len(rep["skipped"]) == 2 and runner.summary_md(rep, cfg(**R)).count("- Skipped") == 2,
        "risk rule on $10: nothing is traded and the summary says why for each coin")
+
+    # ---- the settings chosen on Dec 15: BTC only, smallest order, $15 cap, no daily stop
+    D = settings.DEFAULTS
+    ok(D["coins"] == ["BTC"] and D["sizing"] == "smallest_order" and D["cap_usd"] == 15.0
+       and D["daily_loss_pct"] == 0 and D["total_stop_pct"] == 30.0 and D["max_account_usd"] == 50.0
+       and not settings.check_config(cfg()), "defaults: BTC only, smallest order, $15 cap, no daily stop, 30 % total stop")
+    ex, st = fresh(start=15.0)
+    rep = runner.step(cfg(), ex, st, out, weights_fn=weights_fn({"BTC": 0.02}), today=T0, say=quiet)
+    held = ex.account()["positions"]
+    ok(abs(held.get("BTC", 0) - 0.00023) < 1e-12 and not rep["stops"],
+       "default on $15: one BTC position of 0.00023 ($10.35), no protective stop placed")
+    ex.set_prices({"BTC": 40500})                    # -10 % = -$1.04 today
+    runner.step(cfg(), ex, st, out, daily=False, today=T0 + timedelta(hours=3), say=quiet)
+    ok("BTC" in ex.account()["positions"] and not st.get("paused") and not st.get("halted"),
+       "no daily stop: a 10 % BTC drop in a day does not close the position")
+    rep = runner.step(cfg(), ex, st, out, weights_fn=weights_fn({}), today=T0 + timedelta(days=1), say=quiet)
+    ok(not ex.account()["positions"] and any(o["reduce_only"] for o in rep["orders"]),
+       "default: the next day with no BTC breakout, the position is closed (reduce-only)")
+    ok("daily stop off" in runner.summary_md(rep, cfg()) and "BTC only" in runner.summary_md(rep, cfg()),
+       "the summary says BTC only and daily stop off")
+    ex, st = fresh(start=15.0)
+    st.update(start_value=15.0, start_date="2026-12-18", day="2026-12-19", day_start_value=10.4)
+    ex.s["cash"] = 10.4
+    runner.step(cfg(), ex, st, out, weights_fn=weights_fn({"BTC": 0.02}), today=T0, say=quiet)
+    ok(st.get("halted", "").startswith("total stop") and not ex.sent[1:],
+       "total stop still on: $15 falling to $10.40 (below $10.50) stops the bot")
+    ok(not settings.check_config(cfg(daily_loss_pct=0)) and settings.check_config(cfg(daily_loss_pct=-1))
+       and settings.check_config(cfg(coins=[])), "daily stop 0 means off; a negative value or no coins is refused")
 
     # ---- settings and keys
     ok(settings.DEFAULTS["mode"] == "dry-run", "dry-run is the default")

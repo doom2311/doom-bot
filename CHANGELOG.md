@@ -19,8 +19,18 @@ changed, based on the monthly report.
 - 28 new self-tests on a fake exchange (`python test_live.py`).
 - Uses `cloud\doom` (the same maths as the cloud paper books) for the signal.
 
+### Update the same day: BTC only, $15, no daily stop
+- You chose "BTC only, no stop" after the $15 size check
+  (`cloud\slots_mc.py`, results in `cloud\results\research\slots_15usd.md`).
+- New defaults: `coins` BTC only, `sizing` smallest_order (one position of about
+  $10 when BTC closes at a 20-day high, closed when the signal ends), `cap_usd`
+  15, `daily_loss_pct` 0 (off, no stop orders on Lighter). Total stop 30 %, kill
+  switch, the $50 account limit and dry-run by default are unchanged.
+- 35 self-tests (7 new for these settings).
+
 ### How to update
-- Unzip over your folder as usual; `results\` stays. Then follow
+- Unzip over your folder as usual; `results\` stays. If you already ran the
+  first 2.1, delete `live_config.json` and `results\live` first. Then follow
   `LIVE_2_1.md` step 1 (dry run). Nothing trades with real money until you
   change `live_config.json` yourself.
 

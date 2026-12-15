@@ -2,12 +2,12 @@
 live_runner.py  -  Doom Bot 2.1: the breakout champion on Lighter with a small capped balance.
 
 Starts in DRY-RUN: it reads Lighter's real prices and market rules, and trades a pretend
-$10 account. No key needed, nothing is sent. Real orders only after YOU set
+$15 account. No key needed, nothing is sent. Real orders only after YOU set
 "mode": "live" in live_config.json and fill .env (see LIVE_2_1.md).
 
   python live_runner.py            one run now (daily step if not done today, else safety check)
   python live_runner.py --watch    keep running: safety check every 5 minutes, daily step after 00:05 UTC
-  python live_runner.py --check    show what $10 can and can't trade on Lighter today (sends nothing)
+  python live_runner.py --check    show what the account can and can't trade on Lighter today (sends nothing)
   python live_runner.py --kill     close every position, cancel every order, stop
   python live_runner.py --resume   start again after a kill switch or total stop
   python live_runner.py --status   print the last summary
@@ -62,9 +62,9 @@ def check(cfg):
             continue
         mo = m[c].smallest_size() * m[c].price
         print(f"{c:6} {m[c].price:>12,.4f} {('$%.2f' % mo):>15}  {'yes' if mo <= limit + 1e-9 else 'no'}")
-    print("\nThe champion rule (10 % yearly volatility) usually wants $0.10 to $0.70 per coin on a $10\n"
-          "account, far below these minimums, so with sizing 'risk_rule' almost every signal is skipped.\n"
-          "See LIVE_2_1.md for the 'smallest_order' choice.")
+    print(f"\nSizing is '{cfg['sizing']}'. With 'smallest_order' the bot holds one position at the smallest\n"
+          "order above when the coin closes at its 20-day high, and closes it when the signal ends.\n"
+          "If a coin says 'no', its smallest order is over the limit and the bot will skip it.")
 
 
 def main():

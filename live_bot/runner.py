@@ -2,18 +2,20 @@
 runner.py - one step of the live bot, and every safety rule around it.
 
 Daily step (once per UTC day, after the day's close):
-  1. Safety first: kill switch file, total stop, daily stop, account too big.
-  2. Signal: the paper champion (max_breakout 20-day, 10 % yearly volatility) on Lighter's
-     daily prices, decided on the last closed day, exactly like the cloud paper book.
-  3. Size: as if the account held at most cap_usd ($10). An order smaller than Lighter's
-     minimum is SKIPPED and written down. Sizes are only ever rounded down, never up.
+  1. Safety first: kill switch file, total stop, daily stop (if on), account too big.
+  2. Signal: the paper champion's breakout rule (20-day high) on Lighter's daily prices,
+     decided on the last closed day, exactly like the cloud paper book. Default coins: BTC only.
+  3. Size: 'smallest_order' (default) holds one position at Lighter's smallest allowed size
+     (about $10). 'risk_rule' sizes as if the account held at most cap_usd. An order smaller
+     than Lighter's minimum is SKIPPED and written down. Sizes are only ever rounded down.
      All positions together never above cap_usd x max_notional_x.
-  4. Trade with market orders (worst price limited by max_slippage_pct).
-  5. Protect: one reduce-only stop per position on the exchange, so the day's loss stays
-     inside daily_loss_pct even when the laptop is off.
+  4. Trade with market orders (worst price limited by max_slippage_pct). When the signal
+     ends, the position is closed with a reduce-only order.
+  5. Protect (only if daily_loss_pct is above 0; it is 0 by default): one reduce-only stop
+     per position on the exchange, so the day's loss stays inside daily_loss_pct.
   6. Write results\\live\\daily_summary.md (paste it in chat) and history.csv.
 
-Safety check only (watch mode, every 5 minutes): kill switch, total stop, daily stop.
+Safety check only (watch mode, every 5 minutes): kill switch, total stop, daily stop (if on).
 """
 import csv
 import json
@@ -235,16 +237,17 @@ def step(cfg, ex, state, out, daily=True, weights_fn=signal_weights, today=None,
         rep["notes"].append(f"Total stop: the account fell to ${value:.2f} (limit ${stop_line:.2f}). "
                             "Closed everything and stopped.")
         return _finish(ex, rep, state)
+    daily_on = float(cfg["daily_loss_pct"]) > 0
     daily_usd = cap * float(cfg["daily_loss_pct"]) / 100
     lost_today = state["day_start_value"] - value
-    if lost_today >= daily_usd:
+    if daily_on and lost_today >= daily_usd:
         if acc["positions"]:
             rep["closed"] = _close_all(ex, markets, acc, out, "daily stop")
         state["paused"] = "daily stop"
         rep["notes"].append(f"Daily stop: down ${lost_today:.2f} today (limit ${daily_usd:.2f}). "
                             "Flat until tomorrow's run.")
         return _finish(ex, rep, state)
-    if state.get("paused") == "daily stop":
+    if daily_on and state.get("paused") == "daily stop":
         rep["notes"].append("Daily stop hit earlier today: flat until tomorrow.")
         return _finish(ex, rep, state)
 
@@ -290,7 +293,7 @@ def step(cfg, ex, state, out, daily=True, weights_fn=signal_weights, today=None,
 
     # 5. protective stops for the rest of the day's loss allowance
     allowance = daily_usd - max(0.0, state["day_start_value"] - float(acc["value"]))
-    if acc["positions"] and daily:        # stops are placed by the daily step and stay on the exchange
+    if acc["positions"] and daily and daily_on:   # stops are placed by the daily step and stay on the exchange
         stops, d = stop_prices(cfg, acc, markets, allowance)
         if stops is None:
             rep["closed"] = _close_all(ex, markets, acc, out, "no loss allowance left today")
@@ -338,7 +341,8 @@ def summary_md(rep, cfg):
     for n in rep.get("notes") or []:
         lines.append(f"- {n}")
     st = rep["state"]
-    lines.append(f"- Limits: cap ${float(cfg['cap_usd']):.0f}, daily stop {cfg['daily_loss_pct']} %, "
+    daily_txt = f"daily stop {cfg['daily_loss_pct']} %" if float(cfg["daily_loss_pct"]) > 0 else "daily stop off"
+    lines.append(f"- Limits: {', '.join(cfg.get('coins') or [])} only, cap ${float(cfg['cap_usd']):.0f}, {daily_txt}, "
                  f"total stop {cfg['total_stop_pct']} %. "
                  + (f"STOPPED: {st['halted']}" if st.get("halted") else "Running."))
     return "\n".join(lines) + "\n"
