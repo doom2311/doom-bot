@@ -4,6 +4,26 @@ Version numbers: a minor step (1.1) for tuning, a major step (2.0) for new
 strategies or features. Each release lists what worked, what didn't and what
 changed, based on the monthly report.
 
+## Doom Bot 2.1 (15 December 2026)
+
+### Why
+- You asked for a live version of the breakout bot with a $10 wallet.
+
+### What changed
+- New **live runner** (`live_runner.py`, `live_bot\`): the paper champion on Lighter,
+  dry-run by default, $10 cap, 3 % daily stop (as stop orders on Lighter), 30 %
+  total stop, kill switch, refuses accounts over $50. See `LIVE_2_1.md`.
+- Lighter's smallest order is $10 per coin, so on $10 the champion's risk rule
+  skips almost every trade. A second setting, `smallest_order`, trades BTC only
+  at Lighter's smallest size. Your choice; the default is the risk rule.
+- 28 new self-tests on a fake exchange (`python test_live.py`).
+- Uses `cloud\doom` (the same maths as the cloud paper books) for the signal.
+
+### How to update
+- Unzip over your folder as usual; `results\` stays. Then follow
+  `LIVE_2_1.md` step 1 (dry run). Nothing trades with real money until you
+  change `live_config.json` yourself.
+
 ## Doom Bot 2.0.1 (14 December 2026)
 
 ### Why
