@@ -65,7 +65,10 @@ def log_event(out, kind, **info):
 def signal_weights(cfg, today=None, say=print, units=None):
     """Champion weights for today (decided at the last closed UTC day). Returns
     (weights {coin: w}, as_of date string, funding unit, note)."""
+    import pandas as pd
     from doom import engine, prices
+    today = pd.Timestamp(today or now_utc())
+    today = today.tz_localize("UTC") if today.tzinfo is None else today.tz_convert("UTC")
     rep = prices.update(cfg["coins"], PRICE_DIR, today=today, say=say, only="Lighter",
                         known_units=({"Lighter": units} if units else None))
     if not rep.get("source"):

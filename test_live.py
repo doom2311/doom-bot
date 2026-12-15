@@ -185,6 +185,21 @@ def main():
     ok(not settings.check_config(cfg(daily_loss_pct=0)) and settings.check_config(cfg(daily_loss_pct=-1))
        and settings.check_config(cfg(coins=[])), "daily stop 0 means off; a negative value or no coins is refused")
 
+    # ---- the real signal step gets a plain datetime from step(); it must not crash (bug found Dec 15)
+    sys.path.insert(0, os.path.join(runner.ROOT, "cloud"))
+    from doom import prices as _prices
+    seen, real_update = {}, _prices.update
+    def fake_update(coins, folder, today=None, **k):
+        seen["today"] = today
+        return {"source": None, "tried": {"Lighter": "offline in the test"}}
+    _prices.update = fake_update
+    try:
+        w, _, _, note = runner.signal_weights(cfg(), today=T0, say=quiet)
+        ok(w is None and "did not load" in note and hasattr(seen["today"], "floor"),
+           "signal step accepts a plain datetime and passes the price loader a timestamp it can round")
+    finally:
+        _prices.update = real_update
+
     # ---- settings and keys
     ok(settings.DEFAULTS["mode"] == "dry-run", "dry-run is the default")
     ok(settings.live_keys({})[0] is None, "live mode refuses to start with no keys in .env")

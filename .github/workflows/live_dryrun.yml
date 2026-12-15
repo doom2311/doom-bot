@@ -1,0 +1,59 @@
+name: Doom Bot 2.1 dry-run check
+
+# Read-only check of the 2.1 live runner against Lighter's real PUBLIC data.
+# No secrets are used, no key exists here, and nothing calls an order endpoint.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/github-actions-paper-bot-y420nd]
+    paths:
+      - "live_bot/**"
+      - "live_runner.py"
+      - "live_dryrun_ci.py"
+      - "test_live.py"
+      - ".github/workflows/live_dryrun.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: doom-bot-live-dryrun
+  cancel-in-progress: false
+
+jobs:
+  dryrun:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: cloud/requirements.txt
+      - run: pip install -r cloud/requirements.txt
+
+      - name: Live runner self-tests (fake exchange)
+        run: python test_live.py
+
+      - name: Market check (same as CHECK_LIVE.bat)
+        run: python live_runner.py --check
+
+      - name: One dry-run daily step on real Lighter data
+        id: dry
+        run: python live_dryrun_ci.py
+
+      - name: Save the result to the repo
+        if: always()
+        run: |
+          git config user.name "doom-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add cloud/results/live_dryrun.md
+          if git diff --cached --quiet; then echo "nothing new"; exit 0; fi
+          git commit -m "2.1 dry-run check on Lighter public data $(date -u +%Y-%m-%d)"
+          for i in 1 2 3; do
+            git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && exit 0
+            sleep 5
+          done
+          exit 1
