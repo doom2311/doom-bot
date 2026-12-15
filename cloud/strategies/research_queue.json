@@ -388,6 +388,22 @@
    },
    "hypothesis": "A market-neutral source: ETH and BTC move together, so when ETH/BTC is 2 standard deviations from its 20-day average, bet on a return to the average (textbook pairs rule). Expect it to be weak at daily speed after costs, as Fil & Kristoufek found; testing to check.",
    "source": "Gatev, Goetzmann & Rouwenhorst (2006) Pairs Trading, RFS 19(3); Fil & Kristoufek (2020) Pairs Trading in Cryptocurrency Markets, IEEE Access"
+  },
+  {
+   "name": "mb_smooth_half",
+   "registered": "2026-12-15",
+   "challenges": "max_breakout",
+   "family": "smooth",
+   "settings": {
+    "base": "max_breakout",
+    "base_settings": {
+     "lookback": 20,
+     "variant": "max"
+    },
+    "speed": 0.5
+   },
+   "hypothesis": "The breakout book flips in and out daily; trading only half way to the new target each day (the optimal rule with trading costs) keeps most of the signal while cutting turnover and costs.",
+   "source": "Garleanu & Pedersen (2013) Dynamic Trading with Predictable Returns and Transaction Costs, JF 68(6)"
   }
  ]
 }

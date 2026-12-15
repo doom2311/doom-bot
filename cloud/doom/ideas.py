@@ -251,6 +251,13 @@ def pair_revert(P, a, b, lookback, entry, exit):
     return w
 
 
+def smooth(P, base, base_settings, speed):
+    """Any rule, but each day the book moves only `speed` (e.g. 0.5 = half) of the way from
+    yesterday's positions to the rule's new target: fewer trades, lower costs."""
+    w = engine.FAMILIES[base](P, **(base_settings or {}))
+    return w.ewm(alpha=speed, adjust=False).mean()
+
+
 FAMILIES = {
     "weekday_only": weekday_only,
     "breakout_sma": breakout_sma,
@@ -268,5 +275,6 @@ FAMILIES = {
     "regime_filter": regime_filter,
     "low_vol": low_vol,
     "pair_revert": pair_revert,
+    "smooth": smooth,
 }
 engine.FAMILIES.update(FAMILIES)
