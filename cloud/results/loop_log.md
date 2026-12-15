@@ -104,3 +104,13 @@ One entry per research cycle (times in IST). History tests only, fake money. A N
 - **What it means:** if the edge holds, the book could later run at 15 % volatility (1.5x today's size) and stay well inside the safety line even if the edge is only half as good. 20 % passes the 30 % line but gives a 3 in 10 chance of a 20 % drop in the cautious case. Nothing changes now: the paper books stay at 10 % until forward days confirm the edge.
 - **New paper challengers:** none.
 - Self-tests: all passed (57 checks).
+
+## 2026-12-15 5:08 PM IST (cycle 11: data check, not a new rule)
+- Question: do the Hyperliquid prices used for research match the Lighter prices the paper books trade on? If not, research wins might not carry over.
+- Overlap: 394 days (2025-11-16 to 2026-12-14), 18 coins.
+- Daily returns: correlation per coin at least 0.9956 (FIL), median 0.99955. Average daily gap 0.02% for BTC/ETH/SOL, worst FIL 0.27%, DOT 0.22%, XLM 0.19%, BCH 0.16%.
+- Champion books on both price sets (same Lighter funding, 334 scored days):
+  - max_breakout: Hyperliquid Sharpe 0.98, +14.3%, worst drop -4.9%; Lighter Sharpe 1.20, +18.0%, worst drop -3.8%. Daily pnl correlation 0.994.
+  - tsmom_28_5: Hyperliquid -0.18, -2.1%; Lighter -0.09, -1.3%. Daily pnl correlation 0.999.
+- Finding: research data and paper data agree closely, so research results should carry over. Hyperliquid scores come out slightly lower, so the research bar is, if anything, a little strict.
+- No new idea added, no challengers (29 ideas tested so far). Nothing changed in the bot.
