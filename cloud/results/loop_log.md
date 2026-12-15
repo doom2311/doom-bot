@@ -163,3 +163,8 @@ One entry per research cycle (times in IST). History tests only, fake money. A N
 - All 10 workflow runs in the last day succeeded: 9 research runs and the new 2.1 dry-run check on Lighter public data.
 - Challenger mb_ensemble_10_20_50 is in strategies/challengers and starts with the next daily run (2026-12-16); its first forward day is scored the day after.
 - Nothing changed in the bot. Next check in turn: data quality (after the 5:45 AM daily run adds 2026-12-15).
+
+## 2026-12-16 5:07 AM IST: check cycle (data quality), no new rule
+- No new prices since the 9:07 PM data check: the 2026-12-15 daily candle closes at 00:00 UTC (5:30 AM IST) and the daily run fetches it at 5:45 AM. The cached data is the same as at that check (all 18 coins to 2026-12-14, no gaps, no broken candles), so there was nothing new to check.
+- The next check cycle repeats the data-quality check on the 2026-12-15 candle and the challenger's first run.
+- Nothing changed in the bot.
