@@ -415,6 +415,17 @@
    },
    "hypothesis": "A coin at a 20-day high only because BTC is rising adds nothing; a coin at a 20-day high measured in BTC is genuinely leading (relative strength), which should be the stronger signal.",
    "source": "Levy (1967) Relative Strength as a Criterion for Investment Selection, JF 22(4)"
+  },
+  {
+   "name": "ts_ma50_breadth",
+   "registered": "2026-12-15",
+   "challenges": "tsmom_28_5",
+   "family": "ma_trend",
+   "settings": {
+    "ma_days": 50
+   },
+   "hypothesis": "The breakout book's strength is shrinking to cash in downturns. A price-above-50-day-average rule (profitable on crypto in Corbet et al. 2019) sized by the share of coins in an uptrend should give the trend book the same property, unlike tsmom_28_5 which stays fully invested whenever any coin is up.",
+   "source": "Brock, Lakonishok & LeBaron (1992) Simple Technical Trading Rules, JF 47(5); Corbet, Eraslan, Lucey & Sensoy (2019) The effectiveness of technical trading rules in cryptocurrency markets, Finance Research Letters"
   }
  ]
 }

@@ -270,6 +270,15 @@ def relative_breakout(P, lookback):
     return _book(sig, P, engine._listed(P, lookback))
 
 
+def ma_trend(P, ma_days):
+    """Moving-average rule: hold a coin while it closes above its `ma_days`-day average.
+    Sized by 1 / volatility; the book grows with the share of coins above their average,
+    so it shrinks toward cash in a broad downturn. Long only."""
+    close = P["close"]
+    sig = (close > close.rolling(ma_days, min_periods=ma_days).mean()).astype(float)
+    return _book(sig, P, engine._listed(P, ma_days))
+
+
 FAMILIES = {
     "weekday_only": weekday_only,
     "breakout_sma": breakout_sma,
@@ -289,5 +298,6 @@ FAMILIES = {
     "pair_revert": pair_revert,
     "smooth": smooth,
     "relative_breakout": relative_breakout,
+    "ma_trend": ma_trend,
 }
 engine.FAMILIES.update(FAMILIES)

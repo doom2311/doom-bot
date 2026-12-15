@@ -84,3 +84,12 @@ One entry per research cycle (times in IST). History tests only, fake money. A N
 - **Takeaway:** the dollar-price breakout's biggest strength is that it goes to cash in a falling market. Rules that stay invested in a downturn (relative strength, low volatility, shorts) have all lost to it.
 - **New paper challengers:** none (28 ideas tested).
 - Self-tests: all passed (56 checks).
+
+## 2026-12-15 1:07 PM IST (cycle 9)
+
+- **Learned so far:** the breakout book wins because it shrinks to cash when few coins are rising. This cycle gives the weak 28-day trend book the same property.
+- **Idea added (1):**
+  - `ts_ma50_breadth`: hold coins closing above their 50-day average, with the book sized by the share of coins in an uptrend (Brock, Lakonishok & LeBaron 1992; Corbet et al. 2019 on crypto). Sharpe 0.84 vs 0.87; older days 1.20 vs 1.31, last 365 days 0.10 vs -0.22; total +34 % vs +34 %; worst drop -18.9 % vs -13.8 %; p = 0.52. **Discarded:** about the same profit with a deeper worst drop.
+- **What it means:** shrinking with breadth helped the trend book a little in the last year but not overall; the 50-day average is slower to leave than a 20-day high, which shows in the deeper drop. Nine cycles in, the breakout book remains the best rule found, and nothing has earned a paper slot beside it.
+- **New paper challengers:** none (29 ideas tested).
+- Self-tests: all passed (57 checks).
