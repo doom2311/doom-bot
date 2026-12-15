@@ -54,3 +54,13 @@ One entry per research cycle (times in IST). History tests only, fake money. A N
 - **New paper challengers:** none.
 - **Next:** stop adding filters to the breakout book (6 tried, none passes); look for a different source of return to add alongside it.
 - Self-tests: all passed (52 checks).
+
+## 2026-12-15 7:08 AM IST (cycle 6)
+
+- **Learned so far:** six filters on the breakout book have all failed the entry bar, so this cycle tries two different sources of return instead, both aimed at the weak 28-day trend book.
+- **Ideas added (2):**
+  - `ts_low_vol_5`: hold the 5 calmest coins by 60-day volatility (Burggraf & Rudolf 2021; Frazzini & Pedersen 2014). Sharpe 0.41 vs 0.90; last 365 days -1.24 vs -0.13; total +14 % vs +36 %; worst drop -20.2 % vs -13.0 %; p = 0.88. **Discarded:** calm coins still fall with the market; no low-volatility premium here.
+  - `pair_eth_btc`: ETH/BTC pairs trade, enter at 2 standard deviations from the 20-day average, exit at the average (Gatev, Goetzmann & Rouwenhorst 2006). Sharpe 0.32 vs 0.90; older days -0.09, last 365 days 1.18 vs -0.13; total +8 % vs +36 %; worst drop -16.5 %; p = 0.83. **Discarded:** lost on 2023-2025, matching Fil & Kristoufek (2020) that daily crypto pairs trading is weak after costs.
+- **New paper challengers:** none (26 ideas tested so far).
+- **Running note:** the daily paper run due at 5:45 AM IST had not started on GitHub by 7:08 AM IST (scheduled runs can be late or skipped). No days are lost: the next run catches up every missed day.
+- Self-tests: all passed (54 checks).

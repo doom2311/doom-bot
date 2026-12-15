@@ -212,6 +212,45 @@ def regime_filter(P, base, base_settings, btc_sma):
     return w.where(on, 0.0, axis=0)
 
 
+def low_vol(P, n, vol_days, step):
+    """Hold the `n` listed coins with the lowest `vol_days`-day volatility, sized by
+    1 / volatility, re-checked every `step` days in slices. Long only."""
+    vol = P["ret"].rolling(vol_days, min_periods=vol_days).std()
+    vol = vol.where(engine._listed(P, vol_days))
+    pick = (vol.rank(axis=1, method="first") <= n) & vol.notna()
+    raw = (1 / vol).where(pick, 0.0).fillna(0.0)
+    w = raw.div(raw.sum(axis=1).replace(0, np.nan), axis=0).fillna(0.0)
+    if step <= 1:
+        return w
+    parts = [engine._every(w.iloc[k:], step).reindex(w.index).fillna(0.0) for k in range(step)]
+    return sum(parts) / float(step)
+
+
+def pair_revert(P, a, b, lookback, entry, exit):
+    """Pairs trade on coin a vs coin b: z = how far log(a/b) is from its `lookback`-day
+    average, in standard deviations. Above +entry: short a, long b; below -entry: long a,
+    short b; close when z gets back to `exit` (0 = the average). Half the book on each leg."""
+    close = P["close"]
+    s = np.log(close[a] / close[b])
+    z = (s - s.rolling(lookback, min_periods=lookback).mean()) / s.rolling(lookback, min_periods=lookback).std()
+    pos, out = 0.0, []
+    for v in z.values:
+        if np.isnan(v):
+            pos = 0.0
+        elif pos == 0.0 and v > entry:
+            pos = -1.0
+        elif pos == 0.0 and v < -entry:
+            pos = 1.0
+        elif (pos < 0 and v <= exit) or (pos > 0 and v >= -exit):
+            pos = 0.0
+        out.append(pos)
+    p = pd.Series(out, index=close.index)
+    w = pd.DataFrame(0.0, index=close.index, columns=close.columns)
+    w[a] = 0.5 * p
+    w[b] = -0.5 * p
+    return w
+
+
 FAMILIES = {
     "weekday_only": weekday_only,
     "breakout_sma": breakout_sma,
@@ -227,5 +266,7 @@ FAMILIES = {
     "breakout_volume": breakout_volume,
     "breakout_near_high": breakout_near_high,
     "regime_filter": regime_filter,
+    "low_vol": low_vol,
+    "pair_revert": pair_revert,
 }
 engine.FAMILIES.update(FAMILIES)

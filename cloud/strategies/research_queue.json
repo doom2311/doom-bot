@@ -360,6 +360,34 @@
    },
    "hypothesis": "One book holding half breakout and half 28-day trend, both only while BTC is above its 200-day average: two signals plus one market filter should be smoother than breakouts alone.",
    "source": "Faber (2007) A Quantitative Approach to Tactical Asset Allocation, JWM (200-day average); follows cycle 4's finding that a BTC regime filter helped both books"
+  },
+  {
+   "name": "ts_low_vol_5",
+   "registered": "2026-12-15",
+   "challenges": "tsmom_28_5",
+   "family": "low_vol",
+   "settings": {
+    "n": 5,
+    "vol_days": 60,
+    "step": 5
+   },
+   "hypothesis": "A different return source from trend: the low-volatility anomaly (calmer assets earn more per unit of risk). Hold the 5 calmest coins by 60-day volatility, sized by 1 / volatility.",
+   "source": "Burggraf & Rudolf (2021) Cryptocurrencies and the low volatility anomaly, Finance Research Letters; Frazzini & Pedersen (2014) Betting Against Beta, JFE"
+  },
+  {
+   "name": "pair_eth_btc",
+   "registered": "2026-12-15",
+   "challenges": "tsmom_28_5",
+   "family": "pair_revert",
+   "settings": {
+    "a": "ETH",
+    "b": "BTC",
+    "lookback": 20,
+    "entry": 2.0,
+    "exit": 0.0
+   },
+   "hypothesis": "A market-neutral source: ETH and BTC move together, so when ETH/BTC is 2 standard deviations from its 20-day average, bet on a return to the average (textbook pairs rule). Expect it to be weak at daily speed after costs, as Fil & Kristoufek found; testing to check.",
+   "source": "Gatev, Goetzmann & Rouwenhorst (2006) Pairs Trading, RFS 19(3); Fil & Kristoufek (2020) Pairs Trading in Cryptocurrency Markets, IEEE Access"
   }
  ]
 }
