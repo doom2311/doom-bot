@@ -142,3 +142,8 @@ One entry per research cycle (times in IST). History tests only, fake money. A N
 - Funding over the last 30 days averages 0.002 % a day; the largest single day is 0.25 %, normal for a funding spike.
 - Moves over 15 % in the last 30 days: only 2026-12-04, when 10 coins rose 15-22 % together. A market-wide day, already matched against Hyperliquid in cycle 11.
 - Nothing changed in the bot. Next check in turn: sizing.
+
+## 2026-12-15 11:07 PM IST: check cycle (sizing), no new rule
+- Paper books: re-ran sizing_mc.py on prices to 2026-12-14. Same numbers as cycle 10 (no new day of data since). At today's 10 % target: typical year +15.2 %, bad year (1 in 20) -3.8 %, 0.0 % chance of a 30 % drop; half the edge: +6.0 %, -11.5 %, 0.0 %. Paper books stay at 10 %.
+- Live 2.1 (BTC only, one $10.29 position on $15): re-ran the $15 size check with Lighter's real BTC maintenance margin of 1.2 % (read by the GitHub dry-run check; the size check had assumed 1 %). No change: typical year +11.5 % (+5.2 % with half the edge), bad year -8.3 % (-14.6 %), 0 % chance of a 30 % drop (0.08 % with half the edge), 0 % liquidation. Even a 5 % maintenance margin gives the same answer, because the position is only about 0.7x and BTC's worst fall while held since 2023 was 8.2 %.
+- Nothing changed in the bot. Next check in turn: regime.
