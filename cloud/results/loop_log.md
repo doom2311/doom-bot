@@ -157,3 +157,9 @@ One entry per research cycle (times in IST). History tests only, fake money. A N
 - Reading: in markets like this one the breakout book mostly waits in cash and loses only a little when it does trade; tsmom loses more. Gating both books on BTC's 200-day average was already tested (mb_btc_regime_200, ts_btc_regime_200, combo_regime_200) and did not pass, so no new idea from this.
 - Live 2.1 (BTC only): BTC is 24.5 % below its 20-day high, so it stays in cash until BTC makes a new 20-day high.
 - Nothing changed in the bot. Next check in turn: paper-book health.
+
+## 2026-12-16 3:07 AM IST: check cycle (paper-book health), no new rule
+- No daily paper run since the last health check (next one is due 00:15 UTC = 5:45 AM IST). The last one (2026-12-15 01:44 UTC) is still the latest: ok, self-tests passed, both books $1,000.00 in cash.
+- All 10 workflow runs in the last day succeeded: 9 research runs and the new 2.1 dry-run check on Lighter public data.
+- Challenger mb_ensemble_10_20_50 is in strategies/challengers and starts with the next daily run (2026-12-16); its first forward day is scored the day after.
+- Nothing changed in the bot. Next check in turn: data quality (after the 5:45 AM daily run adds 2026-12-15).
