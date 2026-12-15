@@ -135,3 +135,10 @@ One entry per research cycle (times in IST). History tests only, fake money. A N
 - Data: no missing prices on the last day; the largest move in 30 days was FIL +21.8% on 2026-12-04, already confirmed against Hyperliquid in cycle 11.
 - Challenger mb_ensemble_10_20_50 is in place and starts with the 2026-12-16 run; nothing to check yet.
 - Nothing changed in the bot. Next check in turn: data quality.
+
+## 2026-12-15 9:07 PM IST: check cycle (data quality), no new rule
+- Paper prices (data/daily) and research prices (data/research): all 18 coins end on 2026-12-14, no missing days, no duplicate days, no broken candles (high below close, low above open, zero prices), no stuck prices (no coin unchanged 3 days running).
+- BTC's 2026-12-14 close in the paper cache ($45,718.50) matches what the GitHub dry-run check of 2.1 loaded from Lighter today.
+- Funding over the last 30 days averages 0.002 % a day; the largest single day is 0.25 %, normal for a funding spike.
+- Moves over 15 % in the last 30 days: only 2026-12-04, when 10 coins rose 15-22 % together. A market-wide day, already matched against Hyperliquid in cycle 11.
+- Nothing changed in the bot. Next check in turn: sizing.
