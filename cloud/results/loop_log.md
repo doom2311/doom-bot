@@ -114,3 +114,10 @@ One entry per research cycle (times in IST). History tests only, fake money. A N
   - tsmom_28_5: Hyperliquid -0.18, -2.1%; Lighter -0.09, -1.3%. Daily pnl correlation 0.999.
 - Finding: research data and paper data agree closely, so research results should carry over. Hyperliquid scores come out slightly lower, so the research bar is, if anything, a little strict.
 - No new idea added, no challengers (29 ideas tested so far). Nothing changed in the bot.
+
+## 2026-12-15 6:25 PM IST: slower pace (user said yes: "Yes, slow it down")
+- Why: every new rule tested is another chance for a weak idea to pass by luck (about 1 in 20 at the 0.05 bar). The problem is luck, not speed.
+- Rule cycles: new rules only in the 11 AM, 1 PM, 3 PM and 5 PM IST cycles, Monday to Friday. At most one new rule per rule cycle, so at most 4 a weekday.
+- Check cycles: every other cycle (nights, early mornings, weekends) adds no new rule. It runs one check instead, in turn: paper-book health (daily run on time, books match their rules, catch-up worked), data quality (gaps, stale prices, Hyperliquid vs Lighter), sizing (Monte Carlo at today's vol target), regime (which market state we are in and how the champions did in similar states before).
+- Challenger slots stay at 6 and fill only from ideas that pass at this slower rate.
+- Unchanged: entry bar, Bonferroni promotion after 28+ forward paper days, paper only, no keys.
