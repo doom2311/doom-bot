@@ -93,3 +93,14 @@ One entry per research cycle (times in IST). History tests only, fake money. A N
 - **What it means:** shrinking with breadth helped the trend book a little in the last year but not overall; the 50-day average is slower to leave than a 20-day high, which shows in the deeper drop. Nine cycles in, the breakout book remains the best rule found, and nothing has earned a paper slot beside it.
 - **New paper challengers:** none (29 ideas tested).
 - Self-tests: all passed (57 checks).
+
+## 2026-12-15 3:08 PM IST (cycle 10: sizing, not a new rule)
+
+- **Why no new rule this cycle:** 29 ideas have been tested and every extra test raises the chance that one passes by luck. The user's second goal is more profit, and size is a lever that needs no new rule, so this cycle measured how big the breakout book could safely be.
+- **Method:** the breakout book's daily results since Aug 2023, rescaled to 10/15/20/30 % yearly volatility, 5,000 one-year Monte Carlo paths (20-day blocks). Also a cautious case with half the tested edge, since history tests flatter a rule. New script `sizing_mc.py`, results in `results/research/sizing.md`.
+- **Results (typical year / chance of a 30 % drop):**
+  - As tested: 10 % gives +15 % / 0 %; 15 % gives +23 % / 0 %; 20 % gives +31 % / 0 %; 30 % gives +47 % / 3 %.
+  - Half the edge: 10 % gives +6 % / 0 %; 15 % gives +9 % / 0.1 %; 20 % gives +11 % / 2.9 % (and a 29 % chance of a 20 % drop); 30 % gives +15 % / 25 %.
+- **What it means:** if the edge holds, the book could later run at 15 % volatility (1.5x today's size) and stay well inside the safety line even if the edge is only half as good. 20 % passes the 30 % line but gives a 3 in 10 chance of a 20 % drop in the cautious case. Nothing changes now: the paper books stay at 10 % until forward days confirm the edge.
+- **New paper challengers:** none.
+- Self-tests: all passed (57 checks).
