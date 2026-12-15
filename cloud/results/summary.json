@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-13",
+ "as_of": "2026-12-14",
  "books": {
   "champion/max_breakout": {
    "role": "champion",
@@ -12,14 +12,18 @@
    },
    "target_vol": 0.1,
    "start": "2026-12-14",
-   "days": 0,
+   "days": 1,
    "start_cash": 1000.0,
    "equity": 1000.0,
    "return_pct": 0.0,
    "sharpe": null,
    "max_dd_pct": 0.0,
    "wiped": false,
-   "normal_range": null,
+   "normal_range": [
+    -0.8,
+    0.9,
+    48
+   ],
    "gross_leverage": 0.0,
    "positions": {},
    "dollars": {},
@@ -33,7 +37,7 @@
    "settings": {},
    "target_vol": 0.1,
    "start": "2026-12-14",
-   "days": 0,
+   "days": 1,
    "start_cash": 1000.0,
    "equity": 1000.0,
    "return_pct": 0.0,
@@ -49,10 +53,10 @@
  },
  "new_rows": 2,
  "revisions": [],
- "run_utc": "2026-12-14 15:38",
+ "run_utc": "2026-12-15 01:44",
  "prices": {
   "tried": {
-   "Lighter": "ok (18 coins, 102 s)"
+   "Lighter": "ok (18 coins, 12 s)"
   },
   "source": "Lighter",
   "coins": [
@@ -75,16 +79,13 @@
    "AAVE",
    "XLM"
   ],
-  "missing": [
-   "ATOM",
-   "ETC"
-  ],
+  "missing": [],
   "funding_unit": "percent",
   "funding_median_raw": 0.0012
  },
  "selftests": "passed",
  "btc_since_start": [
   "2026-12-14",
-  0.0
+  -3.9
  ]
 }
