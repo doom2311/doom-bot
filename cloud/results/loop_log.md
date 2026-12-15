@@ -147,3 +147,13 @@ One entry per research cycle (times in IST). History tests only, fake money. A N
 - Paper books: re-ran sizing_mc.py on prices to 2026-12-14. Same numbers as cycle 10 (no new day of data since). At today's 10 % target: typical year +15.2 %, bad year (1 in 20) -3.8 %, 0.0 % chance of a 30 % drop; half the edge: +6.0 %, -11.5 %, 0.0 %. Paper books stay at 10 %.
 - Live 2.1 (BTC only, one $10.29 position on $15): re-ran the $15 size check with Lighter's real BTC maintenance margin of 1.2 % (read by the GitHub dry-run check; the size check had assumed 1 %). No change: typical year +11.5 % (+5.2 % with half the edge), bad year -8.3 % (-14.6 %), 0 % chance of a 30 % drop (0.08 % with half the edge), 0 % liquidation. Even a 5 % maintenance margin gives the same answer, because the position is only about 0.7x and BTC's worst fall while held since 2023 was 8.2 %.
 - Nothing changed in the bot. Next check in turn: regime.
+
+## 2026-12-16 1:07 AM IST: check cycle (regime), no new rule
+- Market now (to 2026-12-14): BTC $45,717 is 34.3 % below its 200-day average ($69,600). BTC's 30-day volatility is 81.5 % a year, higher than on 98 % of days since Aug 2023. None of the 18 coins is above its 50-day average. A falling, very jumpy market.
+- How the champions did in similar markets since Aug 2023 (history test, 10 % volatility target):
+  - All 1,224 days: max_breakout +16.6 % a year (Sharpe 1.30); tsmom_28_5 +9.4 % (0.87).
+  - BTC below its 200-day average (493 days): max_breakout -4.9 % a year (-0.64), holding on 41 % of days; tsmom_28_5 -15.5 % (-1.74).
+  - Same plus high volatility and fewer than 25 % of coins above their 50-day average (186 days, like now): max_breakout -2.3 % a year (-0.53), holding on only 22 % of days; tsmom_28_5 -14.6 % (-2.82).
+- Reading: in markets like this one the breakout book mostly waits in cash and loses only a little when it does trade; tsmom loses more. Gating both books on BTC's 200-day average was already tested (mb_btc_regime_200, ts_btc_regime_200, combo_regime_200) and did not pass, so no new idea from this.
+- Live 2.1 (BTC only): BTC is 24.5 % below its 20-day high, so it stays in cash until BTC makes a new 20-day high.
+- Nothing changed in the bot. Next check in turn: paper-book health.
