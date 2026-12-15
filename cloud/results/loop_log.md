@@ -127,3 +127,11 @@ One entry per research cycle (times in IST). History tests only, fake money. A N
 - It FAILED the entry bar (p = 0.10, bar is 0.05), so it is not a research pass. The user said "Yes, paper test it" on Dec 15, so it runs anyway.
 - Setup: same as the champion. $1,000 fake money, 10% yearly volatility, Lighter prices, start 2026-12-16 (first forward day on the next daily run). Uses 1 of the 6 challenger slots.
 - Promotion unchanged: only through weekly_review.py after 28+ forward paper days and the Bonferroni luck check. Paper only, no keys.
+
+## 2026-12-15 7:07 PM IST: check cycle (paper-book health), no new rule
+- Daily paper run: last one 2026-12-15 01:44 UTC (cron is 00:15, so about 90 minutes late, which GitHub sometimes does). Status ok, self-tests passed, Lighter prices for all 18 coins, last whole day 2026-12-14. Every scheduled run in the last 24 hours (1 daily, 5 research) succeeded.
+- Books: both champions at $1,000.00 and in cash after 1 forward day. log.csv has the 2 rows per day it should, no gaps.
+- Cash is correct, not a bug: re-running max_breakout(20, max) on the same prices gives no signal on 2026-12-14. The closest coin (XLM) is 7.0% below its 20-day high, and the last day with any signal was 2026-12-03. The average coin fell about 30% over the last 30 days, and the book sat in cash on 55 of the last 60 days. This is the rule doing its job in a falling market.
+- Data: no missing prices on the last day; the largest move in 30 days was FIL +21.8% on 2026-12-04, already confirmed against Hyperliquid in cycle 11.
+- Challenger mb_ensemble_10_20_50 is in place and starts with the 2026-12-16 run; nothing to check yet.
+- Nothing changed in the bot. Next check in turn: data quality.
