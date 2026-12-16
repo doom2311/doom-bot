@@ -180,3 +180,10 @@ One entry per research cycle (times in IST). History tests only, fake money. A N
 - Re-ran sizing_mc.py with research prices to 2026-12-15 (1,225 days). Changes from one more day are tiny: at the 10 % target, typical year +15.1 % (was +15.2 %), bad year -4.0 % (was -3.8 %), 0.0 % chance of a 30 % drop; half the edge: +5.9 %, -11.7 %, 0.0 %. At 15 %: +22.9 %, 0.0 % chance of a 30 % drop (0.1 % with half the edge).
 - Paper books stay at 10 % until forward days confirm the edge. Live 2.1 (BTC only, one smallest order) is unchanged; its sizing was rechecked last night with Lighter's real margin.
 - Updated results/research/sizing.md. Nothing changed in the bot. Next check in turn: regime.
+
+## 2026-12-16 11:07 AM IST: rule cycle, 1 new idea (mb_squeeze_20_120)
+- Pre-registered first (own commit, before any result): buy a coin at its 20-day high only if its volatility over the 20 days before was below its own 120-day median (a "squeeze"). Challenges max_breakout. Source: Bollinger's squeeze; volatility clustering (Engle 1982, Bollerslev 1986).
+- Result, history since Aug 2023 (1,225 days, prices to 2026-12-15): Sharpe 0.67 vs the champion's 1.30; older days 0.67 vs 1.62; last 365 days 0.69 vs 0.86. Total +22.3 % vs +70.2 %, worst drop -10.1 % vs -8.0 %. p = 1.00. NO EDGE on every test.
+- Finding: the breakout edge does NOT come from quiet coins waking up. It comes from breakouts in coins that are already moving, which this filter throws away. Squeeze-style filters can be dropped from the list.
+- 30 ideas tested, none passed the bar (strict luck bar now p < 0.0017). Challengers unchanged: mb_ensemble_10_20_50 (user exception). Self-tests passed (including no-lookahead for the new rule).
+- Next: 1 PM rule round.
