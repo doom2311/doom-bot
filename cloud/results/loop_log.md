@@ -175,3 +175,8 @@ One entry per research cycle (times in IST). History tests only, fake money. A N
 - Champions: both still $1,000.00 and in cash. Correct: no coin closed at its 20-day high (BTC fell another 3.1 %).
 - Challenger mb_ensemble_10_20_50: started as planned. It holds TRX ($21.40) and LTC ($9.20), 0.031x in total. Checked by hand: TRX and LTC are the only coins at a 10-day high, none at a 20-day or 50-day high, so its 10-day part is the only one active. Correct by its rule.
 - Nothing changed in the bot. Next check in turn: sizing.
+
+## 2026-12-16 9:07 AM IST: check cycle (sizing), no new rule
+- Re-ran sizing_mc.py with research prices to 2026-12-15 (1,225 days). Changes from one more day are tiny: at the 10 % target, typical year +15.1 % (was +15.2 %), bad year -4.0 % (was -3.8 %), 0.0 % chance of a 30 % drop; half the edge: +5.9 %, -11.7 %, 0.0 %. At 15 %: +22.9 %, 0.0 % chance of a 30 % drop (0.1 % with half the edge).
+- Paper books stay at 10 % until forward days confirm the edge. Live 2.1 (BTC only, one smallest order) is unchanged; its sizing was rechecked last night with Lighter's real margin.
+- Updated results/research/sizing.md. Nothing changed in the bot. Next check in turn: regime.
