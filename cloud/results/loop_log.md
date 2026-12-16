@@ -237,3 +237,8 @@ One entry per research cycle (times in IST). History tests only, fake money. A N
 - No new candle since the 7:07 PM regime check (Dec 16 closes at 05:30 IST and arrives with the 5:45 AM run), so the regime numbers are the same: BTC 36.2 % below its 200-day average, 30-day volatility at the 98th percentile, none of the 20 coins above its 50-day average.
 - Both champion books and live 2.1 stay in cash. Next regime look comes after the Dec 16 candle.
 - Nothing changed in the bot. Next check in turn: paper-book health (after the 5:45 AM run).
+
+## 2026-12-17 5:07 AM IST: check cycle (paper-book health), no new rule
+- The Dec 16 candle closes at 05:30 IST and the daily paper run is due at 05:45 IST, so nothing new to check in the books yet; they are as at 9:07 PM (both champions $1,000.00 in cash, challenger holding TRX and LTC).
+- GitHub: every research run since the 9:07 PM check finished with success (latest 23:05 UTC).
+- Nothing changed in the bot. The 7:07 AM check will cover the Dec 16 candle and the challenger's first day (data quality).
