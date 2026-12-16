@@ -227,3 +227,8 @@ One entry per research cycle (times in IST). History tests only, fake money. A N
 - No new candle since the 7:07 AM check (Dec 16 closes at 05:30 IST; tomorrow's 5:45 AM run adds it). Both price stores end 2026-12-15: research 20 coins, daily (Lighter) 18 coins. No missing days and no daily move over 40 % since Nov 15.
 - Research prices (Hyperliquid) vs daily prices (Lighter) since Nov 1: typical close gap 0.04 %. Largest single gaps DOT 1.2 % (Dec 11), FIL 1.1 %, XLM 0.8 %. None of these flipped a 20-day breakout signal: 0 of 810 coin-days differ between the two sources.
 - Clean. Nothing changed in the bot. Next check in turn: sizing.
+
+## 2026-12-17 1:07 AM IST: check cycle (sizing), no new rule
+- No new candle since the 9:07 AM sizing refresh, which already used prices to 2026-12-15, so results/research/sizing.md is current and was not re-run.
+- Live 2.1 size check at the Dec 15 BTC close ($44,279): Lighter's smallest BTC order is 0.00023 BTC = $10.18, inside the $15 cap. It stays near $10 at lower prices too (0.00025 BTC at $40,000; 0.0005 BTC at $20,000), so a BTC fall cannot push the smallest order past the cap.
+- Nothing changed in the bot. Next check in turn: regime.
