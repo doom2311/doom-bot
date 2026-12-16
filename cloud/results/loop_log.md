@@ -202,3 +202,10 @@ One entry per research cycle (times in IST). History tests only, fake money. A N
 - Finding: this backs up what the earlier tests showed. The champion's edge is getting out on the first day a coin stops breaking out. Holding longer keeps money in coins that are turning down and doubles the worst drop. Ideas that hold longer (fixed hold, Turtle exit, smoothing) can be dropped from the list.
 - 32 ideas tested, none passed. Challengers unchanged. Self-tests passed (including no-lookahead for the new rule).
 - Next: 5 PM rule round.
+
+## 2026-12-16 5:07 PM IST: rule cycle, 1 new idea (mb_downvol)
+- Pre-registered first (own commit 516699e, before any result): the same breakout signal and book size as the champion, but each coin sized by its downside volatility (falling days only) instead of total volatility. Challenges max_breakout. Source: Wang & Yan (2021); Moreira & Muir (2017).
+- Result (1,225 days to 2026-12-15): Sharpe 1.27 vs 1.30; older days 1.60 vs 1.62; last 365 days 0.82 vs 0.86. Total +67.6 % vs +70.2 %, worst drop -8.1 % vs -8.0 %. p = 0.82. NO EDGE.
+- Finding: almost the same as the champion. How money is split between coins that are breaking out barely matters; the result is set by when the bot is in or out. Further sizing tweaks between coins are unlikely to help, so they can be dropped from the list.
+- 33 ideas tested, none passed. Challengers unchanged. Self-tests passed (including no-lookahead for the new rule).
+- Last rule round of the day. Next: check cycles (regime next in turn).
