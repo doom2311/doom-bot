@@ -195,3 +195,10 @@ One entry per research cycle (times in IST). History tests only, fake money. A N
 - It does agree with the live choice: the most traded coin (BTC) is the cleaner breakout market.
 - 31 ideas tested, none passed. Challengers unchanged. Self-tests passed.
 - Next: 3 PM rule round.
+
+## 2026-12-16 3:07 PM IST: rule cycle, 1 new idea (mb_hold7)
+- Pre-registered first (own commit f8f62f3, before any result): the breakout rule, but each breakout is held for 7 days instead of being sold the first day it stops making a new 20-day high. Challenges max_breakout. Source: Liu & Tsyvinski (2021), crypto momentum lasting 1-4 weeks. Differs from the Turtle exit and from smoothing already tested.
+- Result (1,225 days to 2026-12-15): Sharpe 0.95 vs 1.30; older days 1.31 vs 1.62; last 365 days 0.26 vs 0.86. Total +40.8 % vs +70.2 %, worst drop -16.5 % vs -8.0 %. p = 0.91. NO EDGE on every test.
+- Finding: this backs up what the earlier tests showed. The champion's edge is getting out on the first day a coin stops breaking out. Holding longer keeps money in coins that are turning down and doubles the worst drop. Ideas that hold longer (fixed hold, Turtle exit, smoothing) can be dropped from the list.
+- 32 ideas tested, none passed. Challengers unchanged. Self-tests passed (including no-lookahead for the new rule).
+- Next: 5 PM rule round.
