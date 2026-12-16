@@ -426,6 +426,19 @@
    },
    "hypothesis": "The breakout book's strength is shrinking to cash in downturns. A price-above-50-day-average rule (profitable on crypto in Corbet et al. 2019) sized by the share of coins in an uptrend should give the trend book the same property, unlike tsmom_28_5 which stays fully invested whenever any coin is up.",
    "source": "Brock, Lakonishok & LeBaron (1992) Simple Technical Trading Rules, JF 47(5); Corbet, Eraslan, Lucey & Sensoy (2019) The effectiveness of technical trading rules in cryptocurrency markets, Finance Research Letters"
+  },
+  {
+   "name": "mb_squeeze_20_120",
+   "registered": "2026-12-16",
+   "challenges": "max_breakout",
+   "family": "breakout_squeeze",
+   "settings": {
+    "lookback": 20,
+    "vol_days": 20,
+    "base_days": 120
+   },
+   "hypothesis": "Breakouts that come out of a quiet spell (a volatility squeeze) should run further than breakouts in an already wild market, which often reverse. Keeping only 20-day-high breakouts whose prior 20-day volatility was below its own 120-day median should raise the breakout book's Sharpe, at the cost of fewer trades. Expected to fail if most of the edge comes from strong trends that are already volatile.",
+   "source": "Bollinger (2001) Bollinger on Bollinger Bands, the 'squeeze'; volatility clustering and mean reversion in volatility (Engle 1982; Bollerslev 1986)"
   }
  ]
 }

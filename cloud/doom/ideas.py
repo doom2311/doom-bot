@@ -279,6 +279,19 @@ def ma_trend(P, ma_days):
     return _book(sig, P, engine._listed(P, ma_days))
 
 
+def breakout_squeeze(P, lookback, vol_days, base_days):
+    """Breakout after a quiet spell: buy a coin closing at its `lookback`-day high only if its
+    volatility over the `vol_days` days BEFORE today was below its own median of the last
+    `base_days` days (a "squeeze"). Today's jump is left out of the quiet test on purpose.
+    Sized like max_breakout. Long only."""
+    close = P["close"]
+    hi = close.rolling(lookback, min_periods=lookback).max()
+    vol = P["ret"].rolling(vol_days, min_periods=vol_days).std().shift(1)
+    base = vol.rolling(base_days, min_periods=base_days // 2).median()
+    sig = ((close >= hi) & (vol < base)).astype(float)
+    return _book(sig, P, engine._listed(P, max(lookback, vol_days + base_days // 2)))
+
+
 FAMILIES = {
     "weekday_only": weekday_only,
     "breakout_sma": breakout_sma,
@@ -299,5 +312,6 @@ FAMILIES = {
     "smooth": smooth,
     "relative_breakout": relative_breakout,
     "ma_trend": ma_trend,
+    "breakout_squeeze": breakout_squeeze,
 }
 engine.FAMILIES.update(FAMILIES)
