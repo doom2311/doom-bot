@@ -305,6 +305,17 @@ def breakout_liquid(P, lookback, top_n, dv_days):
     return _book(sig, P, listed)
 
 
+def breakout_hold(P, lookback, hold_days):
+    """max_breakout, but each breakout is kept for `hold_days` days (including the day of
+    the signal) instead of one: a coin is held while it made a `lookback`-day high on any of
+    the last `hold_days` closes. Sized like max_breakout. Long only."""
+    close = P["close"]
+    hi = close.rolling(lookback, min_periods=lookback).max()
+    sig = (close >= hi).astype(float)
+    held = sig.rolling(hold_days, min_periods=1).max().where(close.notna(), 0.0)
+    return _book(held, P, engine._listed(P, lookback))
+
+
 FAMILIES = {
     "weekday_only": weekday_only,
     "breakout_sma": breakout_sma,
@@ -327,5 +338,6 @@ FAMILIES = {
     "ma_trend": ma_trend,
     "breakout_squeeze": breakout_squeeze,
     "breakout_liquid": breakout_liquid,
+    "breakout_hold": breakout_hold,
 }
 engine.FAMILIES.update(FAMILIES)

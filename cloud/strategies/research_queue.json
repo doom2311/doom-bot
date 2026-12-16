@@ -452,6 +452,18 @@
    },
    "hypothesis": "Breakouts in thinly traded coins are more often false (a few trades can print a new high). Running the breakout rule only on the 8 coins with the most dollar trading over the previous 30 days should keep the real breakouts and drop the noisy ones, raising Sharpe and also fitting what can be traded on a small live account. Expected to fail if the edge is spread evenly across coins, since fewer coins means less spread of risk.",
    "source": "Liu, Tsyvinski & Wu (2022) Common Risk Factors in Cryptocurrency, JF 77(2) (size and liquidity matter for crypto returns); Amihud (2002) Illiquidity and stock returns, JFM 5(1). Not chosen as the opposite of the failed squeeze idea."
+  },
+  {
+   "name": "mb_hold7",
+   "registered": "2026-12-16",
+   "challenges": "max_breakout",
+   "family": "breakout_hold",
+   "settings": {
+    "lookback": 20,
+    "hold_days": 7
+   },
+   "hypothesis": "max_breakout sells a coin the first day it stops closing at a new 20-day high, though crypto trends tend to last one to four weeks. Holding each breakout for 7 days should keep more of the move and cut trading, raising Sharpe and total return. Expected to fail if the edge comes from getting out fast when markets turn down, since holding longer keeps money in falling coins for up to a week. Differs from mb_turtle_20_10 (exit on a 10-day low) and mb_smooth_half (gradual moves): this is a fixed holding time.",
+   "source": "Liu & Tsyvinski (2021) Risks and Returns of Cryptocurrency, RFS 34(6) (crypto time-series momentum persists over 1-4 weeks). Chosen before seeing any result for it."
   }
  ]
 }
