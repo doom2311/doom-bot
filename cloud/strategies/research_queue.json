@@ -439,6 +439,19 @@
    },
    "hypothesis": "Breakouts that come out of a quiet spell (a volatility squeeze) should run further than breakouts in an already wild market, which often reverse. Keeping only 20-day-high breakouts whose prior 20-day volatility was below its own 120-day median should raise the breakout book's Sharpe, at the cost of fewer trades. Expected to fail if most of the edge comes from strong trends that are already volatile.",
    "source": "Bollinger (2001) Bollinger on Bollinger Bands, the 'squeeze'; volatility clustering and mean reversion in volatility (Engle 1982; Bollerslev 1986)"
+  },
+  {
+   "name": "mb_liquid_top8",
+   "registered": "2026-12-16",
+   "challenges": "max_breakout",
+   "family": "breakout_liquid",
+   "settings": {
+    "lookback": 20,
+    "top_n": 8,
+    "dv_days": 30
+   },
+   "hypothesis": "Breakouts in thinly traded coins are more often false (a few trades can print a new high). Running the breakout rule only on the 8 coins with the most dollar trading over the previous 30 days should keep the real breakouts and drop the noisy ones, raising Sharpe and also fitting what can be traded on a small live account. Expected to fail if the edge is spread evenly across coins, since fewer coins means less spread of risk.",
+   "source": "Liu, Tsyvinski & Wu (2022) Common Risk Factors in Cryptocurrency, JF 77(2) (size and liquidity matter for crypto returns); Amihud (2002) Illiquidity and stock returns, JFM 5(1). Not chosen as the opposite of the failed squeeze idea."
   }
  ]
 }

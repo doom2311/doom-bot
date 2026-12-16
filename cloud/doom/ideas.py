@@ -292,6 +292,19 @@ def breakout_squeeze(P, lookback, vol_days, base_days):
     return _book(sig, P, engine._listed(P, max(lookback, vol_days + base_days // 2)))
 
 
+def breakout_liquid(P, lookback, top_n, dv_days):
+    """max_breakout, but only among the `top_n` coins with the most trading in dollars over
+    the `dv_days` days before today (volume x close). Thin markets make more false breakouts.
+    Sized like max_breakout over the coins kept. Long only."""
+    close = P["close"]
+    dv = (P["volume"] * close).rolling(dv_days, min_periods=dv_days).mean().shift(1)
+    keep = dv.rank(axis=1, ascending=False, method="first") <= top_n
+    hi = close.rolling(lookback, min_periods=lookback).max()
+    sig = ((close >= hi) & keep).astype(float)
+    listed = engine._listed(P, max(lookback, dv_days + 1)) & keep
+    return _book(sig, P, listed)
+
+
 FAMILIES = {
     "weekday_only": weekday_only,
     "breakout_sma": breakout_sma,
@@ -313,5 +326,6 @@ FAMILIES = {
     "relative_breakout": relative_breakout,
     "ma_trend": ma_trend,
     "breakout_squeeze": breakout_squeeze,
+    "breakout_liquid": breakout_liquid,
 }
 engine.FAMILIES.update(FAMILIES)
