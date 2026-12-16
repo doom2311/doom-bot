@@ -168,3 +168,10 @@ One entry per research cycle (times in IST). History tests only, fake money. A N
 - No new prices since the 9:07 PM data check: the 2026-12-15 daily candle closes at 00:00 UTC (5:30 AM IST) and the daily run fetches it at 5:45 AM. The cached data is the same as at that check (all 18 coins to 2026-12-14, no gaps, no broken candles), so there was nothing new to check.
 - The next check cycle repeats the data-quality check on the 2026-12-15 candle and the challenger's first run.
 - Nothing changed in the bot.
+
+## 2026-12-16 7:07 AM IST: check cycle (data quality on the 2026-12-15 candle + challenger's first run), no new rule
+- Daily paper run: 2026-12-16 01:19 UTC (about an hour late, normal for GitHub). Ok, self-tests passed, Lighter prices for all 18 coins, 3 new log rows (2 champions + the challenger).
+- 2026-12-15 candle: no missing prices, moves between -3.4 % (DOGE) and +2.9 % (LTC), widest intraday swing +4.9 % / -4.5 %, largest funding 0.075 % for the day. Clean. Research prices still end 2026-12-14 (the last research run was before the candle closed); the next one adds it.
+- Champions: both still $1,000.00 and in cash. Correct: no coin closed at its 20-day high (BTC fell another 3.1 %).
+- Challenger mb_ensemble_10_20_50: started as planned. It holds TRX ($21.40) and LTC ($9.20), 0.031x in total. Checked by hand: TRX and LTC are the only coins at a 10-day high, none at a 20-day or 50-day high, so its 10-day part is the only one active. Correct by its rule.
+- Nothing changed in the bot. Next check in turn: sizing.
