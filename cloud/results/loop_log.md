@@ -187,3 +187,11 @@ One entry per research cycle (times in IST). History tests only, fake money. A N
 - Finding: the breakout edge does NOT come from quiet coins waking up. It comes from breakouts in coins that are already moving, which this filter throws away. Squeeze-style filters can be dropped from the list.
 - 30 ideas tested, none passed the bar (strict luck bar now p < 0.0017). Challengers unchanged: mb_ensemble_10_20_50 (user exception). Self-tests passed (including no-lookahead for the new rule).
 - Next: 1 PM rule round.
+
+## 2026-12-16 1:07 PM IST: rule cycle, 1 new idea (mb_liquid_top8)
+- Pre-registered first (own commit, before any result): the breakout rule only on the 8 coins with the most dollar trading over the previous 30 days. Challenges max_breakout. Source: Liu, Tsyvinski & Wu (2022); Amihud (2002). Chosen before seeing any result, not as the opposite of the failed squeeze idea.
+- Result (1,225 days to 2026-12-15): Sharpe 1.53 vs 1.30; older days 1.73 vs 1.62; last 365 days 1.07 vs 0.86; worst drop -5.3 % vs -8.0 %. But total +50.9 % vs +70.2 %, and the profit gap test gives p = 0.84. NO EDGE by the pre-registered bar (the only failed check is "could be luck").
+- Reading: steadier and shallower drops, but less money, so the better Sharpe is not proof. A version sized up to the champion's risk would have to be registered as a new idea, and it would be chosen after seeing this result, so it would need to clear the strict bar (p < 0.0016) to count. Not added now.
+- It does agree with the live choice: the most traded coin (BTC) is the cleaner breakout market.
+- 31 ideas tested, none passed. Challengers unchanged. Self-tests passed.
+- Next: 3 PM rule round.
