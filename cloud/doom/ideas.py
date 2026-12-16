@@ -316,6 +316,20 @@ def breakout_hold(P, lookback, hold_days):
     return _book(held, P, engine._listed(P, lookback))
 
 
+def breakout_downvol(P, lookback, vol_days):
+    """max_breakout exactly, but each coin is sized by 1 / its downside volatility (spread of
+    its falling days only, over `vol_days` days) instead of 1 / total volatility, so a coin
+    is not cut for jumping up. Same book size rule as max_breakout. Long only."""
+    close = P["close"]
+    hi = close.rolling(lookback, min_periods=lookback).max()
+    sig = (close >= hi).astype(float)
+    down = (P["ret"].clip(upper=0) ** 2).rolling(vol_days, min_periods=20).mean() ** 0.5
+    raw = (sig / down.replace(0, np.nan)).where(engine._listed(P, lookback))
+    n = close.notna().sum(axis=1).replace(0, np.nan)
+    return (raw.div(raw.abs().sum(axis=1).replace(0, np.nan), axis=0)
+            .mul(sig.sum(axis=1) / n, axis=0)).fillna(0.0)
+
+
 FAMILIES = {
     "weekday_only": weekday_only,
     "breakout_sma": breakout_sma,
@@ -339,5 +353,6 @@ FAMILIES = {
     "breakout_squeeze": breakout_squeeze,
     "breakout_liquid": breakout_liquid,
     "breakout_hold": breakout_hold,
+    "breakout_downvol": breakout_downvol,
 }
 engine.FAMILIES.update(FAMILIES)

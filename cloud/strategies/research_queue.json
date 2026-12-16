@@ -464,6 +464,18 @@
    },
    "hypothesis": "max_breakout sells a coin the first day it stops closing at a new 20-day high, though crypto trends tend to last one to four weeks. Holding each breakout for 7 days should keep more of the move and cut trading, raising Sharpe and total return. Expected to fail if the edge comes from getting out fast when markets turn down, since holding longer keeps money in falling coins for up to a week. Differs from mb_turtle_20_10 (exit on a 10-day low) and mb_smooth_half (gradual moves): this is a fixed holding time.",
    "source": "Liu & Tsyvinski (2021) Risks and Returns of Cryptocurrency, RFS 34(6) (crypto time-series momentum persists over 1-4 weeks). Chosen before seeing any result for it."
+  },
+  {
+   "name": "mb_downvol",
+   "registered": "2026-12-16",
+   "challenges": "max_breakout",
+   "family": "breakout_downvol",
+   "settings": {
+    "lookback": 20,
+    "vol_days": 30
+   },
+   "hypothesis": "max_breakout gives each coin less money when its price swings more, but a coin that is breaking out swings mostly upward, so total volatility punishes the very moves the rule wants. Sizing by downside volatility (falling days only) should put more money in clean uptrends and less in coins that also fall hard, raising Sharpe with a worst drop no deeper. Same signal and same book size as the champion; only the split between coins changes. Expected to fail if downside volatility over 30 days is too noisy (few falling days during a breakout) or if it predicts future risk worse than total volatility does.",
+   "source": "Wang & Yan (2021) Downside risk and the performance of volatility-managed portfolios, Journal of Banking & Finance 131; Moreira & Muir (2017) Volatility-Managed Portfolios, JF 72(4). Chosen before seeing any result for it; it changes sizing only, not the entry or exit."
   }
  ]
 }
