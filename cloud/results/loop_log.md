@@ -209,3 +209,10 @@ One entry per research cycle (times in IST). History tests only, fake money. A N
 - Finding: almost the same as the champion. How money is split between coins that are breaking out barely matters; the result is set by when the bot is in or out. Further sizing tweaks between coins are unlikely to help, so they can be dropped from the list.
 - 33 ideas tested, none passed. Challengers unchanged. Self-tests passed (including no-lookahead for the new rule).
 - Last rule round of the day. Next: check cycles (regime next in turn).
+
+## 2026-12-16 7:07 PM IST: check cycle (regime), no new rule
+- Market now (to 2026-12-15): BTC $44,279 is 36.2 % below its 200-day average ($69,455), a little further down than yesterday (-34.3 %). BTC's 30-day volatility is 81.1 % a year, still higher than on 98 % of days since Aug 2023. None of the 20 coins is above its 50-day average.
+- Same falling, very jumpy market as the 1:07 AM check, so the reading is unchanged: in markets like this max_breakout made -2.3 % a year and held something on only 22 % of days; tsmom_28_5 lost more.
+- Nearest to a breakout: XLM 7.9 % and TRX 8.1 % below their 20-day highs, then LTC 10.0 %. Both champion books stay in cash until one of them makes a new 20-day high.
+- Live 2.1 (BTC only): BTC is 26.9 % below its 20-day high ($60,554), so it stays in cash.
+- Nothing changed in the bot. Next check in turn: paper-book health.
