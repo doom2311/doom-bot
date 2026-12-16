@@ -232,3 +232,8 @@ One entry per research cycle (times in IST). History tests only, fake money. A N
 - No new candle since the 9:07 AM sizing refresh, which already used prices to 2026-12-15, so results/research/sizing.md is current and was not re-run.
 - Live 2.1 size check at the Dec 15 BTC close ($44,279): Lighter's smallest BTC order is 0.00023 BTC = $10.18, inside the $15 cap. It stays near $10 at lower prices too (0.00025 BTC at $40,000; 0.0005 BTC at $20,000), so a BTC fall cannot push the smallest order past the cap.
 - Nothing changed in the bot. Next check in turn: regime.
+
+## 2026-12-17 3:07 AM IST: check cycle (regime), no new rule
+- No new candle since the 7:07 PM regime check (Dec 16 closes at 05:30 IST and arrives with the 5:45 AM run), so the regime numbers are the same: BTC 36.2 % below its 200-day average, 30-day volatility at the 98th percentile, none of the 20 coins above its 50-day average.
+- Both champion books and live 2.1 stay in cash. Next regime look comes after the Dec 16 candle.
+- Nothing changed in the bot. Next check in turn: paper-book health (after the 5:45 AM run).
