@@ -222,3 +222,8 @@ One entry per research cycle (times in IST). History tests only, fake money. A N
 - Paper books (last whole day 2026-12-15): max_breakout and tsmom_28_5 at $1,000.00, in cash, which is correct with no coin at a 20-day high and none with a positive 28-day return. BTC fell 6.9 % over the same 2 days.
 - Challenger mb_ensemble_10_20_50 started from the Dec 15 close with TRX ($21.40) and LTC ($9.20), 3 % of the account in total, as its 10-day rule says. First result comes with tomorrow's 5:45 AM run.
 - Nothing changed in the bot. Next check in turn: data quality.
+
+## 2026-12-16 11:07 PM IST: check cycle (data quality), no new rule
+- No new candle since the 7:07 AM check (Dec 16 closes at 05:30 IST; tomorrow's 5:45 AM run adds it). Both price stores end 2026-12-15: research 20 coins, daily (Lighter) 18 coins. No missing days and no daily move over 40 % since Nov 15.
+- Research prices (Hyperliquid) vs daily prices (Lighter) since Nov 1: typical close gap 0.04 %. Largest single gaps DOT 1.2 % (Dec 11), FIL 1.1 %, XLM 0.8 %. None of these flipped a 20-day breakout signal: 0 of 810 coin-days differ between the two sources.
+- Clean. Nothing changed in the bot. Next check in turn: sizing.
