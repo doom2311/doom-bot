@@ -321,3 +321,8 @@ One entry per research cycle (times in IST). History tests only, fake money. A N
 - No new candle since the 7:07 PM regime check (Dec 17 closes at 05:30 IST), so the regime is unchanged: BTC 36.5 % below its 200-day average, volatility at the 98th percentile, no coin above its 50-day average. Books and live 2.1 in cash.
 - Funding download: the 21:14 UTC scheduled run passed and added 6 more coins, so 12 of 20 now have real funding history. The rest should come with the next two runs.
 - Nothing changed in the bot. Next: 5:07 AM check (paper-book health).
+
+## 2026-12-18 5:07 AM IST: check cycle (paper-book health), no new rule
+- Books unchanged since the 9:07 PM check (the Dec 17 candle closes at 05:30 IST and the paper run is due at 05:45 IST): both champions $1,000.00 in cash, challenger $999.97 holding TRX.
+- GitHub: all research runs since then passed (latest 23:03 UTC). Funding history now covers 18 of 20 coins; the last 2 come with the next run.
+- Nothing changed in the bot. The 7:07 AM check covers the Dec 17 candle (data quality).
