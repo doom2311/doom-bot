@@ -6,3 +6,6 @@ date,book,version,daily_return,equity,gross_leverage,positions
 2026-12-15,challenger/mb_ensemble_10_20_50,mb_ensemble_10_20_50,,1000.00,0.031,"{""LTC"": 0.0092, ""TRX"": 0.0214}"
 2026-12-15,champion/max_breakout,cloud-1.0,0.000000,1000.00,0.000,{}
 2026-12-15,champion/tsmom_28_5,cloud-1.0,0.000000,1000.00,0.000,{}
+2026-12-16,challenger/mb_ensemble_10_20_50,mb_ensemble_10_20_50,-0.000034,999.97,0.016,"{""TRX"": 0.0161}"
+2026-12-16,champion/max_breakout,cloud-1.0,0.000000,1000.00,0.000,{}
+2026-12-16,champion/tsmom_28_5,cloud-1.0,0.000000,1000.00,0.000,{}
