@@ -1,6 +1,6 @@
 # Research (history tests, fake money)
 
-Updated 2026-12-17 01:35 UTC. Prices: Hyperliquid, 2023-01-01 to 2026-12-16, 20 coins. Ideas tested: 33. Strict luck bar for 33 ideas: p < 0.0015.
+Updated 2026-12-17 05:38 UTC. Prices: Hyperliquid (cached), 2023-01-01 to 2026-12-16, 20 coins. Ideas tested: 34. Strict luck bar for 34 ideas: p < 0.0015.
 
 Funding: real Lighter funding on 1 % of coin-days; the rest assume longs pay 10 %/year.
 
@@ -15,8 +15,8 @@ Funding: real Lighter funding on 1 % of coin-days; the rest assume longs pay 10 
 | mb_10d | max_breakout | 1.42 | 1.30 | 1.18 | 0.86 | -7.4 % | 0.55 | NO EDGE |
 | mb_btc_regime_200 | max_breakout | 1.41 | 1.30 | 1.06 | 0.86 | -5.9 % | 0.88 | NO EDGE |
 | ts_btc_regime_200 | tsmom_28_5 | 1.36 | 0.90 | 0.81 | -0.13 | -11.4 % | 0.30 | NO EDGE |
-| mb_volume_confirm | max_breakout | 1.28 | 1.30 | 0.90 | 0.86 | -10.9 % | 0.35 | NO EDGE |
 | mb_funding_filter | max_breakout | 1.28 | 1.30 | 0.82 | 0.86 | -8.9 % | 0.56 | NO EDGE |
+| mb_volume_confirm | max_breakout | 1.28 | 1.30 | 0.90 | 0.86 | -10.9 % | 0.35 | NO EDGE |
 | mb_downvol | max_breakout | 1.27 | 1.30 | 0.82 | 0.86 | -8.1 % | 0.82 | NO EDGE |
 | mb_weekday_hold | max_breakout | 1.21 | 1.30 | 0.62 | 0.86 | -10.1 % | 0.84 | NO EDGE |
 | combo_mb_ts | max_breakout | 1.15 | 1.30 | 0.28 | 0.86 | -13.4 % | 0.77 | NO EDGE |
@@ -29,6 +29,7 @@ Funding: real Lighter funding on 1 % of coin-days; the rest assume longs pay 10 
 | ts_56d | tsmom_28_5 | 0.83 | 0.90 | 0.26 | -0.13 | -12.6 % | 0.57 | NO EDGE |
 | mb_turtle_20_10 | max_breakout | 0.81 | 1.30 | 0.27 | 0.86 | -17.0 % | 0.96 | NO EDGE |
 | mb_bear_short_trend | max_breakout | 0.78 | 1.30 | 1.52 | 0.86 | -11.0 % | 0.87 | NO EDGE |
+| ts_tstat_28_1 | tsmom_28_5 | 0.75 | 0.87 | -0.98 | -0.21 | -18.1 % | 0.63 | NO EDGE |
 | ts_blend_7_14_28_56 | tsmom_28_5 | 0.74 | 0.90 | -0.17 | -0.13 | -16.0 % | 0.80 | NO EDGE |
 | mb_squeeze_20_120 | max_breakout | 0.67 | 1.30 | 0.69 | 0.86 | -10.1 % | 1.00 | NO EDGE |
 | ts_rsi_pullback | tsmom_28_5 | 0.58 | 0.90 | 0.07 | -0.13 | -7.3 % | 0.74 | NO EDGE |

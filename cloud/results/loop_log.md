@@ -255,3 +255,10 @@ One entry per research cycle (times in IST). History tests only, fake money. A N
 - Re-ran the sizing study (1,226 days to 2026-12-16). Practically unchanged: at the 10 % target a typical year is +15.0 % and a bad year (1 in 20) -3.9 %, with no chance of a 30 % drop. At 15 % it is +22.8 %, -6.0 %, 0.3 % chance of a 30 % drop. With half the edge, 15 % still has a 9.3 % chance of a 30 % drop, above the 5 % safety line.
 - So the paper books stay at 10 %. Going to 15 % is still only for after forward paper days back up the edge.
 - Updated results/research/sizing.md. Nothing changed in the bot. Next: 11 AM rule round.
+
+## 2026-12-17 11:07 AM IST: rule cycle, 1 new idea (ts_tstat_28_1)
+- Pre-registered first (own commit d2b30f4, before any result): tsmom, but a coin is bought only when its 28-day uptrend is clear (t-statistic of daily returns above 1), not on any positive 28-day return. Same 5-day checks and sizing as tsmom_28_5, which it challenges. Source: Baltas & Kosowski; Moskowitz, Ooi & Pedersen (2012).
+- Result (1,226 days to 2026-12-16): Sharpe 0.75 vs the champion's 0.87; older days 1.44 vs 1.30 (better); last 365 days -0.98 vs -0.21 (much worse). Total +29.0 % vs +34.3 %, worst drop -18.1 % vs -13.8 %. p = 0.63. NO EDGE.
+- Finding: waiting for a clear uptrend helped in the older, trending years but hurt badly in the last year, when trends were short and it bought late, near the top. Same lesson as the breakout tests: being quick matters more than being sure.
+- 34 ideas tested, none passed. Challengers unchanged. Self-tests passed (including no-lookahead for the new rule).
+- Next: 1 PM rule round.
