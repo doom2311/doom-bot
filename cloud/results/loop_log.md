@@ -296,3 +296,9 @@ One entry per research cycle (times in IST). History tests only, fake money. A N
 - GitHub runs today: the daily paper run (01:00 UTC) and all 8 research runs finished with success.
 - Paper books (last whole day 2026-12-16): both champions $1,000.00 in cash, correct with no coin at a 20-day high. Challenger mb_ensemble_10_20_50 at $999.97, holding only TRX ($16.10), correct by its 10-day rule.
 - Nothing changed in the bot. Next check in turn: data quality (after tomorrow's 5:45 AM run brings the Dec 17 candle).
+
+## 2026-12-17 11:07 PM IST: check cycle (data quality), no new rule
+- No new candle since the 7:07 AM check (Dec 17 closes at 05:30 IST). Both price stores end 2026-12-16 with no gaps; the Dec 16 candle was already checked and clean.
+- Funding gap found at 1 PM, looked at more closely: research prices come from Hyperliquid candles only. The code can already read Hyperliquid's funding history, but the research refresh leaves it out on purpose and uses a cautious fixed cost (longs pay 10 % a year) except on the few days with real Lighter funding (1 % of coin-days).
+- Plan, not done tonight: store Hyperliquid's real funding next to the research prices, first only as a side check (how far the 10 % guess is from real funding, coin by coin), then re-run the two funding ideas as registered. The pass/fail numbers keep the cautious guess unless the side check shows it is badly off, because switching it would move every published result. Nothing changed in the bot.
+- Next check in turn: sizing.
