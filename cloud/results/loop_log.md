@@ -262,3 +262,12 @@ One entry per research cycle (times in IST). History tests only, fake money. A N
 - Finding: waiting for a clear uptrend helped in the older, trending years but hurt badly in the last year, when trends were short and it bought late, near the top. Same lesson as the breakout tests: being quick matters more than being sure.
 - 34 ideas tested, none passed. Challengers unchanged. Self-tests passed (including no-lookahead for the new rule).
 - Next: 1 PM rule round.
+
+## 2026-12-17 1:07 PM IST: rule cycle, 1 new idea (mb_funding_rise), NOT TESTABLE with current data
+- Pre-registered first (own commit 3d4bfdd, before any result): the breakout rule, skipping a coin while its 3-day funding is positive and above its own 30-day average (longs crowding in). Source: Schmeling, Schrimpf & Todorov (2023), Crypto carry.
+- Result: exactly the champion's numbers (Sharpe 1.30, +70.2 %, p = 1.00). The filter never switched on.
+- Why: the research prices have real Lighter funding on only 1 % of coin-days; every other day uses a fixed guess (longs pay 10 % a year). A fixed number never "rises above its own average", so this rule cannot be tested on this history. The research script's NO EDGE label is a placeholder here, not a finding.
+- The same problem applies to the older mb_funding_filter (Dec 15): its small difference from the champion comes only from the few real funding days, so that result is not a real test either.
+- Not counted as a tested idea: 35 registered, 34 really tested, none passed.
+- Possible fix for a later check cycle: load real funding history (Hyperliquid's public funding history, read on GitHub where the API can be reached) into the research prices, then re-run both funding ideas as already registered. Nothing changed in the bot.
+- Next: 3 PM rule round.
