@@ -291,3 +291,8 @@ One entry per research cycle (times in IST). History tests only, fake money. A N
 - Market now (to 2026-12-16): BTC $44,026 is 36.5 % below its 200-day average ($69,305). 30-day volatility 81.1 % a year, still at the 98th percentile since Aug 2023. None of the 20 coins is above its 50-day average. Same falling, very jumpy market as yesterday.
 - Nearest to a 20-day breakout: TRX 6.8 % below (it is at a 10-day high, which is why the challenger holds it), then XLM 10.6 %, LTC 10.8 %. Both champion books and live 2.1 stay in cash.
 - Nothing changed in the bot. Next check in turn: paper-book health.
+
+## 2026-12-17 9:07 PM IST: check cycle (paper-book health), no new rule
+- GitHub runs today: the daily paper run (01:00 UTC) and all 8 research runs finished with success.
+- Paper books (last whole day 2026-12-16): both champions $1,000.00 in cash, correct with no coin at a 20-day high. Challenger mb_ensemble_10_20_50 at $999.97, holding only TRX ($16.10), correct by its 10-day rule.
+- Nothing changed in the bot. Next check in turn: data quality (after tomorrow's 5:45 AM run brings the Dec 17 candle).
