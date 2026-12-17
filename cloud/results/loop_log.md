@@ -250,3 +250,8 @@ One entry per research cycle (times in IST). History tests only, fake money. A N
 - Challenger mb_ensemble_10_20_50, first full day: $999.97 (-$0.03). It dropped LTC and kept TRX ($16.10, 1.6 % of the account). Checked by hand: TRX is the only coin at a 10-day high and none is at a 20-day or 50-day high, so this is correct by its rule.
 - Live 2.1 (BTC only) stays in cash.
 - Nothing changed in the bot. Next: 9:07 AM sizing check, then the 11 AM rule round.
+
+## 2026-12-17 9:07 AM IST: check cycle (sizing refresh with the 2026-12-16 candle), no new rule
+- Re-ran the sizing study (1,226 days to 2026-12-16). Practically unchanged: at the 10 % target a typical year is +15.0 % and a bad year (1 in 20) -3.9 %, with no chance of a 30 % drop. At 15 % it is +22.8 %, -6.0 %, 0.3 % chance of a 30 % drop. With half the edge, 15 % still has a 9.3 % chance of a 30 % drop, above the 5 % safety line.
+- So the paper books stay at 10 %. Going to 15 % is still only for after forward paper days back up the edge.
+- Updated results/research/sizing.md. Nothing changed in the bot. Next: 11 AM rule round.
