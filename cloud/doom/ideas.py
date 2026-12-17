@@ -374,6 +374,21 @@ def breakout_top(P, lookback, top_n, rank_days):
     return _book(sig, P, engine._listed(P, max(lookback, rank_days)))
 
 
+def tsmom_skip(P, lookback, skip, step):
+    """tsmom, but the trend is measured from `lookback` days ago to `skip` days ago, leaving
+    out the most recent days (the skip-period rule from stock momentum). Re-checked every
+    `step` days in slices, sized by 1 / 30-day volatility. Long only."""
+    close = P["close"]
+    up = (close.shift(skip) / close.shift(lookback) - 1 > 0).astype(float)
+    inv = _inv_vol(P)
+    base = inv.where(engine._listed(P, lookback) & inv.notna())
+    w = (up * base).div(base.sum(axis=1).replace(0, np.nan), axis=0).fillna(0.0)
+    if step <= 1:
+        return w
+    parts = [engine._every(w.iloc[k:], step).reindex(w.index).fillna(0.0) for k in range(step)]
+    return sum(parts) / float(step)
+
+
 FAMILIES = {
     "weekday_only": weekday_only,
     "breakout_sma": breakout_sma,
@@ -401,5 +416,6 @@ FAMILIES = {
     "tsmom_tstat": tsmom_tstat,
     "funding_rise": funding_rise,
     "breakout_top": breakout_top,
+    "tsmom_skip": tsmom_skip,
 }
 engine.FAMILIES.update(FAMILIES)

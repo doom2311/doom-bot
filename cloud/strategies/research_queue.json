@@ -519,6 +519,19 @@
    },
    "hypothesis": "When many coins break out on the same day, the ones with the biggest 20-day gains are the strongest trends and should keep going more than the laggards that just scraped a new high. Holding only the 3 strongest breakouts (dual momentum: time-series trend first, then cross-sectional strength) should raise Sharpe. On days with 3 or fewer breakouts it is the same as the champion. Expected to fail if fewer coins means less spread of risk, or if the strongest coins are the most likely to snap back.",
    "source": "Goyal & Jegadeesh (2018) Cross-Sectional and Time-Series Tests of Return Predictability: What Is the Difference?, RFS 31(5); Antonacci (2014) Dual Momentum Investing. Chosen before seeing any result for it; 3 coins and 20 days set in advance, not tuned."
+  },
+  {
+   "name": "ts_skip5",
+   "registered": "2026-12-17",
+   "challenges": "tsmom_28_5",
+   "family": "tsmom_skip",
+   "settings": {
+    "lookback": 28,
+    "skip": 5,
+    "step": 5
+   },
+   "hypothesis": "In stocks, momentum works better when the most recent days are left out of the trend measure, because very recent moves partly reverse. If crypto has the same short-term snap-back, measuring the trend from 28 days ago to 5 days ago should give cleaner signals than tsmom_28_5, which includes the last 5 days, and raise Sharpe. Same 5-day checks and sizing as the champion. Expected to fail if crypto trends keep going in the short run, since the rule then reacts 5 days late.",
+   "source": "Jegadeesh & Titman (1993) Returns to Buying Winners and Selling Losers, JF 48(1) (skip period); Dobrynskaya (2021) Cryptocurrency Momentum and Reversal, Journal of Alternative Investments. Chosen before seeing any result for it; 28 and 5 days match the champion's own numbers, not tuned."
   }
  ]
 }
