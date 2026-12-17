@@ -506,6 +506,19 @@
    },
    "hypothesis": "A breakout that comes with funding rising above the coin's own normal level is being chased by leveraged longs, and those breakouts reverse more often when the crowd is flushed out. Skipping a breakout while its 3-day average funding is positive and above its 30-day average should drop the crowded ones and raise Sharpe with a shallower worst drop. Differs from mb_funding_filter (fixed 30 %/year cap): this compares each coin with its own recent funding, so it also works for coins whose funding is always low or always high. Expected to fail if funding changes are just a side effect of the price rise, carrying no extra warning.",
    "source": "Schmeling, Schrimpf & Todorov (2023) Crypto carry, BIS Working Paper 1087 (high perpetual funding predicts lower returns and crash risk). Chosen before seeing any result for it; 3 and 30 days set in advance, not tuned."
+  },
+  {
+   "name": "mb_top3",
+   "registered": "2026-12-17",
+   "challenges": "max_breakout",
+   "family": "breakout_top",
+   "settings": {
+    "lookback": 20,
+    "top_n": 3,
+    "rank_days": 20
+   },
+   "hypothesis": "When many coins break out on the same day, the ones with the biggest 20-day gains are the strongest trends and should keep going more than the laggards that just scraped a new high. Holding only the 3 strongest breakouts (dual momentum: time-series trend first, then cross-sectional strength) should raise Sharpe. On days with 3 or fewer breakouts it is the same as the champion. Expected to fail if fewer coins means less spread of risk, or if the strongest coins are the most likely to snap back.",
+   "source": "Goyal & Jegadeesh (2018) Cross-Sectional and Time-Series Tests of Return Predictability: What Is the Difference?, RFS 31(5); Antonacci (2014) Dual Momentum Investing. Chosen before seeing any result for it; 3 coins and 20 days set in advance, not tuned."
   }
  ]
 }

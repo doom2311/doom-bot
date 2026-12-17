@@ -361,6 +361,19 @@ def funding_rise(P, base, base_settings, short_days, long_days):
     return w.where(~((fs > 0) & (fs > fl)), 0.0)
 
 
+def breakout_top(P, lookback, top_n, rank_days):
+    """max_breakout, but on days when more than `top_n` coins break out, hold only the
+    `top_n` with the best `rank_days`-day return (dual momentum: trend first, then the
+    strongest). Sized by 1 / volatility like max_breakout. Long only."""
+    close = P["close"]
+    hi = close.rolling(lookback, min_periods=lookback).max()
+    brk = close >= hi
+    mom = (close / close.shift(rank_days) - 1).where(brk)
+    keep = mom.rank(axis=1, ascending=False, method="first") <= top_n
+    sig = (brk & keep).astype(float)
+    return _book(sig, P, engine._listed(P, max(lookback, rank_days)))
+
+
 FAMILIES = {
     "weekday_only": weekday_only,
     "breakout_sma": breakout_sma,
@@ -387,5 +400,6 @@ FAMILIES = {
     "breakout_downvol": breakout_downvol,
     "tsmom_tstat": tsmom_tstat,
     "funding_rise": funding_rise,
+    "breakout_top": breakout_top,
 }
 engine.FAMILIES.update(FAMILIES)
