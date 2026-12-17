@@ -271,3 +271,11 @@ One entry per research cycle (times in IST). History tests only, fake money. A N
 - Not counted as a tested idea: 35 registered, 34 really tested, none passed.
 - Possible fix for a later check cycle: load real funding history (Hyperliquid's public funding history, read on GitHub where the API can be reached) into the research prices, then re-run both funding ideas as already registered. Nothing changed in the bot.
 - Next: 3 PM rule round.
+
+## 2026-12-17 3:07 PM IST: rule cycle, 1 new idea (mb_top3)
+- Pre-registered first (own commit 915d62a, before any result): the breakout rule, but on days when more than 3 coins break out, hold only the 3 with the best 20-day gain. Challenges max_breakout. Source: Goyal & Jegadeesh (2018); Antonacci (2014).
+- The rule changed the book on 252 of the 713 days that had any breakout, so this was a real test.
+- Result (1,226 days to 2026-12-16): Sharpe 1.06 vs 1.30; older days 1.56 vs 1.62; last 365 days -0.25 vs 0.86. Total +35.2 % vs +70.2 %, worst drop -10.0 % vs -8.0 %. p = 0.92. NO EDGE on every test.
+- Finding: the strongest breakouts are not better than the rest; holding all of them spreads the risk and does better. Picking "the best few" among breakouts can be dropped from the list.
+- 36 registered, 35 really tested (mb_funding_rise could not be tested), none passed. Challengers unchanged. Self-tests passed (including no-lookahead for the new rule).
+- Next: 5 PM rule round.
