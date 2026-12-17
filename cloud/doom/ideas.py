@@ -349,6 +349,18 @@ def tsmom_tstat(P, lookback, step, min_t):
     return sum(parts) / float(step)
 
 
+def funding_rise(P, base, base_settings, short_days, long_days):
+    """The base rule, skipping a coin while crowding into longs is building: its average
+    funding over the last `short_days` days is positive and above its own average over the
+    last `long_days` days. Unlike funding_filter, this compares a coin with its own past,
+    not with a fixed yearly cost."""
+    w = engine.FAMILIES[base](P, **(base_settings or {}))
+    f = P["funding"].reindex_like(w)
+    fs = f.rolling(short_days, min_periods=short_days).mean()
+    fl = f.rolling(long_days, min_periods=long_days // 2).mean()
+    return w.where(~((fs > 0) & (fs > fl)), 0.0)
+
+
 FAMILIES = {
     "weekday_only": weekday_only,
     "breakout_sma": breakout_sma,
@@ -374,5 +386,6 @@ FAMILIES = {
     "breakout_hold": breakout_hold,
     "breakout_downvol": breakout_downvol,
     "tsmom_tstat": tsmom_tstat,
+    "funding_rise": funding_rise,
 }
 engine.FAMILIES.update(FAMILIES)
