@@ -330,6 +330,25 @@ def breakout_downvol(P, lookback, vol_days):
             .mul(sig.sum(axis=1) / n, axis=0)).fillna(0.0)
 
 
+def tsmom_tstat(P, lookback, step, min_t):
+    """tsmom, but long a coin only while its uptrend is clear: the t-statistic of its daily
+    returns over `lookback` days (average / spread x square root of days) is above `min_t`,
+    not just a positive total return. Re-checked every `step` days in slices, sized by
+    1 / 30-day volatility. Long only."""
+    r = P["ret"]
+    m = r.rolling(lookback, min_periods=lookback).mean()
+    sd = r.rolling(lookback, min_periods=lookback).std()
+    t = m / sd.replace(0, np.nan) * np.sqrt(lookback)
+    up = (t > min_t).astype(float)
+    inv = _inv_vol(P)
+    base = inv.where(engine._listed(P, lookback) & inv.notna())
+    w = (up * base).div(base.sum(axis=1).replace(0, np.nan), axis=0).fillna(0.0)
+    if step <= 1:
+        return w
+    parts = [engine._every(w.iloc[k:], step).reindex(w.index).fillna(0.0) for k in range(step)]
+    return sum(parts) / float(step)
+
+
 FAMILIES = {
     "weekday_only": weekday_only,
     "breakout_sma": breakout_sma,
@@ -354,5 +373,6 @@ FAMILIES = {
     "breakout_liquid": breakout_liquid,
     "breakout_hold": breakout_hold,
     "breakout_downvol": breakout_downvol,
+    "tsmom_tstat": tsmom_tstat,
 }
 engine.FAMILIES.update(FAMILIES)

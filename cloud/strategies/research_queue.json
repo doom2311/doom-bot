@@ -476,6 +476,19 @@
    },
    "hypothesis": "max_breakout gives each coin less money when its price swings more, but a coin that is breaking out swings mostly upward, so total volatility punishes the very moves the rule wants. Sizing by downside volatility (falling days only) should put more money in clean uptrends and less in coins that also fall hard, raising Sharpe with a worst drop no deeper. Same signal and same book size as the champion; only the split between coins changes. Expected to fail if downside volatility over 30 days is too noisy (few falling days during a breakout) or if it predicts future risk worse than total volatility does.",
    "source": "Wang & Yan (2021) Downside risk and the performance of volatility-managed portfolios, Journal of Banking & Finance 131; Moreira & Muir (2017) Volatility-Managed Portfolios, JF 72(4). Chosen before seeing any result for it; it changes sizing only, not the entry or exit."
+  },
+  {
+   "name": "ts_tstat_28_1",
+   "registered": "2026-12-17",
+   "challenges": "tsmom_28_5",
+   "family": "tsmom_tstat",
+   "settings": {
+    "lookback": 28,
+    "step": 5,
+    "min_t": 1.0
+   },
+   "hypothesis": "tsmom_28_5 buys a coin whenever its 28-day return is above zero, so a tiny gain from a noisy month counts as a trend and the book flips in and out. Requiring a clear uptrend (t-statistic of the daily returns over 28 days above 1) should skip the noisy cases, cut whipsaw trades and raise Sharpe, with the same sizing and checking schedule as the champion. Expected to fail if it enters trends too late, giving up the early part of each move.",
+   "source": "Baltas & Kosowski (2013, 2020) Demystifying time-series momentum strategies: volatility estimators, trading rules and pairwise correlations (t-statistic trend signal reduces turnover); Moskowitz, Ooi & Pedersen (2012) Time series momentum, JFE 104(2). Chosen before seeing any result for it; the 1.0 threshold is the paper's usual cut, not tuned."
   }
  ]
 }
