@@ -309,3 +309,10 @@ One entry per research cycle (times in IST). History tests only, fake money. A N
 - Funding ideas now read the real funding where it exists (and do nothing on days without it). Pass/fail costs still use the cautious 10 % guess, so no published result moves.
 - Once the history is filled: re-run mb_funding_filter and mb_funding_rise exactly as registered, then funding carry ideas from the literature.
 - Self-tests passed. Nothing changed in the paper books or live 2.1.
+
+## 2026-12-18 1:07 AM IST: check cycle (funding download, in place of the sizing check), no new rule
+- Started one research run on GitHub by hand (19:42 UTC) so the funding download could begin before the next scheduled run. Every step passed, including the new funding step.
+- First download: real Hyperliquid funding for BTC, ETH, SOL, BNB, XRP and ADA (back to mid-2023, about 1,100-1,290 days each). The other 14 coins follow over the next few runs.
+- The 10 %-a-year guess holds up: across these 6 coins longs really paid +10.2 % a year on average. BTC and ETH paid more over the whole history (+14 %) but less in the last 365 days (about +6 %). So the cautious guess is close, and the published results stand.
+- Lighter's funding only loosely follows Hyperliquid's day by day (correlation 0.16 to 0.72 over the 21 days both have), so funding signals from one exchange may not carry to the other. To keep in mind when testing funding ideas, since the live bot trades on Lighter.
+- Sizing was checked yesterday morning and no new candle has arrived since. Nothing changed in the bot. Next: 3:07 AM check (regime).
