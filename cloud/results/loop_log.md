@@ -316,3 +316,8 @@ One entry per research cycle (times in IST). History tests only, fake money. A N
 - The 10 %-a-year guess holds up: across these 6 coins longs really paid +10.2 % a year on average. BTC and ETH paid more over the whole history (+14 %) but less in the last 365 days (about +6 %). So the cautious guess is close, and the published results stand.
 - Lighter's funding only loosely follows Hyperliquid's day by day (correlation 0.16 to 0.72 over the 21 days both have), so funding signals from one exchange may not carry to the other. To keep in mind when testing funding ideas, since the live bot trades on Lighter.
 - Sizing was checked yesterday morning and no new candle has arrived since. Nothing changed in the bot. Next: 3:07 AM check (regime).
+
+## 2026-12-18 3:07 AM IST: check cycle (regime), no new rule
+- No new candle since the 7:07 PM regime check (Dec 17 closes at 05:30 IST), so the regime is unchanged: BTC 36.5 % below its 200-day average, volatility at the 98th percentile, no coin above its 50-day average. Books and live 2.1 in cash.
+- Funding download: the 21:14 UTC scheduled run passed and added 6 more coins, so 12 of 20 now have real funding history. The rest should come with the next two runs.
+- Nothing changed in the bot. Next: 5:07 AM check (paper-book health).
