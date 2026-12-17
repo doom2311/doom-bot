@@ -279,3 +279,10 @@ One entry per research cycle (times in IST). History tests only, fake money. A N
 - Finding: the strongest breakouts are not better than the rest; holding all of them spreads the risk and does better. Picking "the best few" among breakouts can be dropped from the list.
 - 36 registered, 35 really tested (mb_funding_rise could not be tested), none passed. Challengers unchanged. Self-tests passed (including no-lookahead for the new rule).
 - Next: 5 PM rule round.
+
+## 2026-12-17 5:07 PM IST: rule cycle, 1 new idea (ts_skip5)
+- Pre-registered first (own commit 49671a5, before any result): tsmom with the trend measured from 28 days ago to 5 days ago, leaving out the latest 5 days. Challenges tsmom_28_5. Source: Jegadeesh & Titman (1993); Dobrynskaya (2021).
+- Result (1,226 days to 2026-12-16): Sharpe 0.81 vs 0.87; older days 1.25 vs 1.30; last 365 days -0.25 vs -0.21. Total +31.7 % vs +34.3 %, worst drop -13.5 % vs -13.8 %. p = 0.62. NO EDGE.
+- Finding: a little worse on every test, and close to the champion. Crypto shows no useful short-term snap-back at this scale: the latest days carry trend, not noise. The stock-style skip period does not carry over.
+- 37 registered, 36 really tested (mb_funding_rise could not be tested), none passed. Challengers unchanged. Self-tests passed (including no-lookahead for the new rule).
+- Last rule round of the day. Next: check cycles (regime next in turn).
