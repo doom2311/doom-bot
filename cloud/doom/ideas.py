@@ -75,11 +75,17 @@ def xs_momentum(P, lookback, top, step):
     return sum(parts) / float(step)
 
 
+def _funding_signal(P):
+    """Funding for a signal: the real history where research has it (NaN where unknown, so
+    a rule never acts on the cautious cost guess), else the panel's funding."""
+    return P["funding_real"] if "funding_real" in P else P["funding"]
+
+
 def funding_filter(P, base, base_settings=None, max_annual=0.30):
     """The base rule, skipping coins whose last 7 days of funding cost more than
     `max_annual` a year (a crowded long pays a lot to stay in)."""
     w = engine.FAMILIES[base](P, **(base_settings or {}))
-    f7 = P["funding"].reindex_like(w).rolling(7, min_periods=3).mean() * 365
+    f7 = _funding_signal(P).reindex_like(w).rolling(7, min_periods=3).mean() * 365
     return w.where(~(f7 > max_annual), 0.0)
 
 
@@ -355,7 +361,7 @@ def funding_rise(P, base, base_settings, short_days, long_days):
     last `long_days` days. Unlike funding_filter, this compares a coin with its own past,
     not with a fixed yearly cost."""
     w = engine.FAMILIES[base](P, **(base_settings or {}))
-    f = P["funding"].reindex_like(w)
+    f = _funding_signal(P).reindex_like(w)
     fs = f.rolling(short_days, min_periods=short_days).mean()
     fl = f.rolling(long_days, min_periods=long_days // 2).mean()
     return w.where(~((fs > 0) & (fs > fl)), 0.0)

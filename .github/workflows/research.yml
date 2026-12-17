@@ -35,6 +35,11 @@ jobs:
         id: tests
         run: python selftest.py
 
+      - name: Real funding history (side store, public data, no keys)
+        continue-on-error: true
+        timeout-minutes: 12
+        run: python funding_history.py
+
       - name: Test queued ideas
         if: ${{ always() }}
         env:
@@ -46,7 +51,7 @@ jobs:
         run: |
           git config user.name "doom-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add results/research data/research strategies/challengers
+          git add results/research data/research data/research_funding strategies/challengers
           if git diff --cached --quiet; then echo "nothing new"; exit 0; fi
           git commit -m "Research run $(date -u +%Y-%m-%d\ %H:%M) (history tests, fake money)"
           for i in 1 2 3; do

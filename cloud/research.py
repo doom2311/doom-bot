@@ -100,6 +100,10 @@ def research_panel(coins):
     f = known.where(known.notna(), ASSUMED_FUNDING_DAY).where(P["close"].notna(), 0.0)
     P["funding"] = f
     P["funding_known"] = known.notna()
+    # real Hyperliquid funding (side store, NaN where unknown): read by funding ideas only,
+    # pass/fail costs above keep the cautious guess
+    import funding_history
+    P["funding_real"] = funding_history.real_funding(list(P["close"].columns), P["close"].index)
     return P
 
 
