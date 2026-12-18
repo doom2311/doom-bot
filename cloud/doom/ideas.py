@@ -395,6 +395,19 @@ def tsmom_skip(P, lookback, skip, step):
     return sum(parts) / float(step)
 
 
+def vol_managed(P, base, base_settings, short_days, long_days, cap):
+    """The base rule, scaled by how calm the market is: long-run variance of the equal-weight
+    coin market over `long_days` divided by its variance over the last `short_days` (more size
+    when recent swings are small, less when they are large), clipped to [1/cap, cap]. The
+    engine's own volatility target still applies on top."""
+    w = engine.FAMILIES[base](P, **(base_settings or {}))
+    mkt = P["ret"].mean(axis=1)
+    v_s = mkt.rolling(short_days, min_periods=short_days).var()
+    v_l = mkt.rolling(long_days, min_periods=long_days // 2).var()
+    k = (v_l / v_s.replace(0, np.nan)).clip(lower=1.0 / cap, upper=cap).fillna(1.0)
+    return w.mul(k.reindex(w.index).fillna(1.0), axis=0)
+
+
 FAMILIES = {
     "weekday_only": weekday_only,
     "breakout_sma": breakout_sma,
@@ -423,5 +436,6 @@ FAMILIES = {
     "funding_rise": funding_rise,
     "breakout_top": breakout_top,
     "tsmom_skip": tsmom_skip,
+    "vol_managed": vol_managed,
 }
 engine.FAMILIES.update(FAMILIES)

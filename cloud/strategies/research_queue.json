@@ -566,6 +566,24 @@
    "hypothesis": "Re-run of mb_funding_rise exactly as registered, now that real Hyperliquid funding history is stored (from mid-2023). The first run had only a fixed 10 %/year guess, so the rule could not act. The signal reads real funding (nothing on days without it); profit and loss still charge the cautious guess. Original hypothesis: A breakout that comes with funding rising above the coin's own normal level is being chased by leveraged longs, and those breakouts reverse more often when the crowd is flushed out. Skipping a breakout while its 3-day average funding is positive and above its 30-day average should drop the crowded ones and raise Sharpe with a shallower worst drop. Differs from mb_funding_filter (fixed 30 %/year cap): this compares each coin with its own recent funding, so it also works for coins whose funding is always low or always high. Expected to fail if funding changes are just a side effect of the price rise, carrying no extra warning.",
    "source": "Schmeling, Schrimpf & Todorov (2023) Crypto carry, BIS Working Paper 1087 (high perpetual funding predicts lower returns and crash risk). Chosen before seeing any result for it; 3 and 30 days set in advance, not tuned.",
    "rerun_of": "mb_funding_rise"
+  },
+  {
+   "name": "mb_volmanaged",
+   "registered": "2026-12-18",
+   "challenges": "max_breakout",
+   "family": "vol_managed",
+   "settings": {
+    "base": "max_breakout",
+    "base_settings": {
+     "lookback": 20,
+     "variant": "max"
+    },
+    "short_days": 21,
+    "long_days": 365,
+    "cap": 3
+   },
+   "hypothesis": "Volatility-managed portfolios: recent market variance predicts next month's variance much better than it predicts returns, so cutting size after turbulent months and adding size after calm months raises Sharpe (the paper finds this across many factors, including momentum). Scaling the breakout book by the equal-weight coin market's 365-day variance over its last 21-day variance (between 1/3x and 3x) should raise Sharpe and reduce the worst drop. The engine's own 60-day volatility target stays on top, so this tests a faster, variance-based adjustment. Expected to fail if crypto volatility spikes are short and sharp enough that a 21-day window reacts too late, or if the engine's existing volatility target already captures the gain.",
+   "source": "Moreira & Muir (2017) Volatility-Managed Portfolios, Journal of Finance 72(4); Barroso & Santa-Clara (2015) Momentum has its moments, JFE 116(1). Chosen before seeing any result for it; 21 days (one month, as in the paper), 365 days and the 3x cap set in advance, not tuned."
   }
  ]
 }
