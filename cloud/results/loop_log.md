@@ -406,3 +406,9 @@ One entry per research cycle (times in IST). History tests only, fake money. A N
 - No .env, key, certificate or credential file is tracked. No private-key value, no 64-character hex string and no wallet address appears in any tracked file. .env.example has only blank values.
 - The 2.2 live workflow still has read-only repo access, runs only from the schedule or the Run button on the default branch, and has no key set (dry run).
 - Nothing to change. Next: regime check after the Dec 18 close.
+
+## 2026-12-19 5:07 AM IST: check cycle (research record), no new rules
+- Dec 18 closes at 5:30 AM IST, so no new price day yet. Checked the research record instead.
+- All 42 registered ideas have a result row in log.csv, no name is used twice, and every one has a written hypothesis. 41 count as really tested (mb_funding_rise ran on guessed funding and was redone as mb_funding_rise_real). None passed.
+- The 14 ideas from Dec 14-15 have no "source" field because it was added later; every paper-sourced idea since Dec 18 cites its paper. mb_funding_filter_real points to the idea it re-runs.
+- Nothing to change. Next: regime check on the Dec 18 close.
