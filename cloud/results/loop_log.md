@@ -349,3 +349,10 @@ One entry per research cycle (times in IST). History tests only, fake money. A N
 - Finding: in our data, high or rising funding on a breakout is not a warning sign. Breakouts are often the moves where longs pay more, and skipping them throws away good trades. The crypto carry paper's result (high funding, weaker returns) is about holding coins in general, not about breakout days, so it does not carry over to this rule.
 - 39 registered, 38 really tested (the first mb_funding_rise run did not count), none passed. Challengers unchanged. Self-tests passed.
 - Next: 1 PM rule round, a new paper-sourced rule.
+
+## 2026-12-18 1:07 PM IST: rule cycle, 1 new idea (mb_volmanaged), from Moreira & Muir (2017)
+- Pre-registered first (own commit ebb6727, before any result): the breakout book scaled by how calm the coin market is (its 365-day variance over its last 21-day variance, between 1/3x and 3x), with the engine's usual volatility target on top. Challenges max_breakout. Source: Moreira & Muir (2017) Volatility-Managed Portfolios, Journal of Finance; Barroso & Santa-Clara (2015) Momentum has its moments, JFE.
+- Result (1,227 days to 2026-12-17): Sharpe 1.11 vs 1.30; older days 1.26 vs 1.62; last 365 days 0.82 vs 0.86. Total +48.9 % vs +70.2 %, worst drop -8.6 % vs -8.0 %. p = 0.95. NO EDGE.
+- Finding: the champion already sizes by volatility (each coin by its own, the whole book by its own recent swings), and on top of that it goes to cash when trends stop. Adding a market-calm scale cut size in the jumpy weeks when breakouts paid best. The paper's gain is real for books that are always invested; this book is not, so it gains nothing. It also answers the 10 % vs 15 % question only in one way: bigger size in calm times did not help.
+- 40 registered, 39 really tested, none passed. Challengers unchanged. Self-tests passed (including no-lookahead for the new rule).
+- Next: 3 PM rule round.
