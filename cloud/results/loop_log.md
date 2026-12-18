@@ -326,3 +326,11 @@ One entry per research cycle (times in IST). History tests only, fake money. A N
 - Books unchanged since the 9:07 PM check (the Dec 17 candle closes at 05:30 IST and the paper run is due at 05:45 IST): both champions $1,000.00 in cash, challenger $999.97 holding TRX.
 - GitHub: all research runs since then passed (latest 23:03 UTC). Funding history now covers 18 of 20 coins; the last 2 come with the next run.
 - Nothing changed in the bot. The 7:07 AM check covers the Dec 17 candle (data quality).
+
+## 2026-12-18 7:07 AM IST: check cycle (data quality on the 2026-12-17 candle), no new rule
+- Daily paper run: 2026-12-18 01:00 UTC (45 minutes late, normal). Success, Lighter prices for all 18 coins.
+- 2026-12-17 candle: no missing prices, a broad up day (half the coins +3.7 % or more; from -1.2 % NEAR to +8.3 % FIL). Clean.
+- Champions: both $1,000.00 in cash. Correct: still no coin at a 20-day high; nearest are XLM 4.4 % and AAVE 5.5 % below. BTC $44,814, 25.3 % under its 20-day high.
+- Challenger mb_ensemble_10_20_50: $999.88 (TRX lost $0.09 before it was dropped). It now holds AVAX, LTC, DOT, UNI and FIL, 8.4 % of the account in total. Checked by hand: those 5 are exactly the coins at a 10-day high, none at a 20- or 50-day high, so this is correct by its rule.
+- Funding history: 18 of 20 coins (the 23:03 UTC run did not add the last 2 yet).
+- Nothing changed in the bot. Next: 9:07 AM sizing check, then the 11 AM rule round.
