@@ -4,6 +4,27 @@ Version numbers: a minor step (1.1) for tuning, a major step (2.0) for new
 strategies or features. Each release lists what worked, what didn't and what
 changed, based on the monthly report.
 
+## Doom Bot 2.2 (18 December 2026)
+
+### Why
+- You asked for the live bot to run without your laptop.
+
+### What changed
+- New workflow **Doom Bot 2.2 live runner** (`.github/workflows/live.yml`,
+  `live_cloud.py`): the 2.1 live runner's daily step on GitHub, at 00:20 and
+  02:20 UTC. Same rules: BTC only, smallest order, $15 cap, 30 % total stop,
+  over-$50 refusal, no daily stop.
+- **Dry run by default.** Real orders only when you set `DOOM_LIVE` to `on` in
+  the GitHub "live" environment. `close` is the kill switch. See `LIVE_2_2.md`.
+- The key and account number live only in that environment's secrets, which you
+  add. Never printed, saved or committed. Runs only from the schedule or the Run
+  workflow button on the default branch, one at a time, read-only repo access.
+- Reads the open position from Lighter every run. Nothing about your account is
+  stored. A dry run with your account number filled in reads your real account
+  and shows what it would send.
+- 23 new self-tests (`python test_live_cloud.py`), run before every daily step.
+- The laptop 2.1 runner is unchanged.
+
 ## Doom Bot 2.1 (15 December 2026)
 
 ### Why
