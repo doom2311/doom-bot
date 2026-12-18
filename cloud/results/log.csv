@@ -9,3 +9,6 @@ date,book,version,daily_return,equity,gross_leverage,positions
 2026-12-16,challenger/mb_ensemble_10_20_50,mb_ensemble_10_20_50,-0.000034,999.97,0.016,"{""TRX"": 0.0161}"
 2026-12-16,champion/max_breakout,cloud-1.0,0.000000,1000.00,0.000,{}
 2026-12-16,champion/tsmom_28_5,cloud-1.0,0.000000,1000.00,0.000,{}
+2026-12-17,challenger/mb_ensemble_10_20_50,mb_ensemble_10_20_50,-0.000089,999.88,0.084,"{""AVAX"": 0.0213, ""DOT"": 0.016, ""FIL"": 0.014, ""LTC"": 0.0173, ""UNI"": 0.0154}"
+2026-12-17,champion/max_breakout,cloud-1.0,0.000000,1000.00,0.000,{}
+2026-12-17,champion/tsmom_28_5,cloud-1.0,0.000000,1000.00,0.000,{}

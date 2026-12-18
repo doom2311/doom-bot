@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-16",
+ "as_of": "2026-12-17",
  "books": {
   "champion/max_breakout": {
    "role": "champion",
@@ -12,7 +12,7 @@
    },
    "target_vol": 0.1,
    "start": "2026-12-14",
-   "days": 3,
+   "days": 4,
    "start_cash": 1000.0,
    "equity": 1000.0,
    "return_pct": 0.0,
@@ -20,8 +20,8 @@
    "max_dd_pct": 0.0,
    "wiped": false,
    "normal_range": [
-    -1.4,
-    1.6,
+    -1.6,
+    1.8,
     46
    ],
    "gross_leverage": 0.0,
@@ -37,7 +37,7 @@
    "settings": {},
    "target_vol": 0.1,
    "start": "2026-12-14",
-   "days": 3,
+   "days": 4,
    "start_cash": 1000.0,
    "equity": 1000.0,
    "return_pct": 0.0,
@@ -82,32 +82,44 @@
    },
    "target_vol": 0.1,
    "start": "2026-12-16",
-   "days": 1,
+   "days": 2,
    "start_cash": 1000.0,
-   "equity": 999.97,
-   "return_pct": -0.0,
+   "equity": 999.88,
+   "return_pct": -0.01,
    "sharpe": null,
    "max_dd_pct": 0.0,
    "wiped": false,
    "normal_range": null,
-   "gross_leverage": 0.016,
+   "gross_leverage": 0.084,
    "positions": {
-    "TRX": 0.0161
+    "AVAX": 0.0213,
+    "DOT": 0.016,
+    "LTC": 0.0173,
+    "UNI": 0.0154,
+    "FIL": 0.014
    },
    "dollars": {
-    "TRX": 16.1
+    "AVAX": 21.3,
+    "DOT": 16.0,
+    "LTC": 17.3,
+    "UNI": 15.4,
+    "FIL": 14.0
    },
    "ref_prices": {
-    "TRX": 0.27985
+    "AVAX": 5.916,
+    "DOT": 0.56993,
+    "LTC": 41.102,
+    "UNI": 3.9783,
+    "FIL": 0.42907
    }
   }
  },
  "new_rows": 3,
  "revisions": [],
- "run_utc": "2026-12-17 01:00",
+ "run_utc": "2026-12-18 01:00",
  "prices": {
   "tried": {
-   "Lighter": "ok (18 coins, 11 s)"
+   "Lighter": "ok (18 coins, 13 s)"
   },
   "source": "Lighter",
   "coins": [
@@ -137,6 +149,6 @@
  "selftests": "passed",
  "btc_since_start": [
   "2026-12-14",
-  -7.47
+  -5.8
  ]
 }
