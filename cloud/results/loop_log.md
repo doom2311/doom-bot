@@ -376,3 +376,9 @@ One entry per research cycle (times in IST). History tests only, fake money. A N
 - BTC-only champion on $15, Lighter's real BTC rules (smallest order $10, maintenance margin 1.2 %), 30 % total stop checked once a day.
 - History (Aug 2023 to Dec 17 2026): current $10 order +11.1 %/yr, worst drop -8.0 %; 2x +33.9 %/yr, -27.8 %; 3x +46.9 %/yr, -38.7 %.
 - One-year Monte Carlo, chance of hitting the 30 % stop: current 0.0 %, 2x 5.3 %, 3x 17.7 %. With half the edge: 0.0 %, 15.5 %, 35.2 %. Losing everything: 0 % in all (liquidation needs a one-day fall of 49 % at 2x, 33 % at 3x; worst in this history -21.1 %).
+
+## 2026-12-18 7:07 PM IST: check cycle (regime), no new rules
+- Data to Dec 17 close. BTC $44,828: 35.2 % below its 200-day average, 25.3 % below its 20-day high. 30-day volatility 81.7 % a year, 99th percentile of this history.
+- 0 of 20 coins above their 50-day average, 0 at a 20-day high. The coin market rose 1.2 % over the last 7 days, a small bounce inside the fall.
+- Champions in cash, as their rules say. Live 2.2 dry run also in cash. Challenger mb_ensemble_10_20_50 still holds its small 10-day-high positions.
+- Nothing to change. Next: paper-book health check.
