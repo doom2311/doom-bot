@@ -370,3 +370,9 @@ One entry per research cycle (times in IST). History tests only, fake money. A N
 - Finding: the market switch is worse on every stretch. A coin at its 20-day high already means its own trend is up, so the switch mostly removed good breakouts in the first days after a market dip. Third time this week a market-level filter on top of the breakout has cost money (BTC 100/200-day filters, calm-market sizing, now market momentum).
 - 42 registered, 41 really tested, none passed. Challengers unchanged. Self-tests passed (including no-lookahead for the new rule).
 - Next: weekend check cycles (regime first), no new rules until Monday 11 AM. Weekly review runs Sunday.
+
+## 2026-12-18 7:00 PM IST: leverage check (user asked: "Yes, test 2x and 3x")
+- New analysis script cloud/leverage_mc.py, report cloud/results/research/leverage_15usd.md. Analysis only: 2.2's live settings unchanged.
+- BTC-only champion on $15, Lighter's real BTC rules (smallest order $10, maintenance margin 1.2 %), 30 % total stop checked once a day.
+- History (Aug 2023 to Dec 17 2026): current $10 order +11.1 %/yr, worst drop -8.0 %; 2x +33.9 %/yr, -27.8 %; 3x +46.9 %/yr, -38.7 %.
+- One-year Monte Carlo, chance of hitting the 30 % stop: current 0.0 %, 2x 5.3 %, 3x 17.7 %. With half the edge: 0.0 %, 15.5 %, 35.2 %. Losing everything: 0 % in all (liquidation needs a one-day fall of 49 % at 2x, 33 % at 3x; worst in this history -21.1 %).
