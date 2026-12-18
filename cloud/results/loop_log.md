@@ -382,3 +382,9 @@ One entry per research cycle (times in IST). History tests only, fake money. A N
 - 0 of 20 coins above their 50-day average, 0 at a 20-day high. The coin market rose 1.2 % over the last 7 days, a small bounce inside the fall.
 - Champions in cash, as their rules say. Live 2.2 dry run also in cash. Challenger mb_ensemble_10_20_50 still holds its small 10-day-high positions.
 - Nothing to change. Next: paper-book health check.
+
+## 2026-12-18 9:07 PM IST: check cycle (paper-book health), no new rules
+- Daily paper run for Dec 17 ran at 01:00 UTC on Lighter prices (18 coins), self-tests passed.
+- Both champions $1,000.00 in cash (BTC -5.8 % over the same 4 days). Challenger mb_ensemble_10_20_50 $999.88, holding small AVAX, LTC, DOT, UNI and FIL positions (0.08x in total).
+- Every research run today passed. The 2.2 live runner's first scheduled run is 00:20 UTC tonight (dry run, no key set).
+- Nothing to change. Next: data-quality check.
