@@ -356,3 +356,10 @@ One entry per research cycle (times in IST). History tests only, fake money. A N
 - Finding: the champion already sizes by volatility (each coin by its own, the whole book by its own recent swings), and on top of that it goes to cash when trends stop. Adding a market-calm scale cut size in the jumpy weeks when breakouts paid best. The paper's gain is real for books that are always invested; this book is not, so it gains nothing. It also answers the 10 % vs 15 % question only in one way: bigger size in calm times did not help.
 - 40 registered, 39 really tested, none passed. Challengers unchanged. Self-tests passed (including no-lookahead for the new rule).
 - Next: 3 PM rule round.
+
+## 2026-12-18 3:07 PM IST: rule cycle, 1 new idea (ts_ewmac_8_32), from CFM (2014) and Man AHL (2015)
+- Pre-registered first (own commit 23afe2f, before any result): hold a coin while its 8-day exponential average is above its 32-day one, the crossover signal most trend funds use, sized and sliced exactly like tsmom_28_5. Challenges tsmom_28_5. Sources: Lemperiere, Deremble, Seager, Potters & Bouchaud (2014) Two centuries of trend following, Journal of Investment Strategies (CFM); Baz, Granger, Harvey, Le Roux & Rattray (2015) Dissecting Investment Strategies in the Cross Section and Time Series (Man/AHL).
+- Result (1,227 days to 2026-12-17): Sharpe 0.95 vs 0.87; older days 1.28 vs 1.30; last 365 days 0.15 vs -0.20. Total +38.5 % vs +34.3 %, worst drop -14.5 % vs -13.8 %. Double costs 0.91, one day late 0.98. p = 0.32. NO EDGE.
+- Finding: the crossover is a little better than the plain 28-day return, almost all of it in the last year, where it turned to cash sooner in the fall. It is no better on older days, and the gap is well within luck. Both are still below the champion max_breakout (Sharpe 1.30), so even a pass would not have changed the live book.
+- 41 registered, 40 really tested, none passed. Challengers unchanged. Self-tests passed (including no-lookahead for the new rule).
+- Next: 5 PM rule round.
