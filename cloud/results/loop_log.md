@@ -363,3 +363,10 @@ One entry per research cycle (times in IST). History tests only, fake money. A N
 - Finding: the crossover is a little better than the plain 28-day return, almost all of it in the last year, where it turned to cash sooner in the fall. It is no better on older days, and the gap is well within luck. Both are still below the champion max_breakout (Sharpe 1.30), so even a pass would not have changed the live book.
 - 41 registered, 40 really tested, none passed. Challengers unchanged. Self-tests passed (including no-lookahead for the new rule).
 - Next: 5 PM rule round.
+
+## 2026-12-18 5:07 PM IST: rule cycle, 1 new idea (mb_mkt_mom_7), from Liu & Tsyvinski (2021)
+- Pre-registered first (own commit 0464b71, before any result): the breakout book, held only while the equal-weight 20-coin market went up over the last 7 days. Challenges max_breakout. Sources: Liu & Tsyvinski (2021) Risks and Returns of Cryptocurrency, Review of Financial Studies; Liu, Tsyvinski & Wu (2022) Common Risk Factors in Cryptocurrency, Journal of Finance.
+- Result (1,227 days to 2026-12-17): Sharpe 1.21 vs 1.30; older days 1.54 vs 1.62; last 365 days 0.74 vs 0.86. Total +53.6 % vs +70.2 %, worst drop -9.5 % vs -8.0 %. Double costs 1.10, one day late 0.75. p = 0.97. NO EDGE.
+- Finding: the market switch is worse on every stretch. A coin at its 20-day high already means its own trend is up, so the switch mostly removed good breakouts in the first days after a market dip. Third time this week a market-level filter on top of the breakout has cost money (BTC 100/200-day filters, calm-market sizing, now market momentum).
+- 42 registered, 41 really tested, none passed. Challengers unchanged. Self-tests passed (including no-lookahead for the new rule).
+- Next: weekend check cycles (regime first), no new rules until Monday 11 AM. Weekly review runs Sunday.
