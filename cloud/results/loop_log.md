@@ -400,3 +400,9 @@ One entry per research cycle (times in IST). History tests only, fake money. A N
 - No new closed day since the Dec 17 sizing refresh (Dec 18 closes at 5:30 AM IST), so re-running sizing_mc.py would give the same numbers: at 10 % volatility a typical year +15.0 %, a bad year -3.9 %.
 - Today's leverage check (leverage_15usd.md) covers the live $15 bot: current size 0.0 % chance of the 30 % stop in a year, 2x 5.3 %, 3x 17.7 %. Live 2.2 settings unchanged.
 - Nothing to change. Next: regime check after the Dec 18 close.
+
+## 2026-12-19 3:07 AM IST: check cycle (public-repo safety), no new rules
+- Dec 18 has not closed yet (5:30 AM IST), so a regime or data check would repeat the 7 PM and 11 PM ones. Checked the public repo instead.
+- No .env, key, certificate or credential file is tracked. No private-key value, no 64-character hex string and no wallet address appears in any tracked file. .env.example has only blank values.
+- The 2.2 live workflow still has read-only repo access, runs only from the schedule or the Run button on the default branch, and has no key set (dry run).
+- Nothing to change. Next: regime check after the Dec 18 close.
