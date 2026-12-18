@@ -395,3 +395,8 @@ One entry per research cycle (times in IST). History tests only, fake money. A N
 - Biggest one-day move in 30 days: DOT -20.6 % on Dec 4, which also shows in Lighter's prices (the Dec 17 Hyperliquid vs Lighter check found DOT within 1.2 %).
 - Real funding store current to Dec 17 for all 20 coins.
 - Nothing to change. Next (weekend, checks only): sizing, then regime. Weekly review runs Sunday.
+
+## 2026-12-19 1:07 AM IST: check cycle (sizing), no new rules
+- No new closed day since the Dec 17 sizing refresh (Dec 18 closes at 5:30 AM IST), so re-running sizing_mc.py would give the same numbers: at 10 % volatility a typical year +15.0 %, a bad year -3.9 %.
+- Today's leverage check (leverage_15usd.md) covers the live $15 bot: current size 0.0 % chance of the 30 % stop in a year, 2x 5.3 %, 3x 17.7 %. Live 2.2 settings unchanged.
+- Nothing to change. Next: regime check after the Dec 18 close.
