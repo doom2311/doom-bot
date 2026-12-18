@@ -252,7 +252,7 @@ One entry per research cycle (times in IST). History tests only, fake money. A N
 - Nothing changed in the bot. Next: 9:07 AM sizing check, then the 11 AM rule round.
 
 ## 2026-12-17 9:07 AM IST: check cycle (sizing refresh with the 2026-12-16 candle), no new rule
-- Re-ran the sizing study (1,226 days to 2026-12-16). Practically unchanged: at the 10 % target a typical year is +15.0 % and a bad year (1 in 20) -3.9 %, with no chance of a 30 % drop. At 15 % it is +22.8 %, -6.0 %, 0.3 % chance of a 30 % drop. With half the edge, 15 % still has a 9.3 % chance of a 30 % drop, above the 5 % safety line.
+- Re-ran the sizing study (1,226 days to 2026-12-16). Practically unchanged: at the 10 % target a typical year is +15.0 % and a bad year (1 in 20) -3.9 %, with no chance of a 30 % drop. At 15 % it is +22.8 %, -6.0 %, ~~0.3 % chance of a 30 % drop. With half the edge, 15 % still has a 9.3 % chance of a 30 % drop, above the 5 % safety line.~~ [Corrected Dec 18: those were the chances of a 20 % drop. The chance of a 30 % drop at 15 % is 0.0 %, and 0.1 % with half the edge, well inside the 5 % line.]
 - So the paper books stay at 10 %. Going to 15 % is still only for after forward paper days back up the edge.
 - Updated results/research/sizing.md. Nothing changed in the bot. Next: 11 AM rule round.
 
@@ -334,3 +334,10 @@ One entry per research cycle (times in IST). History tests only, fake money. A N
 - Challenger mb_ensemble_10_20_50: $999.88 (TRX lost $0.09 before it was dropped). It now holds AVAX, LTC, DOT, UNI and FIL, 8.4 % of the account in total. Checked by hand: those 5 are exactly the coins at a 10-day high, none at a 20- or 50-day high, so this is correct by its rule.
 - Funding history: 18 of 20 coins (the 23:03 UTC run did not add the last 2 yet).
 - Nothing changed in the bot. Next: 9:07 AM sizing check, then the 11 AM rule round.
+
+## 2026-12-18 9:07 AM IST: check cycle (sizing refresh with the 2026-12-17 candle), no new rule
+- Re-ran the sizing study (1,227 days to 2026-12-17). Unchanged: at the 10 % target a typical year is +15.0 %, a bad year (1 in 20) -3.9 %, no chance of a 20 % or 30 % drop.
+- Correction to yesterday's entry: I quoted the chance of a 20 % drop as if it were a 30 % drop. Right figures at 15 %: +22.7 % typical, -6.0 % bad year, 0.3 % chance of a 20 % drop, 0.0 % of a 30 % drop. With half the edge: 9.2 % chance of a 20 % drop, 0.1 % of a 30 % drop. So 15 % is inside the 5 % safety line even with half the edge; 20 % is borderline (2.9 % with half the edge).
+- That does not change the plan: the paper books stay at 10 % until forward paper days back up the edge, as agreed. Moreira & Muir (2017) style volatility-managed sizing is on the paper list for a rule round.
+- Funding history: all 20 coins now downloaded.
+- Updated results/research/sizing.md. Nothing changed in the bot. Next: 11 AM rule round.
