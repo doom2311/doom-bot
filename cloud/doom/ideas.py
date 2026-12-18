@@ -408,6 +408,24 @@ def vol_managed(P, base, base_settings, short_days, long_days, cap):
     return w.mul(k.reindex(w.index).fillna(1.0), axis=0)
 
 
+def ewma_cross(P, fast, slow, step):
+    """Moving-average crossover trend rule: hold a coin while its `fast`-day exponential
+    average is above its `slow`-day exponential average (the CTA-style trend signal).
+    Sized by 1 / 30-day volatility like tsmom, re-checked every `step` days in slices.
+    Long only."""
+    close = P["close"]
+    ef = close.ewm(span=fast, adjust=False, min_periods=fast).mean()
+    es = close.ewm(span=slow, adjust=False, min_periods=slow).mean()
+    up = (ef > es).astype(float)
+    inv = _inv_vol(P)
+    base = inv.where(engine._listed(P, slow) & inv.notna())
+    w = (up * base).div(base.sum(axis=1).replace(0, np.nan), axis=0).fillna(0.0)
+    if step <= 1:
+        return w
+    parts = [engine._every(w.iloc[k:], step).reindex(w.index).fillna(0.0) for k in range(step)]
+    return sum(parts) / float(step)
+
+
 FAMILIES = {
     "weekday_only": weekday_only,
     "breakout_sma": breakout_sma,
@@ -437,5 +455,6 @@ FAMILIES = {
     "breakout_top": breakout_top,
     "tsmom_skip": tsmom_skip,
     "vol_managed": vol_managed,
+    "ewma_cross": ewma_cross,
 }
 engine.FAMILIES.update(FAMILIES)

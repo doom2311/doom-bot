@@ -584,6 +584,19 @@
    },
    "hypothesis": "Volatility-managed portfolios: recent market variance predicts next month's variance much better than it predicts returns, so cutting size after turbulent months and adding size after calm months raises Sharpe (the paper finds this across many factors, including momentum). Scaling the breakout book by the equal-weight coin market's 365-day variance over its last 21-day variance (between 1/3x and 3x) should raise Sharpe and reduce the worst drop. The engine's own 60-day volatility target stays on top, so this tests a faster, variance-based adjustment. Expected to fail if crypto volatility spikes are short and sharp enough that a 21-day window reacts too late, or if the engine's existing volatility target already captures the gain.",
    "source": "Moreira & Muir (2017) Volatility-Managed Portfolios, Journal of Finance 72(4); Barroso & Santa-Clara (2015) Momentum has its moments, JFE 116(1). Chosen before seeing any result for it; 21 days (one month, as in the paper), 365 days and the 3x cap set in advance, not tuned."
+  },
+  {
+   "name": "ts_ewmac_8_32",
+   "registered": "2026-12-18",
+   "challenges": "tsmom_28_5",
+   "family": "ewma_cross",
+   "settings": {
+    "fast": 8,
+    "slow": 32,
+    "step": 5
+   },
+   "hypothesis": "The trend signal most CTAs use is a crossover of a fast and a slow exponential moving average rather than a plain N-day return. It weights recent prices more and turns earlier at trend changes. Holding a coin while its 8-day EMA is above its 32-day EMA, sized and sliced exactly like tsmom_28_5 (1/30-day volatility, re-checked every 5 days in 5 slices), should match or beat tsmom_28_5's Sharpe. Expected to fail if the faster turn only adds whipsaw in crypto's sharp reversals, or if 8/32 is too fast for daily crypto bars.",
+   "source": "Lemperiere, Deremble, Seager, Potters & Bouchaud (2014) Two centuries of trend following, Journal of Investment Strategies 3(3) (CFM); Baz, Granger, Harvey, Le Roux & Rattray (2015) Dissecting Investment Strategies in the Cross Section and Time Series (Man/AHL), which uses 8/24, 16/48 and 32/96 EMA pairs. Chosen before seeing any result for it; 8/32 (the fastest standard pair, near the 28-day horizon of the rule it challenges) and the 5-day slicing set in advance, not tuned."
   }
  ]
 }
