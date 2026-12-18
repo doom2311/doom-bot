@@ -341,3 +341,11 @@ One entry per research cycle (times in IST). History tests only, fake money. A N
 - That does not change the plan: the paper books stay at 10 % until forward paper days back up the edge, as agreed. Moreira & Muir (2017) style volatility-managed sizing is on the paper list for a rule round.
 - Funding history: all 20 coins now downloaded.
 - Updated results/research/sizing.md. Nothing changed in the bot. Next: 11 AM rule round.
+
+## 2026-12-18 11:07 AM IST: rule cycle, re-runs of the 2 funding ideas with real funding (no new rule)
+- With real Hyperliquid funding now stored (24,291 coin-days, from June 2023), I re-ran the two funding ideas exactly as registered (own commit c3c067e first, as mb_funding_filter_real and mb_funding_rise_real). Their signals read real funding; profit and loss still charge the cautious 10 %/year guess. No new rule this round, so the re-runs get a fair slot.
+- mb_funding_filter_real (skip coins paying over 30 %/year funding; Schmeling, Schrimpf & Todorov 2023): Sharpe 1.12 vs 1.30; older days 1.38 vs 1.62; last 365 days 0.86 vs 0.86. Total +54.9 % vs +70.2 %, worst drop -8.0 % vs -8.0 %. p = 0.91. NO EDGE.
+- mb_funding_rise_real (skip breakouts while funding is rising above its own 30-day level): Sharpe 0.89 vs 1.30; last 365 days 0.14 vs 0.86. Total +23.5 % vs +70.2 %. p = 0.97. NO EDGE.
+- Finding: in our data, high or rising funding on a breakout is not a warning sign. Breakouts are often the moves where longs pay more, and skipping them throws away good trades. The crypto carry paper's result (high funding, weaker returns) is about holding coins in general, not about breakout days, so it does not carry over to this rule.
+- 39 registered, 38 really tested (the first mb_funding_rise run did not count), none passed. Challengers unchanged. Self-tests passed.
+- Next: 1 PM rule round, a new paper-sourced rule.
