@@ -426,6 +426,16 @@ def ewma_cross(P, fast, slow, step):
     return sum(parts) / float(step)
 
 
+def market_momentum(P, base, base_settings, days):
+    """Any rule, but held only while the coin market went up over the last `days` days
+    (equal-weight average of the listed coins' daily returns, summed as log returns).
+    The time-series momentum of the crypto market itself, used as an on/off switch."""
+    w = engine.FAMILIES[base](P, **(base_settings or {}))
+    mkt = np.log1p(P["ret"].mean(axis=1))
+    on = mkt.rolling(days, min_periods=days).sum() > 0
+    return w.where(on.reindex(w.index).fillna(False), 0.0, axis=0)
+
+
 FAMILIES = {
     "weekday_only": weekday_only,
     "breakout_sma": breakout_sma,
@@ -456,5 +466,6 @@ FAMILIES = {
     "tsmom_skip": tsmom_skip,
     "vol_managed": vol_managed,
     "ewma_cross": ewma_cross,
+    "market_momentum": market_momentum,
 }
 engine.FAMILIES.update(FAMILIES)

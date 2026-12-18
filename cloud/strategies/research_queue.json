@@ -597,6 +597,22 @@
    },
    "hypothesis": "The trend signal most CTAs use is a crossover of a fast and a slow exponential moving average rather than a plain N-day return. It weights recent prices more and turns earlier at trend changes. Holding a coin while its 8-day EMA is above its 32-day EMA, sized and sliced exactly like tsmom_28_5 (1/30-day volatility, re-checked every 5 days in 5 slices), should match or beat tsmom_28_5's Sharpe. Expected to fail if the faster turn only adds whipsaw in crypto's sharp reversals, or if 8/32 is too fast for daily crypto bars.",
    "source": "Lemperiere, Deremble, Seager, Potters & Bouchaud (2014) Two centuries of trend following, Journal of Investment Strategies 3(3) (CFM); Baz, Granger, Harvey, Le Roux & Rattray (2015) Dissecting Investment Strategies in the Cross Section and Time Series (Man/AHL), which uses 8/24, 16/48 and 32/96 EMA pairs. Chosen before seeing any result for it; 8/32 (the fastest standard pair, near the 28-day horizon of the rule it challenges) and the 5-day slicing set in advance, not tuned."
+  },
+  {
+   "name": "mb_mkt_mom_7",
+   "registered": "2026-12-18",
+   "challenges": "max_breakout",
+   "family": "market_momentum",
+   "settings": {
+    "base": "max_breakout",
+    "base_settings": {
+     "lookback": 20,
+     "variant": "max"
+    },
+    "days": 7
+   },
+   "hypothesis": "Crypto market returns show time-series momentum: a market that rose over the past week tends to keep rising over the next weeks. Holding the breakout book only while the equal-weight 20-coin market's 7-day return is positive should cut breakouts that happen inside a falling market (often short-lived) and raise Sharpe. Expected to fail if the breakout signal already captures this (a coin at its 20-day high mostly appears in rising markets), or if the one-week switch flips too often and drops the first days of new trends.",
+   "source": "Liu & Tsyvinski (2021) Risks and Returns of Cryptocurrency, Review of Financial Studies 34(6), which finds strong time-series momentum in the crypto market at one- to four-week horizons; Liu, Tsyvinski & Wu (2022) Common Risk Factors in Cryptocurrency, Journal of Finance 77(2). Chosen before seeing any result for it; one week (the paper's shortest horizon) and the zero line set in advance, not tuned."
   }
  ]
 }
