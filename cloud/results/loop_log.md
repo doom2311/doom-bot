@@ -388,3 +388,10 @@ One entry per research cycle (times in IST). History tests only, fake money. A N
 - Both champions $1,000.00 in cash (BTC -5.8 % over the same 4 days). Challenger mb_ensemble_10_20_50 $999.88, holding small AVAX, LTC, DOT, UNI and FIL positions (0.08x in total).
 - Every research run today passed. The 2.2 live runner's first scheduled run is 00:20 UTC tonight (dry run, no key set).
 - Nothing to change. Next: data-quality check.
+
+## 2026-12-18 11:07 PM IST: check cycle (data quality), no new rules
+- Research prices to Dec 17 close, 20 coins: no missing values in the last 30 days, no date gaps.
+- Three days where a coin's low sat 0.01 % above the previous close (BNB Dec 12, ETC Dec 13, BCH Dec 17): small gap-ups, real, not errors.
+- Biggest one-day move in 30 days: DOT -20.6 % on Dec 4, which also shows in Lighter's prices (the Dec 17 Hyperliquid vs Lighter check found DOT within 1.2 %).
+- Real funding store current to Dec 17 for all 20 coins.
+- Nothing to change. Next (weekend, checks only): sizing, then regime. Weekly review runs Sunday.
