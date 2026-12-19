@@ -424,3 +424,7 @@ One entry per research cycle (times in IST). History tests only, fake money. A N
 - The 02:20 UTC backup 2.2 dry run also passed (started 02:57 UTC), nothing sent.
 - Re-ran sizing_mc.py: same numbers (10 % volatility: typical year +15.0 %, bad year -3.9 %; 15 %: +22.7 %, -6.0 %). The research prices still end Dec 17, because the research workflow runs Monday to Friday only; it loads the weekend days on Monday. Paper books and the live runner read Lighter directly and are current.
 - Nothing to change. Next: regime check.
+
+## 2026-12-19 11:07 AM IST: check cycle (run health), no new rules
+- No new closed day since 7 AM (Dec 19 closes at 5:30 AM IST tomorrow), so regime, data and sizing would repeat. Checked the last runs instead: none failed. Books and the 2.2 dry run unchanged, in cash.
+- Next: regime check on the Dec 19 close.
