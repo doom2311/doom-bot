@@ -1,9 +1,12 @@
 # Doom Bot 2.2: the live runner on GitHub (laptop can stay off)
 
-2.2 is the 2.1 live runner with the same rules, run once a day by GitHub
-instead of your laptop:
+2.2 is the 2.1 live runner, run once a day by GitHub instead of your laptop:
 
-- BTC only, one position at Lighter's smallest order (about $10).
+- BTC only, one position.
+- **Size 2x (your choice on Dec 19):** the position is 2 times the account,
+  counted on at most $15, so about $30 of BTC on $15. It is set when the
+  position opens and then kept as it is until the signal ends. If 2x is below
+  Lighter's smallest order ($10), it doesn't open.
 - $15 cap, 30 % total stop, refuses an account holding more than $50.
 - No daily stop (your choice on Dec 15).
 - It runs at 5:50 AM IST, right after Lighter's daily close, and once more at
@@ -78,6 +81,13 @@ run page then says REAL MONEY.
   key or the account number.
 - **Total stop:** if the account falls to $10.50 (30 % below $15), every run
   closes everything and opens nothing. If you add money later, it trades again.
+  At 2x that is a BTC fall of about 15 % while the bot holds it. The bot checks
+  once a day, so a big fall inside one day can go past $10.50 before it closes.
+- **What 2x means, from the Dec 18 history test** (`cloud/results/research/leverage_15usd.md`):
+  about +34 % a year in the past against +11 % at the old $10 size, but a worst
+  fall of 28 % instead of 8 %, and about a 5 % chance in a year of hitting the
+  30 % stop (16 % if the edge is only half as good). Losing everything needs
+  BTC to fall about 49 % in one day.
 - **If a run fails** (for example Lighter refuses an order), the run shows red
   and GitHub emails you.
 - **Don't run the laptop bot at the same time** in live mode on the same

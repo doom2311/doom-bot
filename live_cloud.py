@@ -1,8 +1,10 @@
 """
 live_cloud.py  -  Doom Bot 2.2: the 2.1 live runner, run by GitHub Actions, so the laptop can stay off.
 
-Same rules as 2.1 (BTC only, one position at Lighter's smallest order, $15 cap, 30 % total stop,
-refuses an account above $50, no daily stop). Only the place it runs and the switches change.
+Same rules as 2.1 (BTC only, one position, $15 cap, 30 % total stop, refuses an account above $50,
+no daily stop), except the size: since Dec 19 (your choice) the BTC position is 2x the account,
+counted on at most $15, so about $30 of BTC on $15. It is set when the position opens and then
+held as it is until the signal ends. If 2x is below Lighter's smallest order ($10) it doesn't open.
 
 The workflow "Doom Bot 2.2 live runner" runs this once a day after Lighter's daily close (and once
 more two hours later in case GitHub skips the first run). Settings come from the GitHub
@@ -33,6 +35,7 @@ import traceback
 from live_bot import runner, settings
 from live_bot.exchange import _get, lighter_markets, PaperExchange
 
+LEVERAGE = 2.0                  # BTC position = 2 x the account (at most $15), so about $30. Chosen Dec 19.
 SDK_VERSION = "1.3.2"           # the Lighter SDK version the workflow installs (signatures checked Dec 18)
 ALLOWED_EVENTS = ("schedule", "workflow_dispatch")
 
@@ -124,7 +127,8 @@ def make_live_exchange(keys, cfg):
 def run(env, say=print, make_live=make_live_exchange, markets_fn=lighter_markets,
         reader=read_account, weights_fn=runner.signal_weights, today=None):
     """One run. Returns (exit code, summary text). Never prints a key or account number."""
-    cfg = dict(settings.DEFAULTS)                       # BTC only, smallest order, $15 cap, 30 % stop
+    cfg = dict(settings.DEFAULTS)                       # BTC only, $15 cap, 30 % stop
+    cfg.update(sizing="leverage", leverage=LEVERAGE, max_notional_x=LEVERAGE)   # 2x, your choice on Dec 19
     mode, note = read_mode(env)
     notes = [note] if note else []
     event = str(env.get("GITHUB_EVENT_NAME") or "")
@@ -166,6 +170,20 @@ def run(env, say=print, make_live=make_live_exchange, markets_fn=lighter_markets
     md = runner.summary_md(rep, cfg).replace("Doom Bot 2.1 live runner", "Doom Bot 2.2 live runner (GitHub)")
     md = md.replace("since your first deposit", "since your first deposit (start counted as "
                     f"${state['start_value']:.2f})")
+    try:                                                # what a new position would be today, signal or not
+        m = ex.markets().get("BTC")
+        if m and m.price:
+            eq = max(0.0, min(float(rep.get("value") or 0), float(cfg["cap_usd"])))
+            amt = m.round_size(LEVERAGE * eq / m.price)
+            fits = bool(amt) and m.fits(amt)
+            md += (f"- A new BTC position today would be {amt:g} BTC = ${amt * m.price:.2f} "
+                   f"({LEVERAGE:g}x on ${eq:.2f}). Lighter's smallest order ${m.min_order_usd():.2f}: "
+                   f"{'clears it' if fits else 'too small, would not open'}. Margin needed about "
+                   f"${amt * m.price * 0.05:.2f} at Lighter's default 20x; liquidation only after a fall of about "
+                   f"{(eq - amt * m.price * 0.012) / (amt * m.price * (1 - 0.012)) * 100 if amt else 0:.0f} % "
+                   "in a day (the 30 % total stop, checked once a day, acts long before that).\n")
+    except Exception:
+        pass
     if getattr(ex, "sent", None) and cfg["mode"] != "live":
         would = [s for s in ex.sent if s[0] != "cancel_all"]
         md += "- Would send: " + (", ".join(f"{s[0]} {s[1]} {s[2]:+g}" for s in would) if would else "nothing") + "\n"

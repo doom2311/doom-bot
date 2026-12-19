@@ -86,8 +86,8 @@ def main():
     # ---- dry run never builds the real exchange
     built = []
     code, md, ex, _ = run({"GITHUB_EVENT_NAME": "schedule"}, built=built)
-    ok(not built and code == 0 and "Would send: market BTC +0.0001" in md,
-       "dry run, pretend $15 account: would buy the smallest BTC order, nothing real built")
+    ok(not built and code == 0 and "Would send: market BTC +0.0003" in md and "size 2x" in md,
+       "dry run, pretend $15 account: would buy 2x ($30 of BTC), nothing real built")
     code, md, ex, _ = run({"GITHUB_EVENT_NAME": "schedule", "LIGHTER_ACCOUNT_INDEX": FAKE_ACCT,
                            "LIGHTER_API_PRIVATE_KEY": FAKE_KEY}, sig=False,
                           account={"cash": 15.0, "positions": {"BTC": 0.0001}, "entry": {"BTC": 100000.0},
@@ -108,18 +108,43 @@ def main():
 
     # ---- live trading
     code, md, ex, _ = run(live_env())
-    ok(code == 0 and ex.account()["positions"] == {"BTC": 0.0001}, "live, signal on: opens one smallest BTC order")
-    held = {"cash": 15.0, "positions": {"BTC": 0.0001}, "entry": {"BTC": 100000.0}, "stops": {}}
+    ok(code == 0 and ex.account()["positions"] == {"BTC": 0.0003}, "live, signal on: opens 2x the $15 account ($30)")
+    held = {"cash": 15.0, "positions": {"BTC": 0.0003}, "entry": {"BTC": 100000.0}, "stops": {}}
     code, md, ex, _ = run(live_env(), account=held)
     ok([s for s in ex.sent if s[0] == "market"] == [], "a second run the same day adds nothing (reads the position)")
     code, md, ex, _ = run(live_env(), sig=False, account=held)
-    ok(ex.account()["positions"] == {} and ("market", "BTC", -0.0001, True) in ex.sent,
+    ok(ex.account()["positions"] == {} and ("market", "BTC", -0.0003, True) in ex.sent,
        "live, signal off: closes the held position with a reduce-only order")
+
+    # ---- 2x sizing details
+    code, md, ex, _ = run(live_env(), account={"cash": 12.0, "positions": {}, "entry": {}, "stops": {}})
+    ok(ex.account()["positions"] == {"BTC": 0.00024}, "2x of a $12 account: $24 of BTC, rounded down")
+    code, md, ex, _ = run(live_env(), account={"cash": 40.0, "positions": {}, "entry": {}, "stops": {}})
+    ok(ex.account()["positions"] == {"BTC": 0.0003}, "2x is counted on at most $15: a $40 account still opens $30")
+    code, md, ex, _ = run(live_env(), account={"cash": 4.9, "positions": {}, "entry": {}, "stops": {}})
+    ok(not [s for s in ex.sent if s[0] == "market"], "2x below Lighter's $10 minimum: opens nothing")
+    up = {"cash": 15.0, "positions": {"BTC": 0.0003}, "entry": {"BTC": 70000.0}, "stops": {}}
+    code, md, ex, _ = run(live_env(), account=up)
+    ok(not [s for s in ex.sent if s[0] == "market"],
+       "a held 2x position that grew with the price is kept as it is, not trimmed")
+    m0 = markets()
+    from live_bot import runner
+    p = runner.plan(dict(settings.DEFAULTS, sizing="leverage", leverage=2.0, max_notional_x=2.0),
+                    {"BTC": 0.5}, {"value": 15.0, "positions": {}}, m0)
+    ok(abs(p["orders"][0]["amount"] - 0.0003) < 1e-12 and p["orders"][0]["amount"] * 100000.0 >= m0["BTC"].min_order_usd(),
+       "the 2x order clears Lighter's minimum")
+    ok(not settings.check_config(dict(settings.DEFAULTS, sizing="leverage", leverage=2.0, max_notional_x=2.0))
+       and settings.check_config(dict(settings.DEFAULTS, sizing="leverage", leverage=4.0, max_notional_x=4.0)),
+       "settings check: 2x is allowed, more than 3x is refused")
 
     # ---- kill switch, total stop, too big
     code, md, ex, _ = run(live_env(DOOM_LIVE="close"), sig=True, account=held)
     ok(ex.account()["positions"] == {} and not [s for s in ex.sent if s[0] == "market" and s[2] > 0],
        "close: closes everything and opens nothing even with the signal on")
+    fell = {"cash": 15.0, "positions": {"BTC": 0.0003}, "entry": {"BTC": 115000.0}, "stops": {}}   # down $4.50
+    code, md, ex, _ = run(live_env(), sig=True, account=fell)
+    ok("Total stop" in md and ex.account()["positions"] == {} and ("market", "BTC", -0.0003, True) in ex.sent,
+       "total stop with a 2x position: $10.50 reached, closes the position, opens nothing")
     low = {"cash": 10.0, "positions": {}, "entry": {}, "stops": {}}
     code, md, ex, _ = run(live_env(), sig=True, account=low)
     ok("Total stop" in md and not [s for s in ex.sent if s[0] == "market"],

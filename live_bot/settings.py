@@ -25,7 +25,9 @@ DEFAULTS = {
                                     # in one day and everything closes until tomorrow
     "total_stop_pct": 30.0,         # lose this much of the starting value: close all and stop for good
     "max_account_usd": 50.0,        # refuse to run on an account holding more (use a separate wallet)
-    "sizing": "smallest_order",     # "smallest_order" (chosen Dec 15) or "risk_rule" (see LIVE_2_1.md)
+    "sizing": "smallest_order",     # "smallest_order" (chosen Dec 15), "risk_rule" (see LIVE_2_1.md)
+                                    # or "leverage" (2.2 on GitHub: `leverage` x the account, up to cap_usd)
+    "leverage": 2.0,                # only used by sizing "leverage" (chosen Dec 19 for 2.2)
     "coins": ["BTC"],               # BTC only (chosen Dec 15 after the $15 size check)
     "lookback": 20,
     "target_vol": 0.10,
@@ -68,8 +70,12 @@ def check_config(cfg):
         bad.append("daily_loss_pct must be 0 (off) to 20")
     if not 0 < float(cfg["total_stop_pct"]) <= 90:
         bad.append("total_stop_pct must be above 0 and at most 90")
-    if cfg["sizing"] not in ("risk_rule", "smallest_order"):
-        bad.append("sizing must be 'risk_rule' or 'smallest_order'")
+    if cfg["sizing"] not in ("risk_rule", "smallest_order", "leverage"):
+        bad.append("sizing must be 'risk_rule', 'smallest_order' or 'leverage'")
+    if not 0 < float(cfg.get("leverage", 2.0)) <= 3:
+        bad.append("leverage must be above 0 and at most 3")
+    if cfg["sizing"] == "leverage" and float(cfg["max_notional_x"]) < float(cfg.get("leverage", 2.0)):
+        bad.append("with sizing 'leverage', max_notional_x must be at least leverage")
     if not cfg.get("coins"):
         bad.append("coins can't be empty")
     if float(cfg["max_account_usd"]) < float(cfg["cap_usd"]):

@@ -106,6 +106,8 @@ def plan(cfg, weights, account, markets):
             continue
         if cfg["sizing"] == "smallest_order":          # one position at Lighter's smallest allowed size
             usd = math.copysign(markets[c].smallest_size() * markets[c].price, w)
+        elif cfg["sizing"] == "leverage":              # `leverage` x the account (at most cap_usd), one coin
+            usd = math.copysign(float(cfg["leverage"]) * equity, w)
         else:
             usd = w * equity
         targets[c] = usd
@@ -145,6 +147,8 @@ def plan(cfg, weights, account, markets):
         tgt = m.round_size(targets.get(c, 0.0) / m.price)
         if abs(tgt - cur) < 10 ** -m.size_decimals / 2:
             continue
+        if cfg["sizing"] == "leverage" and cur and tgt and (tgt > 0) == (cur > 0):
+            continue                                  # sized once when opened, then held as it is
         if cur and (tgt == 0 or (tgt > 0) != (cur > 0)):
             orders.append({"coin": c, "amount": -cur, "reduce_only": True, "why": "close"})
             cur = 0.0
@@ -286,7 +290,10 @@ def step(cfg, ex, state, out, daily=True, weights_fn=signal_weights, today=None,
     max_total = cap * float(cfg["max_notional_x"])
     held = {c: a for c, a in acc["positions"].items() if c in markets}
     notional = {c: abs(a) * markets[c].price for c, a in held.items()}
-    while sum(notional.values()) > max_total * 1.10 and notional:
+    limit = max_total * 1.10
+    if cfg["sizing"] == "leverage":                   # a held position grows with the price: allow up to 3x the account
+        limit = max(limit, 3.0 * float(acc["value"]))
+    while sum(notional.values()) > limit and notional:
         c = max(notional, key=notional.get)
         r = ex.market_order(c, -held[c], reduce_only=True)
         rep["orders"].append({"coin": c, "amount": -held[c], "reduce_only": True,
@@ -345,7 +352,8 @@ def summary_md(rep, cfg):
         lines.append(f"- {n}")
     st = rep["state"]
     daily_txt = f"daily stop {cfg['daily_loss_pct']} %" if float(cfg["daily_loss_pct"]) > 0 else "daily stop off"
-    lines.append(f"- Limits: {', '.join(cfg.get('coins') or [])} only, cap ${float(cfg['cap_usd']):.0f}, {daily_txt}, "
+    size_txt = (f"size {float(cfg['leverage']):g}x the account, " if cfg.get("sizing") == "leverage" else "")
+    lines.append(f"- Limits: {', '.join(cfg.get('coins') or [])} only, {size_txt}cap ${float(cfg['cap_usd']):.0f}, {daily_txt}, "
                  f"total stop {cfg['total_stop_pct']} %. "
                  + (f"STOPPED: {st['halted']}" if st.get("halted") else "Running."))
     return "\n".join(lines) + "\n"

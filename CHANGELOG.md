@@ -4,6 +4,23 @@ Version numbers: a minor step (1.1) for tuning, a major step (2.0) for new
 strategies or features. Each release lists what worked, what didn't and what
 changed, based on the monthly report.
 
+## Doom Bot 2.2.1 (19 December 2026)
+
+### Why
+- You chose 2x after the leverage test.
+
+### What changed
+- The GitHub live runner's BTC position is now 2x the account, counted on at most
+  $15 (about $30 on $15), set when it opens and kept until the signal ends. Below
+  Lighter's $10 minimum it doesn't open. Everything else is the same: BTC only,
+  $15 cap, 30 % total stop, `close` kill switch, over-$50 refusal, dry run default.
+- New sizing option `leverage` in the runner. The laptop 2.1 default is unchanged
+  (`smallest_order`).
+- Each run now prints what a new position would be today and whether it clears
+  Lighter's minimum.
+- 7 new self-tests (30 in `test_live_cloud.py`), including the total stop with a
+  2x position.
+
 ## Doom Bot 2.2 (18 December 2026)
 
 ### Why
