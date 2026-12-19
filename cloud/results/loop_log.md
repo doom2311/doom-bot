@@ -419,3 +419,8 @@ One entry per research cycle (times in IST). History tests only, fake money. A N
 - Regime: the research prices still end at Dec 17 until the next research run loads Dec 18 (BTC 35.2 % below its 200-day average, volatility at the 99th percentile, 0 of 20 coins above their 50-day average). Lighter's Dec 18 close also gave no breakout.
 - GitHub started the scheduled run 56 minutes late. That is fine for a once-a-day rule, and the backup run covers a skipped start.
 - Nothing to change. Next: sizing check, then regime again with Dec 18 research prices.
+
+## 2026-12-19 9:07 AM IST: check cycle (sizing), no new rules
+- The 02:20 UTC backup 2.2 dry run also passed (started 02:57 UTC), nothing sent.
+- Re-ran sizing_mc.py: same numbers (10 % volatility: typical year +15.0 %, bad year -3.9 %; 15 %: +22.7 %, -6.0 %). The research prices still end Dec 17, because the research workflow runs Monday to Friday only; it loads the weekend days on Monday. Paper books and the live runner read Lighter directly and are current.
+- Nothing to change. Next: regime check.
