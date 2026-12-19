@@ -412,3 +412,10 @@ One entry per research cycle (times in IST). History tests only, fake money. A N
 - All 42 registered ideas have a result row in log.csv, no name is used twice, and every one has a written hypothesis. 41 count as really tested (mb_funding_rise ran on guessed funding and was redone as mb_funding_rise_real). None passed.
 - The 14 ideas from Dec 14-15 have no "source" field because it was added later; every paper-sourced idea since Dec 18 cites its paper. mb_funding_filter_real points to the idea it re-runs.
 - Nothing to change. Next: regime check on the Dec 18 close.
+
+## 2026-12-19 7:07 AM IST: check cycle (regime and first scheduled 2.2 run), no new rules
+- Daily paper run for Dec 18 ran at 00:59 UTC on Lighter prices: both champions $1,000.00 in cash; challenger mb_ensemble_10_20_50 $1,003.66 (+0.37 %).
+- First scheduled 2.2 live runner run (planned 00:20 UTC, GitHub started it at 01:16 UTC): self-tests passed (36 + 23), dry run, Dec 18 signal says nothing to hold, would send nothing. The 02:20 UTC backup run will do the same.
+- Regime: the research prices still end at Dec 17 until the next research run loads Dec 18 (BTC 35.2 % below its 200-day average, volatility at the 99th percentile, 0 of 20 coins above their 50-day average). Lighter's Dec 18 close also gave no breakout.
+- GitHub started the scheduled run 56 minutes late. That is fine for a once-a-day rule, and the backup run covers a skipped start.
+- Nothing to change. Next: sizing check, then regime again with Dec 18 research prices.
