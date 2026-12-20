@@ -15,3 +15,6 @@ date,book,version,daily_return,equity,gross_leverage,positions
 2026-12-18,challenger/mb_ensemble_10_20_50,mb_ensemble_10_20_50,0.003788,1003.66,0.175,"{""AAVE"": 0.0139, ""ADA"": 0.0181, ""AVAX"": 0.019, ""DOT"": 0.0142, ""ETH"": 0.0164, ""FIL"": 0.012, ""LINK"": 0.0177, ""LTC"": 0.0154, ""TRX"": 0.0356, ""UNI"": 0.0129}"
 2026-12-18,champion/max_breakout,cloud-1.0,0.000000,1000.00,0.000,{}
 2026-12-18,champion/tsmom_28_5,cloud-1.0,0.000000,1000.00,0.004,"{""LTC"": 0.0042}"
+2026-12-19,challenger/mb_ensemble_10_20_50,mb_ensemble_10_20_50,0.002923,1006.60,0.230,"{""AAVE"": 0.0143, ""ADA"": 0.0183, ""AVAX"": 0.0192, ""BNB"": 0.0163, ""DOGE"": 0.0148, ""DOT"": 0.0143, ""ETH"": 0.0164, ""LINK"": 0.0179, ""LTC"": 0.0156, ""SOL"": 0.0158, ""TRX"": 0.036, ""UNI"": 0.013, ""XRP"": 0.0183}"
+2026-12-19,champion/max_breakout,cloud-1.0,0.000000,1000.00,0.000,{}
+2026-12-19,champion/tsmom_28_5,cloud-1.0,0.000203,1000.20,0.008,"{""LTC"": 0.0084}"
