@@ -480,3 +480,11 @@ One entry per research cycle (times in IST). History tests only, fake money. A N
 - BTC only, 82 trades: score 4-5 +1.52 %, score 0-2 -0.07 %, but the link is +0.01, p = 0.46: no better than luck, and only 17 low-score trades.
 - RSI above 50 is true in 1,281 of 1,289 breakouts, so it adds nothing; the 200-day average and the 50-day high overlap (0.42).
 - NO EDGE. Step 2 (2x/3x/4x by score) not run, as the plan says. Live 2.2.1 unchanged (2x, dry run).
+
+## 2026-12-20 2:20 PM IST: user idea test, adding to winners (user: "Test adding to winners")
+- Plan committed first (460605c, strategies/pyramid_test_plan.md). Two versions only, luck bar p < 0.025.
+- Part A, all 20 coins (research.py, 1,227 days): mb_pyramid_5 Sharpe 1.17 vs 1.30, p 0.61; mb_pyramid_10 Sharpe 1.23 vs 1.30, p 0.76. Both worse on older and recent days. NO EDGE.
+- Part B, live BTC bot on $15 (pyramid_mc.py, pyramid_15usd.md): plain 2x +27.3 %/yr, worst drop -15.9 %, Sharpe 1.16; add at +5 % up to 4x +29.1 %/yr, -18.7 %, 1.14; add at +10 % +26.6 %/yr, -16.1 %, 1.12. Chance of the 30 % stop in a year 5.2 % / 5.8 % / 5.2 % (half edge 14.9 / 15.9 / 15.1 %).
+- Finding: breakout trends often reverse soon after they are 5-10 % up, so the adds are bought near the top. A little more money, a little more risk, lower Sharpe.
+- Note: plain 2x here sizes on at most $15, as the live bot does, so its history (+27.3 %/yr, -15.9 %) is lower than the Dec 18 leverage test (+33.9 %/yr, -27.8 %), which let the size grow with the account. The stop chance is the same (5.2-5.3 %).
+- 44 registered, 43 really tested, none passed. Live 2.2.1 unchanged (2x, dry run).
