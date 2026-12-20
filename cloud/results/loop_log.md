@@ -498,3 +498,6 @@ One entry per research cycle (times in IST). History tests only, fake money. A N
 - 2. 10/20/50-day blend on BTC at 2x: +26.6 %/yr vs +27.3 %, worst drop -12.0 % vs -15.9 %, stop chance 2.5 % vs 5.2 %, Sharpe 1.17 vs 1.16, luck p 0.62. NO EDGE for more profit; it is a lower-risk version at the same return.
 - 3. BTC + ETH, half each: stop chance 11.5 % at 2x, no size fits the ~5 % bar. NO EDGE.
 - Live 2.2.1 unchanged (BTC, 2x, daily stop check, dry run).
+
+## 2026-12-20 5:08 PM IST: check cycle (run health), no new rules
+- No new closed day since 7 AM; last runs: 0 failed. Nothing to change. New rule rounds resume Monday 11 AM IST.
