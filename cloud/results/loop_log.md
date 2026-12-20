@@ -491,3 +491,10 @@ One entry per research cycle (times in IST). History tests only, fake money. A N
 
 ## 2026-12-20 3:07 PM IST: check cycle (run health), no new rules
 - No new closed day since 7 AM; last runs: 0 failed. Today's two user-idea tests (confidence-scaled leverage, adding to winners) are logged above: both NO EDGE. Nothing to change. New rule rounds resume Monday 11 AM IST.
+
+## 2026-12-20 4:20 PM IST: user-asked tests, three ways to more profit at a ~5 % stop chance ("Test all three")
+- Plan committed first (d6b464e, strategies/three_tests_plan.md). Script three_tests.py, report three_tests_15usd.md.
+- 1. Hourly stop check: stop chance at 2x rises from 5.2 % to 8.2 % (it also sells on intraday dips that recover). No room for more size. Free on GitHub for a public repo, but scheduled runs start late at busy times.
+- 2. 10/20/50-day blend on BTC at 2x: +26.6 %/yr vs +27.3 %, worst drop -12.0 % vs -15.9 %, stop chance 2.5 % vs 5.2 %, Sharpe 1.17 vs 1.16, luck p 0.62. NO EDGE for more profit; it is a lower-risk version at the same return.
+- 3. BTC + ETH, half each: stop chance 11.5 % at 2x, no size fits the ~5 % bar. NO EDGE.
+- Live 2.2.1 unchanged (BTC, 2x, daily stop check, dry run).
