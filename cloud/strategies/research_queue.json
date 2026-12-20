@@ -613,6 +613,32 @@
    },
    "hypothesis": "Crypto market returns show time-series momentum: a market that rose over the past week tends to keep rising over the next weeks. Holding the breakout book only while the equal-weight 20-coin market's 7-day return is positive should cut breakouts that happen inside a falling market (often short-lived) and raise Sharpe. Expected to fail if the breakout signal already captures this (a coin at its 20-day high mostly appears in rising markets), or if the one-week switch flips too often and drops the first days of new trends.",
    "source": "Liu & Tsyvinski (2021) Risks and Returns of Cryptocurrency, Review of Financial Studies 34(6), which finds strong time-series momentum in the crypto market at one- to four-week horizons; Liu, Tsyvinski & Wu (2022) Common Risk Factors in Cryptocurrency, Journal of Finance 77(2). Chosen before seeing any result for it; one week (the paper's shortest horizon) and the zero line set in advance, not tuned."
+  },
+  {
+   "name": "mb_pyramid_5",
+   "registered": "2026-12-20",
+   "challenges": "max_breakout",
+   "family": "breakout_pyramid",
+   "settings": {
+    "lookback": 20,
+    "step": 0.05,
+    "max_adds": 2
+   },
+   "hypothesis": "The champion's gains come from a few long trends, so adding half a unit to a breakout trade each time it is another 5 % above entry (at most two adds) should put more money in the trends that pay and none in the trades that fail, raising Sharpe at the same volatility target. Expected to fail if trends reverse soon after they are 5 % up, so the adds are bought near the top, or if the engine's volatility target cancels the extra size.",
+   "source": "User idea (Dec 20, 'Test adding to winners'); classic trend-following pyramiding (Turtle rules, Faith 2007 Way of the Turtle, add every 0.5 N). Two versions (5 % and 10 % steps) set in advance; luck bar p < 0.025 for trying two, per strategies/pyramid_test_plan.md."
+  },
+  {
+   "name": "mb_pyramid_10",
+   "registered": "2026-12-20",
+   "challenges": "max_breakout",
+   "family": "breakout_pyramid",
+   "settings": {
+    "lookback": 20,
+    "step": 0.1,
+    "max_adds": 2
+   },
+   "hypothesis": "The champion's gains come from a few long trends, so adding half a unit to a breakout trade each time it is another 10 % above entry (at most two adds) should put more money in the trends that pay and none in the trades that fail, raising Sharpe at the same volatility target. Expected to fail if trends reverse soon after they are 10 % up, so the adds are bought near the top, or if the engine's volatility target cancels the extra size.",
+   "source": "User idea (Dec 20, 'Test adding to winners'); classic trend-following pyramiding (Turtle rules, Faith 2007 Way of the Turtle, add every 0.5 N). Two versions (5 % and 10 % steps) set in advance; luck bar p < 0.025 for trying two, per strategies/pyramid_test_plan.md."
   }
  ]
 }

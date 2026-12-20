@@ -436,6 +436,27 @@ def market_momentum(P, base, base_settings, days):
     return w.where(on.reindex(w.index).fillna(False), 0.0, axis=0)
 
 
+def breakout_pyramid(P, lookback, step, max_adds):
+    """max_breakout, adding to winners only: inside each trade, once the close is `step` above the
+    entry close the weight rises by half the first size, at 2 x `step` by another half, up to
+    `max_adds` adds. Adds are kept until the trade closes (when the breakout signal ends). Never
+    adds to a losing trade. Decided at the close, held the next day."""
+    w = engine.max_breakout(P, lookback, "max")
+    close = P["close"]
+    on = w > 0
+    start = on & ~on.shift(1, fill_value=False)
+    trade = start.cumsum().where(on)
+    entry = close.where(start).ffill().where(on)
+    adds = np.floor((close / entry - 1) / step).clip(lower=0, upper=max_adds)
+    out = pd.DataFrame(0.0, index=w.index, columns=w.columns)
+    for c in w.columns:
+        a = adds[c]
+        t = trade[c]
+        kept = a.groupby(t).cummax().reindex(a.index)
+        out[c] = (w[c] * (1 + 0.5 * kept.fillna(0.0))).where(on[c], 0.0)
+    return out
+
+
 FAMILIES = {
     "weekday_only": weekday_only,
     "breakout_sma": breakout_sma,
@@ -467,5 +488,6 @@ FAMILIES = {
     "vol_managed": vol_managed,
     "ewma_cross": ewma_cross,
     "market_momentum": market_momentum,
+    "breakout_pyramid": breakout_pyramid,
 }
 engine.FAMILIES.update(FAMILIES)
