@@ -472,3 +472,11 @@ One entry per research cycle (times in IST). History tests only, fake money. A N
 
 ## 2026-12-20 1:07 PM IST: check cycle (run health), no new rules
 - No new closed day since 7 AM; last runs: 0 failed. Nothing to change.
+
+## 2026-12-20 2:00 PM IST: user idea test, confidence-scaled leverage (user: "Yes, test it")
+- Plan written and committed first (43b7915, strategies/confidence_test_plan.md). Script cloud/confidence_test.py, report results/research/confidence_test.md.
+- Every breakout trade since Aug 2023 scored 0-5: RSI above 50, above the 200-day average, also at a 50-day high, volume above its 20-day average, funding below its 30-day median.
+- All 20 coins, 1,289 trades: score 4-5 averaged +0.97 % (36 % won), score 0-2 +1.33 % (38 % won). Link between score and result -0.07, luck p = 0.99. High scores did slightly WORSE.
+- BTC only, 82 trades: score 4-5 +1.52 %, score 0-2 -0.07 %, but the link is +0.01, p = 0.46: no better than luck, and only 17 low-score trades.
+- RSI above 50 is true in 1,281 of 1,289 breakouts, so it adds nothing; the 200-day average and the 50-day high overlap (0.42).
+- NO EDGE. Step 2 (2x/3x/4x by score) not run, as the plan says. Live 2.2.1 unchanged (2x, dry run).
