@@ -456,3 +456,10 @@ One entry per research cycle (times in IST). History tests only, fake money. A N
 
 ## 2026-12-20 5:07 AM IST: check cycle (run health), no new rules
 - Dec 19 closes at 5:30 AM IST; last runs: 0 failed. Nothing to change. Next: regime check on the Dec 19 close; weekly review runs Sunday.
+
+## 2026-12-20 7:08 AM IST: check cycle (regime, paper books, weekly review), no new rules
+- Daily paper run for Dec 19 (00:58 UTC, Lighter prices, self-tests passed). The coin market bounced: BTC since Dec 14 now -1.1 % (was -5.8 % on Dec 17).
+- champion/max_breakout $1,000.00, still in cash (no coin at its 20-day high). champion/tsmom_28_5 $1,000.20, its first position: LTC 0.8 % of the account. Challenger mb_ensemble_10_20_50 $1,006.60 (+0.66 %), now 10 coins at their 10-day highs, 0.23x in total.
+- Weekly review (00:58 UTC): the challenger is ahead by 0.66 % after 4 forward days, WAIT (needs 28+ days). No champion change.
+- 2.2.1 scheduled dry run (01:13 UTC): Dec 19 signal says nothing to hold; a new position would be 0.00063 BTC = $29.60. Nothing sent.
+- Nothing to change. Next: check rounds; new rules resume Monday 11 AM IST.
