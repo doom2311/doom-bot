@@ -488,3 +488,6 @@ One entry per research cycle (times in IST). History tests only, fake money. A N
 - Finding: breakout trends often reverse soon after they are 5-10 % up, so the adds are bought near the top. A little more money, a little more risk, lower Sharpe.
 - Note: plain 2x here sizes on at most $15, as the live bot does, so its history (+27.3 %/yr, -15.9 %) is lower than the Dec 18 leverage test (+33.9 %/yr, -27.8 %), which let the size grow with the account. The stop chance is the same (5.2-5.3 %).
 - 44 registered, 43 really tested, none passed. Live 2.2.1 unchanged (2x, dry run).
+
+## 2026-12-20 3:07 PM IST: check cycle (run health), no new rules
+- No new closed day since 7 AM; last runs: 0 failed. Today's two user-idea tests (confidence-scaled leverage, adding to winners) are logged above: both NO EDGE. Nothing to change. New rule rounds resume Monday 11 AM IST.
