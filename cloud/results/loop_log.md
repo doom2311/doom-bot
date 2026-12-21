@@ -519,3 +519,9 @@ One entry per research cycle (times in IST). History tests only, fake money. A N
 
 ## 2026-12-21 5:07 AM IST: check cycle (run health), no new rules
 - Dec 20 closes at 5:30 AM IST; last runs: 0 failed. Nothing to change. Next: regime and paper books after the close.
+
+## 2026-12-21 7:07 AM IST: check cycle (paper books, Dec 20 close), no new rules
+- Daily paper run for Dec 20 ran at 01:32 UTC (GitHub started it 77 minutes late), Lighter prices, self-tests passed. BTC since Dec 14: -2.4 %.
+- champion/max_breakout $1,000.00, in cash. champion/tsmom_28_5 $1,000.09, holding LTC 1.3 %. Challenger mb_ensemble_10_20_50 $1,002.78 (+0.28 %, was +0.66 %), back in cash after the bounce faded.
+- The 2.2.1 dry run for today has not started yet (GitHub is running late this morning); the 02:20 UTC backup covers it.
+- Nothing to change. 11 AM IST: first weekday rule round of the week.
