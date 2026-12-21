@@ -525,3 +525,8 @@ One entry per research cycle (times in IST). History tests only, fake money. A N
 - champion/max_breakout $1,000.00, in cash. champion/tsmom_28_5 $1,000.09, holding LTC 1.3 %. Challenger mb_ensemble_10_20_50 $1,002.78 (+0.28 %, was +0.66 %), back in cash after the bounce faded.
 - The 2.2.1 dry run for today has not started yet (GitHub is running late this morning); the 02:20 UTC backup covers it.
 - Nothing to change. 11 AM IST: first weekday rule round of the week.
+
+## 2026-12-21 9:07 AM IST: check cycle (data and runs), no new rules
+- Monday's research runs (01:58 and 03:24 UTC) loaded the weekend: research prices now run to Dec 20, 20 coins, all runs passed.
+- Both 2.2.1 dry runs today passed (01:44 and 03:07 UTC): Dec 20 signal says nothing to hold, nothing sent.
+- Nothing to change. 11 AM IST: rule round.
