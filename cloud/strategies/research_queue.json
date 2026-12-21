@@ -639,6 +639,19 @@
    },
    "hypothesis": "The champion's gains come from a few long trends, so adding half a unit to a breakout trade each time it is another 10 % above entry (at most two adds) should put more money in the trends that pay and none in the trades that fail, raising Sharpe at the same volatility target. Expected to fail if trends reverse soon after they are 10 % up, so the adds are bought near the top, or if the engine's volatility target cancels the extra size.",
    "source": "User idea (Dec 20, 'Test adding to winners'); classic trend-following pyramiding (Turtle rules, Faith 2007 Way of the Turtle, add every 0.5 N). Two versions (5 % and 10 % steps) set in advance; luck bar p < 0.025 for trying two, per strategies/pyramid_test_plan.md."
+  },
+  {
+   "name": "mb_no_spike_25",
+   "registered": "2026-12-21",
+   "challenges": "max_breakout",
+   "family": "breakout_no_spike",
+   "settings": {
+    "lookback": 20,
+    "vol_days": 30,
+    "k": 2.5
+   },
+   "hypothesis": "Very short-term returns tend to reverse: a coin that jumps far more than usual in one day often gives some of it back the next days. A breakout made by a one-day spike (today's return above 2.5 times the coin's usual daily move over the previous 30 days) should do worse than a breakout made by a steady climb. Skipping spike days, and buying the next day if the coin is still at its high, should raise Sharpe. Expected to fail if crypto spikes start trends more often than they reverse, which would make the one-day wait cost the best part of the move.",
+   "source": "Jegadeesh (1990) Evidence of Predictable Behavior of Security Returns, Journal of Finance 45(3); Lehmann (1990) Fads, Martingales, and Market Efficiency, Quarterly Journal of Economics 105(1): short-term reversal. Chosen before seeing any result for it; 2.5 standard deviations and 30 days set in advance, not tuned."
   }
  ]
 }

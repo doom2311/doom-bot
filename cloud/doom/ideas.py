@@ -457,6 +457,17 @@ def breakout_pyramid(P, lookback, step, max_adds):
     return out
 
 
+def breakout_no_spike(P, lookback, vol_days, k):
+    """max_breakout, but not on a day the coin jumped more than `k` times its usual daily move
+    (standard deviation of the `vol_days` days BEFORE today). Such a spike day is skipped; if the
+    coin is still at its high the next day without a spike, it is bought then."""
+    w = engine.max_breakout(P, lookback, "max")
+    r = P["ret"]
+    sd = r.shift(1).rolling(vol_days, min_periods=vol_days).std()
+    spike = (r > k * sd).reindex(w.index).fillna(False)
+    return w.where(~spike, 0.0)
+
+
 FAMILIES = {
     "weekday_only": weekday_only,
     "breakout_sma": breakout_sma,
@@ -489,5 +500,6 @@ FAMILIES = {
     "ewma_cross": ewma_cross,
     "market_momentum": market_momentum,
     "breakout_pyramid": breakout_pyramid,
+    "breakout_no_spike": breakout_no_spike,
 }
 engine.FAMILIES.update(FAMILIES)
