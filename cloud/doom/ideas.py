@@ -479,6 +479,18 @@ def breakout_band(P, lookback, band):
     return w.where(ok, 0.0)
 
 
+def breakout_small_tilt(P, lookback, dv_days):
+    """max_breakout, with more weight on the coins that trade fewer dollars: each coin's weight is
+    multiplied by its rank by 30-day dollar volume (most traded = 1, least traded = highest),
+    divided by the average rank of the coins listed that day, so the book's size stays about the
+    same. Dollar volume (volume x close, days before today) stands in for coin size."""
+    w = engine.max_breakout(P, lookback, "max")
+    dv = (P["volume"] * P["close"]).rolling(dv_days, min_periods=dv_days).mean().shift(1)
+    rank = dv.rank(axis=1, ascending=False)
+    tilt = rank.div(rank.mean(axis=1), axis=0).reindex(w.index).fillna(1.0)
+    return w * tilt
+
+
 FAMILIES = {
     "weekday_only": weekday_only,
     "breakout_sma": breakout_sma,
@@ -513,5 +525,6 @@ FAMILIES = {
     "breakout_pyramid": breakout_pyramid,
     "breakout_no_spike": breakout_no_spike,
     "breakout_band": breakout_band,
+    "breakout_small_tilt": breakout_small_tilt,
 }
 engine.FAMILIES.update(FAMILIES)

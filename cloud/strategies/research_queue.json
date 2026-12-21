@@ -676,6 +676,18 @@
    },
    "hypothesis": "The original time-series momentum paper found the strongest effect with a 12-month look-back and a 1-month hold across futures markets. Holding a coin while its 365-day return is positive, re-checked every 21 days in slices and sized by 1/volatility, should beat the 28-day version by trading less and riding the long trends. Expected to fail if crypto trends are shorter than a year (Liu and Tsyvinski find momentum mainly at 1 to 4 weeks), so the long look-back stays in falling coins too long.",
    "source": "Moskowitz, Ooi & Pedersen (2012) Time Series Momentum, Journal of Financial Economics 104(2) (AQR), 12-month look-back, 1-month hold. Chosen before seeing any result for it; the paper's own horizons, not tuned."
+  },
+  {
+   "name": "mb_small_tilt",
+   "registered": "2026-12-21",
+   "challenges": "max_breakout",
+   "family": "breakout_small_tilt",
+   "settings": {
+    "lookback": 20,
+    "dv_days": 30
+   },
+   "hypothesis": "In crypto, smaller coins earn more than larger ones (the size factor). Among the 20 coins, giving breakouts in the less-traded coins more weight (by their rank in 30-day dollar volume, as a stand-in for size) and the most-traded ones less should raise Sharpe at the same volatility target. Expected to fail because these are all large coins, so the size effect, which lives mainly among small coins, may be absent, and because thinner coins make more false breakouts (the opposite rule, liquid coins only, also failed).",
+   "source": "Liu, Tsyvinski & Wu (2022) Common Risk Factors in Cryptocurrency, Journal of Finance 77(2) (size factor); Banz (1981) The relationship between return and market value of common stocks, Journal of Financial Economics 9(1). Chosen before seeing any result for it; rank weights and 30 days set in advance, not tuned."
   }
  ]
 }
