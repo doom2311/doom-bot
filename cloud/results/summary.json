@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-19",
+ "as_of": "2026-12-20",
  "books": {
   "champion/max_breakout": {
    "role": "champion",
@@ -12,7 +12,7 @@
    },
    "target_vol": 0.1,
    "start": "2026-12-14",
-   "days": 6,
+   "days": 7,
    "start_cash": 1000.0,
    "equity": 1000.0,
    "return_pct": 0.0,
@@ -20,9 +20,9 @@
    "max_dd_pct": 0.0,
    "wiped": false,
    "normal_range": [
-    -1.9,
-    2.3,
-    45
+    -2.1,
+    2.5,
+    44
    ],
    "gross_leverage": 0.0,
    "positions": {},
@@ -37,23 +37,23 @@
    "settings": {},
    "target_vol": 0.1,
    "start": "2026-12-14",
-   "days": 6,
+   "days": 7,
    "start_cash": 1000.0,
-   "equity": 1000.2,
-   "return_pct": 0.02,
-   "sharpe": 7.8,
-   "max_dd_pct": 0.0,
+   "equity": 1000.09,
+   "return_pct": 0.01,
+   "sharpe": 2.67,
+   "max_dd_pct": -0.01,
    "wiped": false,
    "normal_range": null,
-   "gross_leverage": 0.008,
+   "gross_leverage": 0.013,
    "positions": {
-    "LTC": 0.0084
+    "LTC": 0.0131
    },
    "dollars": {
-    "LTC": 8.4
+    "LTC": 13.1
    },
    "ref_prices": {
-    "LTC": 43.826
+    "LTC": 43.263
    }
   },
   "challenger/mb_ensemble_10_20_50": {
@@ -88,68 +88,26 @@
    },
    "target_vol": 0.1,
    "start": "2026-12-16",
-   "days": 4,
+   "days": 5,
    "start_cash": 1000.0,
-   "equity": 1006.6,
-   "return_pct": 0.66,
-   "sharpe": 15.7,
-   "max_dd_pct": -0.01,
+   "equity": 1002.78,
+   "return_pct": 0.28,
+   "sharpe": 3.56,
+   "max_dd_pct": -0.38,
    "wiped": false,
    "normal_range": null,
-   "gross_leverage": 0.23,
-   "positions": {
-    "ETH": 0.0164,
-    "SOL": 0.0158,
-    "BNB": 0.0163,
-    "XRP": 0.0183,
-    "ADA": 0.0183,
-    "DOGE": 0.0148,
-    "AVAX": 0.0192,
-    "LINK": 0.0179,
-    "DOT": 0.0143,
-    "LTC": 0.0156,
-    "TRX": 0.036,
-    "UNI": 0.013,
-    "AAVE": 0.0143
-   },
-   "dollars": {
-    "ETH": 16.51,
-    "SOL": 15.9,
-    "BNB": 16.41,
-    "XRP": 18.42,
-    "ADA": 18.42,
-    "DOGE": 14.9,
-    "AVAX": 19.33,
-    "LINK": 18.02,
-    "DOT": 14.39,
-    "LTC": 15.7,
-    "TRX": 36.24,
-    "UNI": 13.09,
-    "AAVE": 14.39
-   },
-   "ref_prices": {
-    "ETH": 1563.82,
-    "SOL": 60.271,
-    "BNB": 454.404,
-    "XRP": 0.793195,
-    "ADA": 0.13355,
-    "DOGE": 0.050155,
-    "AVAX": 6.138,
-    "LINK": 7.90533,
-    "DOT": 0.59563,
-    "LTC": 43.826,
-    "TRX": 0.28326,
-    "UNI": 4.5547,
-    "AAVE": 96.37
-   }
+   "gross_leverage": 0.0,
+   "positions": {},
+   "dollars": {},
+   "ref_prices": {}
   }
  },
  "new_rows": 3,
  "revisions": [],
- "run_utc": "2026-12-20 00:58",
+ "run_utc": "2026-12-21 01:32",
  "prices": {
   "tried": {
-   "Lighter": "ok (18 coins, 16 s)"
+   "Lighter": "ok (18 coins, 12 s)"
   },
   "source": "Lighter",
   "coins": [
@@ -179,6 +137,6 @@
  "selftests": "passed",
  "btc_since_start": [
   "2026-12-14",
-  -1.07
+  -2.43
  ]
 }
