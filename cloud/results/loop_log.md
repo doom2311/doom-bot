@@ -530,3 +530,10 @@ One entry per research cycle (times in IST). History tests only, fake money. A N
 - Monday's research runs (01:58 and 03:24 UTC) loaded the weekend: research prices now run to Dec 20, 20 coins, all runs passed.
 - Both 2.2.1 dry runs today passed (01:44 and 03:07 UTC): Dec 20 signal says nothing to hold, nothing sent.
 - Nothing to change. 11 AM IST: rule round.
+
+## 2026-12-21 11:08 AM IST: rule cycle, 1 new idea (mb_no_spike_25), from Jegadeesh (1990) and Lehmann (1990)
+- Pre-registered first (own commit 083d29c, before any result): the breakout book, skipping a day when the coin jumped more than 2.5 times its usual daily move (30 days before), buying the next day if still at its high. Challenges max_breakout. Sources: Jegadeesh (1990) Journal of Finance; Lehmann (1990) Quarterly Journal of Economics (short-term reversal).
+- Result (data to 2026-12-20): Sharpe 1.18 vs 1.29; older days 1.47 vs 1.61; last 365 days 0.60 vs 0.86. Total +49.1 % vs +70.2 %, worst drop -9.8 % vs -8.0 %. p = 0.93. NO EDGE.
+- Finding: 445 of 2,918 breakout days were spike days, and skipping them cost money: in crypto a big up day often starts the trend rather than ending it. Short-term reversal from stocks does not carry over to these breakouts.
+- 45 registered, 44 really tested, none passed. Challengers unchanged. Self-tests passed (including no-lookahead for the new rule).
+- Next: 1 PM rule round.
