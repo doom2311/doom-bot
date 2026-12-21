@@ -537,3 +537,10 @@ One entry per research cycle (times in IST). History tests only, fake money. A N
 - Finding: 445 of 2,918 breakout days were spike days, and skipping them cost money: in crypto a big up day often starts the trend rather than ending it. Short-term reversal from stocks does not carry over to these breakouts.
 - 45 registered, 44 really tested, none passed. Challengers unchanged. Self-tests passed (including no-lookahead for the new rule).
 - Next: 1 PM rule round.
+
+## 2026-12-21 1:08 PM IST: rule cycle, 1 new idea (mb_band_1), from Brock, Lakonishok & LeBaron (1992)
+- Pre-registered first (own commit b743eae, before any result): the breakout book, but only on days the close beats the previous 19 closes' high by at least 1 %. Challenges max_breakout. Source: Brock, Lakonishok & LeBaron (1992) Simple Technical Trading Rules, Journal of Finance (1 % band).
+- Result (data to 2026-12-20): Sharpe 1.30 vs 1.29; older days 1.50 vs 1.61; last 365 days 1.06 vs 0.86. Total +70.0 % vs +70.2 %, worst drop -4.8 % vs -8.0 %. Double costs 1.18, one day late 0.51. p = 0.51. NO EDGE (worse on older days, gap could be luck).
+- Finding: the band kept 2,044 of 2,918 breakout days and made the same money with a worst drop about 40 % smaller. It isn't a pass, so nothing changes, but it is the second lower-risk near-miss (with the 10/20/50 blend). If either keeps the same return with less risk on new days, it would let the live bot hold its 5 % stop chance at a little more size. Watch only; no extra variants, so the luck bar isn't spent.
+- 46 registered, 45 really tested, none passed. Challengers unchanged. Self-tests passed (including no-lookahead for the new rule).
+- Next: 3 PM rule round.
