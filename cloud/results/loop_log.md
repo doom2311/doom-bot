@@ -551,3 +551,10 @@ One entry per research cycle (times in IST). History tests only, fake money. A N
 - Finding: the 12-month look-back that works across futures is far too slow for crypto. It stayed in coins long after they turned, which is why the last year lost. This matches Liu & Tsyvinski: crypto momentum lives at 1 to 4 weeks. No longer horizons are worth trying.
 - 47 registered, 46 really tested, none passed. Challengers unchanged. Self-tests passed.
 - Next: 5 PM rule round.
+
+## 2026-12-21 5:07 PM IST: rule cycle, 1 new idea (mb_small_tilt), from Liu, Tsyvinski & Wu (2022)
+- Pre-registered first (own commit 259bc15, before any result): the breakout book with more weight on less-traded coins (rank by 30-day dollar volume, as a stand-in for size). Challenges max_breakout. Sources: Liu, Tsyvinski & Wu (2022) Common Risk Factors in Cryptocurrency, Journal of Finance; Banz (1981) Journal of Financial Economics.
+- Result (data to 2026-12-20): Sharpe 1.17 vs 1.29; older days 1.53 vs 1.61; last 365 days 0.66 vs 0.86. Total +66.3 % vs +70.2 %, worst drop -7.0 % vs -8.0 %. p = 0.63. NO EDGE.
+- Finding: among 20 large coins there is no size effect to catch; tilting toward the thinner ones lost a little, as the liquid-only rule's failure suggested it might.
+- 48 registered, 47 really tested, none passed. Challengers unchanged. Self-tests passed.
+- Next: check rounds until Tuesday 11 AM IST.
