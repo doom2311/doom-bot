@@ -664,6 +664,18 @@
    },
    "hypothesis": "A close that only touches or barely beats its old high is often noise, and the price falls back the next day. Requiring the close to beat the previous 19 closes' high by at least 1 % (the band filter of the classic trading-range-breakout test) should cut these weak signals and their costs, raising Sharpe. Expected to fail if most of the champion's gain comes from days that hold at the high by small margins, so the band drops good days along with the bad ones.",
    "source": "Brock, Lakonishok & LeBaron (1992) Simple Technical Trading Rules and the Stochastic Properties of Stock Returns, Journal of Finance 47(5), trading-range-breakout rules with a 1 % band. Chosen before seeing any result for it; 1 % is the paper's band, not tuned."
+  },
+  {
+   "name": "ts_mop_365_21",
+   "registered": "2026-12-21",
+   "challenges": "tsmom_28_5",
+   "family": "tsmom",
+   "settings": {
+    "lookback": 365,
+    "step": 21
+   },
+   "hypothesis": "The original time-series momentum paper found the strongest effect with a 12-month look-back and a 1-month hold across futures markets. Holding a coin while its 365-day return is positive, re-checked every 21 days in slices and sized by 1/volatility, should beat the 28-day version by trading less and riding the long trends. Expected to fail if crypto trends are shorter than a year (Liu and Tsyvinski find momentum mainly at 1 to 4 weeks), so the long look-back stays in falling coins too long.",
+   "source": "Moskowitz, Ooi & Pedersen (2012) Time Series Momentum, Journal of Financial Economics 104(2) (AQR), 12-month look-back, 1-month hold. Chosen before seeing any result for it; the paper's own horizons, not tuned."
   }
  ]
 }
