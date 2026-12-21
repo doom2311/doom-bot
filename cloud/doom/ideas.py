@@ -468,6 +468,17 @@ def breakout_no_spike(P, lookback, vol_days, k):
     return w.where(~spike, 0.0)
 
 
+def breakout_band(P, lookback, band):
+    """max_breakout, but the close must beat the highest of the previous `lookback` - 1 closes
+    by at least `band` (for example 1 %), not just touch it. Days that only match the old high,
+    or beat it by less, are left out."""
+    w = engine.max_breakout(P, lookback, "max")
+    close = P["close"]
+    prev_hi = close.shift(1).rolling(lookback - 1, min_periods=lookback - 1).max()
+    ok = (close >= prev_hi * (1 + band)).reindex(w.index).fillna(False)
+    return w.where(ok, 0.0)
+
+
 FAMILIES = {
     "weekday_only": weekday_only,
     "breakout_sma": breakout_sma,
@@ -501,5 +512,6 @@ FAMILIES = {
     "market_momentum": market_momentum,
     "breakout_pyramid": breakout_pyramid,
     "breakout_no_spike": breakout_no_spike,
+    "breakout_band": breakout_band,
 }
 engine.FAMILIES.update(FAMILIES)
