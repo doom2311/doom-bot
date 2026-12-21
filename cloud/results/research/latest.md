@@ -1,6 +1,6 @@
 # Research (history tests, fake money)
 
-Updated 2026-12-21 07:38 UTC. Prices: Hyperliquid (cached), 2023-01-01 to 2026-12-20, 20 coins. Ideas tested: 46. Strict luck bar for 46 ideas: p < 0.0011.
+Updated 2026-12-21 09:38 UTC. Prices: Hyperliquid (cached), 2023-01-01 to 2026-12-20, 20 coins. Ideas tested: 47. Strict luck bar for 47 ideas: p < 0.0011.
 
 Funding: real Lighter funding on 1 % of coin-days; the rest assume longs pay 10 %/year.
 
@@ -52,6 +52,7 @@ Funding: real Lighter funding on 1 % of coin-days; the rest assume longs pay 10 
 | pair_eth_btc | tsmom_28_5 | 0.32 | 0.90 | 1.18 | -0.13 | -16.5 % | 0.83 | NO EDGE |
 | mb_relative_btc | max_breakout | 0.31 | 1.30 | -1.36 | 0.86 | -25.7 % | 0.96 | NO EDGE |
 | ts_xs_top4 | tsmom_28_5 | 0.29 | 0.90 | -1.22 | -0.13 | -22.7 % | 0.98 | NO EDGE |
+| ts_mop_365_21 | tsmom_28_5 | 0.13 | 0.87 | -1.47 | -0.22 | -19.6 % | 0.95 | NO EDGE |
 
 Weekend days move 77 % as much as weekdays (weekend_check.md).
 

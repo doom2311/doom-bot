@@ -544,3 +544,10 @@ One entry per research cycle (times in IST). History tests only, fake money. A N
 - Finding: the band kept 2,044 of 2,918 breakout days and made the same money with a worst drop about 40 % smaller. It isn't a pass, so nothing changes, but it is the second lower-risk near-miss (with the 10/20/50 blend). If either keeps the same return with less risk on new days, it would let the live bot hold its 5 % stop chance at a little more size. Watch only; no extra variants, so the luck bar isn't spent.
 - 46 registered, 45 really tested, none passed. Challengers unchanged. Self-tests passed (including no-lookahead for the new rule).
 - Next: 3 PM rule round.
+
+## 2026-12-21 3:07 PM IST: rule cycle, 1 new idea (ts_mop_365_21), from Moskowitz, Ooi & Pedersen (2012)
+- Pre-registered first (own commit 0e84ddd, before any result): hold a coin while its 365-day return is positive, re-checked every 21 days in slices, sized by 1/volatility. Challenges tsmom_28_5. Source: Moskowitz, Ooi & Pedersen (2012) Time Series Momentum, Journal of Financial Economics (AQR).
+- Result (1,230 days to 2026-12-20): Sharpe 0.13 vs 0.87; older days 0.81 vs 1.31; last 365 days -1.47 vs -0.22. Total +2.6 % vs +34.3 %, worst drop -19.6 % vs -13.8 %. p = 0.95. NO EDGE.
+- Finding: the 12-month look-back that works across futures is far too slow for crypto. It stayed in coins long after they turned, which is why the last year lost. This matches Liu & Tsyvinski: crypto momentum lives at 1 to 4 weeks. No longer horizons are worth trying.
+- 47 registered, 46 really tested, none passed. Challengers unchanged. Self-tests passed.
+- Next: 5 PM rule round.
