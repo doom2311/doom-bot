@@ -608,3 +608,9 @@ One entry per research cycle (times in IST). History tests only, fake money. A N
   - tsmom_28_5: Sharpe 0.86 vs 0.82; total +34.2 % vs +32.0 %.
 - Finding: funding is higher than average on the days coins sit at their highs (longs are crowded then), so the guess flattered the breakout book a little. It is still the best book, and the gap is small. The scoring is not changed yet: switching every test to real funding is a separate step that re-scores all 49 ideas, so it will be done in a check round with the old results kept beside the new.
 - Next: check rounds until Wednesday 11 AM IST.
+
+## 2026-12-22 7:07 PM IST: check cycle (method change), tests now charge real funding
+- research.py now charges Lighter's funding where known, else Hyperliquid's real funding history (from June 2023), else the 10 %/yr guess. Before today it was Lighter's or the guess. Set by DOOM_FUNDING_IN_PNL (default "real"); paper books and the live runner are not affected (they read Lighter's funding directly).
+- Re-scored all 48 testable ideas both ways (retest_real_funding.py, results/research/retest_real_funding.md). Champions: max_breakout Sharpe 1.29 to 1.23, tsmom_28_5 0.86 to 0.82. Not one verdict changed. Old log.csv rows are kept as they were; new tests from today use real funding.
+- This makes a fair funding-carry test possible in a rule round.
+- Self-tests passed. Next: check rounds until Wednesday 11 AM IST.

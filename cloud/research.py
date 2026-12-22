@@ -88,6 +88,9 @@ def refresh(coins, today, say=print):
     return {"source": "Hyperliquid", "updated": done}
 
 
+FUNDING_IN_PNL = os.environ.get("DOOM_FUNDING_IN_PNL", "real")   # "real" (since Dec 22) or "guess" (before)
+
+
 def research_panel(coins):
     """Panel from data/research, with Lighter funding where known and the cautious guess elsewhere."""
     have = [c for c in coins if len(prices.load_cache(RDATA, c))]
@@ -97,13 +100,16 @@ def research_panel(coins):
     known = pd.DataFrame({c: prices.load_cache(DDATA, c)["funding"].astype(float)
                           for c in have if len(prices.load_cache(DDATA, c))})
     known = known.reindex(index=P["close"].index, columns=P["close"].columns)
-    f = known.where(known.notna(), ASSUMED_FUNDING_DAY).where(P["close"].notna(), 0.0)
-    P["funding"] = f
-    P["funding_known"] = known.notna()
-    # real Hyperliquid funding (side store, NaN where unknown): read by funding ideas only,
-    # pass/fail costs above keep the cautious guess
+    # real Hyperliquid funding (side store, NaN where unknown)
     import funding_history
-    P["funding_real"] = funding_history.real_funding(list(P["close"].columns), P["close"].index)
+    real = funding_history.real_funding(list(P["close"].columns), P["close"].index)
+    # costs (since Dec 22 2026): Lighter's own funding where known, else Hyperliquid's real
+    # funding, else the cautious guess. Before Dec 22 only Lighter's or the guess were used.
+    f = known.combine_first(real) if FUNDING_IN_PNL == "real" else known
+    f = f.where(f.notna(), ASSUMED_FUNDING_DAY).where(P["close"].notna(), 0.0)
+    P["funding"] = f
+    P["funding_known"] = known.notna() | (real.notna() if FUNDING_IN_PNL == "real" else False)
+    P["funding_real"] = real
     return P
 
 
