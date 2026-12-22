@@ -491,6 +491,35 @@ def breakout_small_tilt(P, lookback, dv_days):
     return w * tilt
 
 
+def breakout_trail(P, lookback, vol_days, k):
+    """Buy a coin when it closes at its `lookback`-day high (like max_breakout), then stay in
+    until the close falls more than `k` daily moves below the highest close since entry
+    (daily move = the coin's `vol_days`-day standard deviation of returns, fixed at entry):
+    a trailing stop instead of leaving the day the coin is no longer at its high.
+    Sized like max_breakout over the coins held. Long only."""
+    close = P["close"]
+    hi = close.rolling(lookback, min_periods=lookback).max()
+    sd = P["ret"].rolling(vol_days, min_periods=vol_days).std()
+    sig = pd.DataFrame(0.0, index=close.index, columns=close.columns)
+    for c in close.columns:
+        cl, h, v = close[c].values, hi[c].values, sd[c].values
+        out = np.zeros(len(cl))
+        inpos, peak, width = False, 0.0, 0.0
+        for t in range(len(cl)):
+            if np.isnan(cl[t]):
+                inpos = False
+                continue
+            if inpos:
+                peak = max(peak, cl[t])
+                if cl[t] < peak * (1 - width):
+                    inpos = False
+            if not inpos and not np.isnan(h[t]) and cl[t] >= h[t] and not np.isnan(v[t]):
+                inpos, peak, width = True, cl[t], k * v[t]
+            out[t] = 1.0 if inpos else 0.0
+        sig[c] = out
+    return _book(sig, P, engine._listed(P, lookback))
+
+
 FAMILIES = {
     "weekday_only": weekday_only,
     "breakout_sma": breakout_sma,
@@ -526,5 +555,6 @@ FAMILIES = {
     "breakout_no_spike": breakout_no_spike,
     "breakout_band": breakout_band,
     "breakout_small_tilt": breakout_small_tilt,
+    "breakout_trail": breakout_trail,
 }
 engine.FAMILIES.update(FAMILIES)
