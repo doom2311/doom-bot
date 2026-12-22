@@ -596,3 +596,8 @@ One entry per research cycle (times in IST). History tests only, fake money. A N
 - A rule round allows at most one new rule; it isn't a quota. The ideas left that come from a good paper are close copies of ones already tested (market filters, slower exits, cross-sectional ranking, longer horizons all lost), and adding near-copies only raises the chance that one passes by luck. So this round adds none.
 - Check instead: last runs 0 failed; paper books unchanged since 7 AM (no new closed day).
 - 49 registered, 48 really tested, none passed. Next: 3 PM rule round, only if a clearly different idea is ready.
+
+## 2026-12-22 3:07 PM IST: rule round, no new rule on purpose
+- The one clearly different idea left is funding carry (Koijen, Moskowitz, Pedersen & Vrugt 2018, Carry, JFE; Schmeling, Schrimpf & Todorov 2023, Crypto carry, BIS): hold coins whose funding is negative, so shorts pay you. Real funding was negative on 5,668 of 24,371 coin-days. But the test's profit and loss still charges guessed funding wherever Lighter's own funding is missing, so a carry rule would be scored on made-up payments. Testing it fairly needs the profit and loss to use the real funding history first, which changes every past result, so it is a separate, checked change, not a rule round.
+- Last runs: 0 failed. Nothing else to change.
+- Next: 5 PM rule round.
