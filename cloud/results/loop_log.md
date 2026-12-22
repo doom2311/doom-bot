@@ -591,3 +591,8 @@ One entry per research cycle (times in IST). History tests only, fake money. A N
 - Finding: holding longer is clearly worse. The champion's quick exit (out the first day off the high) is a big part of its edge: crypto breakouts that stall tend to fade, and the extra days held mostly gave money back. Together with the Turtle exit (Dec 15) and holding 7 days (Dec 17), three slower exits have now lost. No more exit-delay variants.
 - 49 registered, 48 really tested, none passed. Challengers unchanged. Self-tests passed (including no-lookahead).
 - Next: 1 PM rule round.
+
+## 2026-12-22 1:07 PM IST: rule round, no new rule on purpose
+- A rule round allows at most one new rule; it isn't a quota. The ideas left that come from a good paper are close copies of ones already tested (market filters, slower exits, cross-sectional ranking, longer horizons all lost), and adding near-copies only raises the chance that one passes by luck. So this round adds none.
+- Check instead: last runs 0 failed; paper books unchanged since 7 AM (no new closed day).
+- 49 registered, 48 really tested, none passed. Next: 3 PM rule round, only if a clearly different idea is ready.
