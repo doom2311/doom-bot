@@ -584,3 +584,10 @@ One entry per research cycle (times in IST). History tests only, fake money. A N
 
 ## 2026-12-22 9:07 AM IST: check cycle (run health), no new rules
 - No new closed day since 7 AM; last runs (including the backup 2.2.1 dry run): 0 failed. Nothing to change. 11 AM IST: rule round.
+
+## 2026-12-22 11:07 AM IST: rule cycle, 1 new idea (mb_trail_3), from Kaminski & Lo (2014)
+- Pre-registered first (own commit 881dc42, before any result): buy at the 20-day high, then stay in until the close falls 3 daily moves below the highest close since entry (trailing stop). Challenges max_breakout. Sources: Kaminski & Lo (2014) When do stop-loss rules stop losses?, Journal of Financial Markets; Han, Zhou & Zhu (2016) working paper.
+- Result (data to 2026-12-21): Sharpe 0.61 vs 1.29; older days 0.76 vs 1.61; last 365 days 0.27 vs 0.87. Total +22.5 % vs +70.2 %, worst drop -15.6 % vs -8.0 %. p = 0.97. NO EDGE.
+- Finding: holding longer is clearly worse. The champion's quick exit (out the first day off the high) is a big part of its edge: crypto breakouts that stall tend to fade, and the extra days held mostly gave money back. Together with the Turtle exit (Dec 15) and holding 7 days (Dec 17), three slower exits have now lost. No more exit-delay variants.
+- 49 registered, 48 really tested, none passed. Challengers unchanged. Self-tests passed (including no-lookahead).
+- Next: 1 PM rule round.
