@@ -614,3 +614,6 @@ One entry per research cycle (times in IST). History tests only, fake money. A N
 - Re-scored all 48 testable ideas both ways (retest_real_funding.py, results/research/retest_real_funding.md). Champions: max_breakout Sharpe 1.29 to 1.23, tsmom_28_5 0.86 to 0.82. Not one verdict changed. Old log.csv rows are kept as they were; new tests from today use real funding.
 - This makes a fair funding-carry test possible in a rule round.
 - Self-tests passed. Next: check rounds until Wednesday 11 AM IST.
+
+## 2026-12-22 9:07 PM IST: check cycle (run health after the funding change), no new rules
+- The first scheduled research run after the switch to real funding passed on GitHub. Last runs: 0 failed. Nothing to change.
