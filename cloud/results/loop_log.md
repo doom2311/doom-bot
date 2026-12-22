@@ -601,3 +601,10 @@ One entry per research cycle (times in IST). History tests only, fake money. A N
 - The one clearly different idea left is funding carry (Koijen, Moskowitz, Pedersen & Vrugt 2018, Carry, JFE; Schmeling, Schrimpf & Todorov 2023, Crypto carry, BIS): hold coins whose funding is negative, so shorts pay you. Real funding was negative on 5,668 of 24,371 coin-days. But the test's profit and loss still charges guessed funding wherever Lighter's own funding is missing, so a carry rule would be scored on made-up payments. Testing it fairly needs the profit and loss to use the real funding history first, which changes every past result, so it is a separate, checked change, not a rule round.
 - Last runs: 0 failed. Nothing else to change.
 - Next: 5 PM rule round.
+
+## 2026-12-22 5:07 PM IST: rule round, no new rule; funding check instead
+- No new rule (same reason as 1 and 3 PM). Used the round to check how much the guessed funding changes the champions, with Hyperliquid's real funding history (from June 2023) put into the profit and loss where it exists:
+  - max_breakout: Sharpe 1.29 with guessed funding, 1.23 with real; total +70.2 % vs +65.4 %.
+  - tsmom_28_5: Sharpe 0.86 vs 0.82; total +34.2 % vs +32.0 %.
+- Finding: funding is higher than average on the days coins sit at their highs (longs are crowded then), so the guess flattered the breakout book a little. It is still the best book, and the gap is small. The scoring is not changed yet: switching every test to real funding is a separate step that re-scores all 49 ideas, so it will be done in a check round with the old results kept beside the new.
+- Next: check rounds until Wednesday 11 AM IST.
