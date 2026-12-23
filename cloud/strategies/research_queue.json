@@ -701,6 +701,17 @@
    },
    "hypothesis": "The champion leaves a trade the first day the coin is no longer at its 20-day high, which often cuts a trend after a small dip. Keeping the trade until the close falls 3 daily moves below its highest close since entry (a trailing stop) should ride trends longer while still cutting losers, raising Sharpe. Stop-loss rules add value when returns trend, which is what this book trades. Expected to fail if the extra days held are mostly the slow fade after a trend ends, giving back more than the longer rides add.",
    "source": "Kaminski & Lo (2014) When do stop-loss rules stop losses?, Journal of Financial Markets 18; Han, Zhou & Zhu (2016) Taming momentum crashes: A simple stop-loss strategy (working paper). Chosen before seeing any result for it; 3 daily moves and 30 days set in advance, not tuned."
+  },
+  {
+   "name": "carry_neg_7",
+   "registered": "2026-12-23",
+   "challenges": "tsmom_28_5",
+   "family": "funding_carry",
+   "settings": {
+    "avg_days": 7
+   },
+   "hypothesis": "Carry earns money in almost every market: holding what pays you to hold it. On perpetuals, when funding is negative, shorts pay longs every hour. Holding coins whose 7-day average real funding is below zero should collect that payment and, since negative funding means crowded shorts, also gain when those shorts cover. Tested against the second champion, tsmom_28_5, with real funding in the profit and loss (since Dec 22). Expected to fail if negative funding mostly shows up in falling coins, so the price losses swamp the payments, which is what crowded shorts often are right about.",
+   "source": "Koijen, Moskowitz, Pedersen & Vrugt (2018) Carry, Journal of Financial Economics 127(2) (AQR); Schmeling, Schrimpf & Todorov (2023) Crypto Carry, BIS Working Paper. Chosen before seeing any result for it; 7 days and the zero line set in advance, not tuned."
   }
  ]
 }

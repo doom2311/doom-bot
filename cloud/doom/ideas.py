@@ -520,6 +520,17 @@ def breakout_trail(P, lookback, vol_days, k):
     return _book(sig, P, engine._listed(P, lookback))
 
 
+def funding_carry(P, avg_days):
+    """Carry: hold a coin while its real funding, averaged over the last `avg_days` days, is
+    below zero (shorts are paying longs to hold it). Sized like max_breakout (1 / volatility,
+    the book grows with the share of coins with a signal). No real funding that day = no signal.
+    Long only. The profit and loss counts the funding received."""
+    f = P["funding_real"].reindex(index=P["close"].index, columns=P["close"].columns)
+    avg = f.rolling(avg_days, min_periods=max(2, avg_days - 2)).mean()
+    sig = (avg < 0).astype(float)
+    return _book(sig, P, engine._listed(P, 30))
+
+
 FAMILIES = {
     "weekday_only": weekday_only,
     "breakout_sma": breakout_sma,
@@ -556,5 +567,6 @@ FAMILIES = {
     "breakout_band": breakout_band,
     "breakout_small_tilt": breakout_small_tilt,
     "breakout_trail": breakout_trail,
+    "funding_carry": funding_carry,
 }
 engine.FAMILIES.update(FAMILIES)
