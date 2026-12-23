@@ -1,8 +1,8 @@
 # Research (history tests, fake money)
 
-Updated 2026-12-22 05:38 UTC. Prices: Hyperliquid (cached), 2023-01-01 to 2026-12-21, 20 coins. Ideas tested: 49. Strict luck bar for 49 ideas: p < 0.0010.
+Updated 2026-12-23 01:44 UTC. Prices: Hyperliquid, 2023-01-01 to 2026-12-22, 20 coins. Ideas tested: 49. Strict luck bar for 49 ideas: p < 0.0010.
 
-Funding: real Lighter funding on 1 % of coin-days; the rest assume longs pay 10 %/year.
+Funding: real Lighter funding on 84 % of coin-days; the rest assume longs pay 10 %/year.
 
 | Idea | vs | Sharpe | Champion | Last 365 d | Champion 365 d | Worst drop | p | Verdict |
 |---|---|---|---|---|---|---|---|---|

@@ -6,8 +6,8 @@ Average size of one coin's daily move (up or down), all coins, by UTC day:
 
 | Day | Since 2023-01-01 | Last 365 days |
 |---|---|---|
-| Mon | 3.05 % | 2.43 % |
-| Tue | 2.73 % | 2.33 % |
+| Mon | 3.05 % | 2.45 % |
+| Tue | 2.74 % | 2.35 % |
 | Wed | 3.09 % | 2.46 % |
 | Thu | 3.02 % | 3.15 % |
 | Fri | 3.17 % | 3.09 % |
@@ -20,7 +20,7 @@ Champion books' average profit per day, by the day a position was held:
 
 | Book | Mon-Fri avg | Sat-Sun avg |
 |---|---|---|
-| max_breakout | +0.040 % | +0.060 % |
-| tsmom_28_5 | +0.020 % | +0.039 % |
+| max_breakout | +0.037 % | +0.057 % |
+| tsmom_28_5 | +0.019 % | +0.037 % |
 
 The tests mb_weekday_* and ts_weekday_* in latest.md answer whether skipping weekends would have made more or less money.
