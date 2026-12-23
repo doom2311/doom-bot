@@ -525,7 +525,7 @@ def funding_carry(P, avg_days):
     below zero (shorts are paying longs to hold it). Sized like max_breakout (1 / volatility,
     the book grows with the share of coins with a signal). No real funding that day = no signal.
     Long only. The profit and loss counts the funding received."""
-    f = P["funding_real"].reindex(index=P["close"].index, columns=P["close"].columns)
+    f = _funding_signal(P).reindex(index=P["close"].index, columns=P["close"].columns)
     avg = f.rolling(avg_days, min_periods=max(2, avg_days - 2)).mean()
     sig = (avg < 0).astype(float)
     return _book(sig, P, engine._listed(P, 30))

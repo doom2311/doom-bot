@@ -639,3 +639,11 @@ One entry per research cycle (times in IST). History tests only, fake money. A N
 
 ## 2026-12-23 9:07 AM IST: check cycle (run health), no new rules
 - No new closed day since 7 AM; last runs (including the backup 2.2.1 dry run): 0 failed. Nothing to change. 11 AM IST: rule round (funding carry).
+
+## 2026-12-23 11:07 AM IST: rule cycle, 1 new idea (carry_neg_7), from Koijen et al. (2018) and Schmeling, Schrimpf & Todorov (2023)
+- Pre-registered first (own commit a46145b, before any result): hold coins whose 7-day average real funding is below zero (shorts pay longs), sized by 1/volatility. Challenges tsmom_28_5. Scored with real funding in the profit and loss (since Dec 22). Sources: Koijen, Moskowitz, Pedersen & Vrugt (2018) Carry, Journal of Financial Economics (AQR); Schmeling, Schrimpf & Todorov (2023) Crypto Carry, BIS Working Paper.
+- Result (data to 2026-12-22): Sharpe 0.44 vs 0.82; older days 1.18 vs 1.18; last 365 days -0.99 vs -0.07. Total +14.3 % vs +32.0 %, worst drop -16.3 % vs -13.0 %. p = 0.74. NO EDGE.
+- Finding: negative funding mostly shows up in coins that keep falling. The shorts are usually right, and the price losses are far bigger than the funding paid. It worked in the older, rising market and lost badly in the last year.
+- Fix: the pre-registration commit had a self-test failure (the new rule needed real funding, which the synthetic self-test panel lacks). The rule now falls back to the panel's funding, as the other funding rules do. The test result above used real funding and is unchanged. Self-tests pass again.
+- 50 registered, 49 really tested, none passed. Challengers unchanged.
+- Next: 1 PM rule round only if a clearly new idea is ready.
