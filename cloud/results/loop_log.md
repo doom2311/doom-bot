@@ -647,3 +647,6 @@ One entry per research cycle (times in IST). History tests only, fake money. A N
 - Fix: the pre-registration commit had a self-test failure (the new rule needed real funding, which the synthetic self-test panel lacks). The rule now falls back to the panel's funding, as the other funding rules do. The test result above used real funding and is unchanged. Self-tests pass again.
 - 50 registered, 49 really tested, none passed. Challengers unchanged.
 - Next: 1 PM rule round only if a clearly new idea is ready.
+
+## 2026-12-23 1:07 PM IST: rule round, no new rule on purpose
+- No clearly new, paper-backed idea is left after carry; the rest are near-copies of rules that lost. Last runs: 0 failed; self-tests exit code 0 (0 = passed). Nothing to change.
