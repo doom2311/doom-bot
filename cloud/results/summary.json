@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-21",
+ "as_of": "2026-12-22",
  "books": {
   "champion/max_breakout": {
    "role": "champion",
@@ -12,7 +12,7 @@
    },
    "target_vol": 0.1,
    "start": "2026-12-14",
-   "days": 8,
+   "days": 9,
    "start_cash": 1000.0,
    "equity": 1000.0,
    "return_pct": 0.0,
@@ -20,14 +20,20 @@
    "max_dd_pct": 0.0,
    "wiped": false,
    "normal_range": [
-    -2.2,
-    2.7,
+    -2.3,
+    2.8,
     44
    ],
-   "gross_leverage": 0.0,
-   "positions": {},
-   "dollars": {},
-   "ref_prices": {}
+   "gross_leverage": 0.028,
+   "positions": {
+    "TRX": 0.0278
+   },
+   "dollars": {
+    "TRX": 27.8
+   },
+   "ref_prices": {
+    "TRX": 0.28338
+   }
   },
   "champion/tsmom_28_5": {
    "role": "champion",
@@ -37,23 +43,23 @@
    "settings": {},
    "target_vol": 0.1,
    "start": "2026-12-14",
-   "days": 8,
+   "days": 9,
    "start_cash": 1000.0,
-   "equity": 999.61,
-   "return_pct": -0.04,
-   "sharpe": -4.79,
+   "equity": 999.95,
+   "return_pct": -0.0,
+   "sharpe": -0.42,
    "max_dd_pct": -0.06,
    "wiped": false,
    "normal_range": null,
-   "gross_leverage": 0.018,
+   "gross_leverage": 0.024,
    "positions": {
-    "LTC": 0.0183
+    "LTC": 0.0239
    },
    "dollars": {
-    "LTC": 18.29
+    "LTC": 23.9
    },
    "ref_prices": {
-    "LTC": 41.681
+    "LTC": 42.485
    }
   },
   "challenger/mb_ensemble_10_20_50": {
@@ -88,26 +94,44 @@
    },
    "target_vol": 0.1,
    "start": "2026-12-16",
-   "days": 6,
+   "days": 7,
    "start_cash": 1000.0,
    "equity": 1002.66,
    "return_pct": 0.27,
-   "sharpe": 3.16,
+   "sharpe": 2.96,
    "max_dd_pct": -0.39,
    "wiped": false,
    "normal_range": null,
-   "gross_leverage": 0.0,
-   "positions": {},
-   "dollars": {},
-   "ref_prices": {}
+   "gross_leverage": 0.111,
+   "positions": {
+    "BTC": 0.0142,
+    "SOL": 0.015,
+    "BNB": 0.0156,
+    "DOGE": 0.0136,
+    "TRX": 0.0523
+   },
+   "dollars": {
+    "BTC": 14.24,
+    "SOL": 15.04,
+    "BNB": 15.64,
+    "DOGE": 13.64,
+    "TRX": 52.44
+   },
+   "ref_prices": {
+    "BTC": 48025.1,
+    "SOL": 60.381,
+    "BNB": 461.1798,
+    "DOGE": 0.051249,
+    "TRX": 0.28338
+   }
   }
  },
  "new_rows": 3,
  "revisions": [],
- "run_utc": "2026-12-22 01:03",
+ "run_utc": "2026-12-23 01:06",
  "prices": {
   "tried": {
-   "Lighter": "ok (18 coins, 12 s)"
+   "Lighter": "ok (18 coins, 14 s)"
   },
   "source": "Lighter",
   "coins": [
@@ -137,6 +161,6 @@
  "selftests": "passed",
  "btc_since_start": [
   "2026-12-14",
-  -5.37
+  0.95
  ]
 }
