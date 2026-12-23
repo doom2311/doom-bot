@@ -629,3 +629,10 @@ One entry per research cycle (times in IST). History tests only, fake money. A N
 
 ## 2026-12-23 5:07 AM IST: check cycle (run health), no new rules
 - Dec 22 closes at 5:30 AM IST; last runs: 0 failed. Nothing to change. Next: paper books after the close.
+
+## 2026-12-23 7:07 AM IST: check cycle (paper books, Dec 22 close), no new rules
+- Daily paper run for Dec 22 (01:06 UTC) and the 2.2.1 dry run (01:23 UTC) passed. BTC since Dec 14: +1.0 %, a bounce.
+- champion/max_breakout opened its first position since the paper start: TRX 2.8 % of the account (TRX closed at its 20-day high). Still $1,000.00.
+- champion/tsmom_28_5 $999.95, holding LTC 2.4 %. Challenger mb_ensemble_10_20_50 $1,002.66, back in five coins at their 10-day highs (TRX, BNB, SOL, BTC, DOGE).
+- BTC is at its 10-day high but not its 20-day high, so the live BTC bot (20-day rule) still holds nothing.
+- Nothing to change. 11 AM IST: rule round (funding carry).
