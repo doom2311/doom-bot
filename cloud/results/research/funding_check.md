@@ -1,6 +1,6 @@
 # Real funding vs the research guess
 
-Made 2026-12-24 17:18 UTC. Source: Hyperliquid funding history (public, no keys). The history tests charge longs 10 % a year where real funding is unknown; this page checks that guess. + means longs pay.
+Made 2026-12-24 19:22 UTC. Source: Hyperliquid funding history (public, no keys). The history tests charge longs 10 % a year where real funding is unknown; this page checks that guess. + means longs pay.
 
 | Coin | Days | From | Avg a year | Last 365 days | Days longs paid more than the guess | Lighter vs Hyperliquid (days, corr) |
 |---|---|---|---|---|---|---|
