@@ -719,3 +719,6 @@ One entry per research cycle (times in IST). History tests only, fake money. A N
 - champion/max_breakout $1,000.23, now TRX, LINK and BNB at their 20-day highs. champion/tsmom_28_5 $999.96, LTC. Challenger mb_ensemble_10_20_50 $1,001.70 in six coins, including BTC at its 10-day high.
 - The live BTC bot (20-day rule) still holds nothing.
 - Nothing to change. Next rule round: 11 AM IST today.
+
+## 2026-12-25 9:07 AM IST: check cycle (run health), no new rules
+- No new closed day since 7 AM; last runs (including the backup 2.2.1 dry run): 0 failed. Nothing to change.
