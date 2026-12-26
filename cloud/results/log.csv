@@ -33,3 +33,6 @@ date,book,version,daily_return,equity,gross_leverage,positions
 2026-12-24,challenger/mb_ensemble_10_20_50,mb_ensemble_10_20_50,0.000195,1001.70,0.172,"{""BNB"": 0.0292, ""BTC"": 0.0142, ""LINK"": 0.0322, ""SOL"": 0.0153, ""TRX"": 0.0643, ""XRP"": 0.0172}"
 2026-12-24,champion/max_breakout,cloud-1.0,0.000171,1000.23,0.093,"{""BNB"": 0.0217, ""LINK"": 0.0239, ""TRX"": 0.0477}"
 2026-12-24,champion/tsmom_28_5,cloud-1.0,0.000141,999.96,0.016,"{""LTC"": 0.0155}"
+2026-12-25,challenger/mb_ensemble_10_20_50,mb_ensemble_10_20_50,0.000642,1002.35,0.258,"{""BCH"": 0.0147, ""BNB"": 0.0328, ""BTC"": 0.0156, ""ETH"": 0.034, ""LINK"": 0.0365, ""SOL"": 0.0167, ""TRX"": 0.0725, ""XRP"": 0.0355}"
+2026-12-25,champion/max_breakout,cloud-1.0,0.000205,1000.44,0.172,"{""BNB"": 0.0267, ""ETH"": 0.0277, ""LINK"": 0.0297, ""TRX"": 0.0591, ""XRP"": 0.029}"
+2026-12-25,champion/tsmom_28_5,cloud-1.0,-0.000141,999.82,0.016,"{""AAVE"": 0.0051, ""LTC"": 0.0108}"
