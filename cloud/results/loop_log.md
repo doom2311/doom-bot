@@ -791,3 +791,10 @@ One entry per research cycle (times in IST). History tests only, fake money. A N
 
 ## 2026-12-27 5:07 AM IST: check cycle (run health), no new rules
 - Dec 26 closes at 5:30 AM IST; last runs: 0 failed. Nothing to change. Next: paper books and weekly review after the close.
+
+## 2026-12-27 7:07 AM IST: check cycle (paper books, Dec 26 close, weekly review), no new rules
+- Daily paper run for Dec 26 (01:02 UTC) and the 2.2.1 dry run (01:18 UTC) passed. BTC since Dec 14: +3.7 %.
+- The Dec 26 pullback ended the breakouts: champion/max_breakout back in cash at $999.10 (-0.09 %, its five trades gave back their small gains). champion/tsmom_28_5 $999.78 (AAVE, LTC). Challenger mb_ensemble_10_20_50 $999.97, in cash.
+- Weekly review: the challenger is ahead by 0.09 % after 11 forward days, p = 0.45, WAIT (needs 28+ days). No champion change.
+- This week's research: 6 new paper-sourced rules tested (no_spike, band, 12-month momentum, size tilt, trailing stop, carry), none passed; tests now use real funding. 50 registered, 49 really tested, none passed.
+- Nothing to change. Rule rounds resume Monday 11 AM IST.
