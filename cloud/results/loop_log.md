@@ -798,3 +798,6 @@ One entry per research cycle (times in IST). History tests only, fake money. A N
 - Weekly review: the challenger is ahead by 0.09 % after 11 forward days, p = 0.45, WAIT (needs 28+ days). No champion change.
 - This week's research: 6 new paper-sourced rules tested (no_spike, band, 12-month momentum, size tilt, trailing stop, carry), none passed; tests now use real funding. 50 registered, 49 really tested, none passed.
 - Nothing to change. Rule rounds resume Monday 11 AM IST.
+
+## 2026-12-27 9:07 AM IST: check cycle (run health), no new rules
+- No new closed day since 7 AM; last runs (including the backup 2.2.1 dry run): 0 failed. Nothing to change.
