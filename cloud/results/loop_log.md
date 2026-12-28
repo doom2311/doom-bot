@@ -837,3 +837,6 @@ One entry per research cycle (times in IST). History tests only, fake money. A N
 - champion/max_breakout $999.01 (TRX 4.1 %). champion/tsmom_28_5 $999.64 (AAVE). Challenger mb_ensemble_10_20_50 $999.84 (TRX).
 - The live BTC bot holds nothing (BTC not at its 20-day high).
 - Nothing to change. 11 AM IST: rule round.
+
+## 2026-12-28 9:07 AM IST: check cycle (run health), no new rules
+- No new closed day since 7 AM; last runs (including the backup 2.2.1 dry run and Monday's first research runs): 0 failed. Nothing to change.
