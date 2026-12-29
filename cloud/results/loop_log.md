@@ -874,3 +874,9 @@ One entry per research cycle (times in IST). History tests only, fake money. A N
 ## 2026-12-29 7:07 AM IST: check cycle, no new rules
 - The Dec 28 daily paper run and live dry run have not started yet (GitHub is late again; the 01:00 UTC slot often slips). Overnight research runs: 0 failed.
 - Books still as of Dec 27: max_breakout $999.01, tsmom_28_5 $999.64, challenger $999.84. Recheck at 9 AM IST.
+
+## 2026-12-29 9:07 AM IST: check cycle (paper books, Dec 28 close), no new rules
+- The Dec 28 daily paper run started late (01:52 UTC) and passed; the 2.2.1 dry run (02:03 UTC) passed. Last 8 runs: 0 failed. BTC since Dec 14: +3.0 %.
+- champion/max_breakout $998.70 (AAVE, UNI). champion/tsmom_28_5 $1,000.15 (AAVE). Challenger mb_ensemble_10_20_50 $999.52 (AAVE, UNI).
+- The live BTC bot holds nothing; a 2x order would be 0.00061 BTC = $29.82, above Lighter's $10 minimum.
+- Nothing to change. 11 AM IST: rule round.
