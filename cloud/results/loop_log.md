@@ -880,3 +880,6 @@ One entry per research cycle (times in IST). History tests only, fake money. A N
 - champion/max_breakout $998.70 (AAVE, UNI). champion/tsmom_28_5 $1,000.15 (AAVE). Challenger mb_ensemble_10_20_50 $999.52 (AAVE, UNI).
 - The live BTC bot holds nothing; a 2x order would be 0.00061 BTC = $29.82, above Lighter's $10 minimum.
 - Nothing to change. 11 AM IST: rule round.
+
+## 2026-12-29 11:07 AM IST: rule round, no new rule on purpose
+- No clearly new, paper-backed idea; the rest copy rules that lost. Last runs: 0 failed. Nothing to change.
