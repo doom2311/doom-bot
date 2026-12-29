@@ -870,3 +870,7 @@ One entry per research cycle (times in IST). History tests only, fake money. A N
 
 ## 2026-12-29 5:07 AM IST: check cycle (run health), no new rules
 - Dec 28 closes at 5:30 AM IST; last runs: 0 failed. Nothing to change. Next: paper books after the close.
+
+## 2026-12-29 7:07 AM IST: check cycle, no new rules
+- The Dec 28 daily paper run and live dry run have not started yet (GitHub is late again; the 01:00 UTC slot often slips). Overnight research runs: 0 failed.
+- Books still as of Dec 27: max_breakout $999.01, tsmom_28_5 $999.64, challenger $999.84. Recheck at 9 AM IST.
