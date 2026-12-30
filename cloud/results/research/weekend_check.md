@@ -6,7 +6,7 @@ Average size of one coin's daily move (up or down), all coins, by UTC day:
 
 | Day | Since 2023-01-01 | Last 365 days |
 |---|---|---|
-| Mon | 3.04 % | 2.43 % |
+| Mon | 3.04 % | 2.44 % |
 | Tue | 2.74 % | 2.36 % |
 | Wed | 3.08 % | 2.47 % |
 | Thu | 3.01 % | 3.16 % |
