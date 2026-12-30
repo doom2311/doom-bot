@@ -45,3 +45,6 @@ date,book,version,daily_return,equity,gross_leverage,positions
 2026-12-28,challenger/mb_ensemble_10_20_50,mb_ensemble_10_20_50,-0.000317,999.52,0.085,"{""AAVE"": 0.0428, ""UNI"": 0.0417}"
 2026-12-28,champion/max_breakout,cloud-1.0,-0.000306,998.70,0.082,"{""AAVE"": 0.0414, ""UNI"": 0.0403}"
 2026-12-28,champion/tsmom_28_5,cloud-1.0,0.000503,1000.15,0.023,"{""AAVE"": 0.0227}"
+2026-12-29,challenger/mb_ensemble_10_20_50,mb_ensemble_10_20_50,-0.003989,995.53,0.000,{}
+2026-12-29,champion/max_breakout,cloud-1.0,-0.003852,994.86,0.000,{}
+2026-12-29,champion/tsmom_28_5,cloud-1.0,-0.001507,998.64,0.023,"{""AAVE"": 0.0235}"

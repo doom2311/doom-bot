@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-28",
+ "as_of": "2026-12-29",
  "books": {
   "champion/max_breakout": {
    "role": "champion",
@@ -12,31 +12,22 @@
    },
    "target_vol": 0.1,
    "start": "2026-12-14",
-   "days": 15,
+   "days": 16,
    "start_cash": 1000.0,
-   "equity": 998.7,
-   "return_pct": -0.13,
-   "sharpe": -4.53,
-   "max_dd_pct": -0.17,
+   "equity": 994.86,
+   "return_pct": -0.51,
+   "sharpe": -6.12,
+   "max_dd_pct": -0.56,
    "wiped": false,
    "normal_range": [
-    -2.9,
-    3.7,
+    -3.0,
+    3.9,
     42
    ],
-   "gross_leverage": 0.082,
-   "positions": {
-    "UNI": 0.0403,
-    "AAVE": 0.0414
-   },
-   "dollars": {
-    "UNI": 40.25,
-    "AAVE": 41.35
-   },
-   "ref_prices": {
-    "UNI": 4.633,
-    "AAVE": 97.108
-   }
+   "gross_leverage": 0.0,
+   "positions": {},
+   "dollars": {},
+   "ref_prices": {}
   },
   "champion/tsmom_28_5": {
    "role": "champion",
@@ -46,23 +37,23 @@
    "settings": {},
    "target_vol": 0.1,
    "start": "2026-12-14",
-   "days": 15,
+   "days": 16,
    "start_cash": 1000.0,
-   "equity": 1000.15,
-   "return_pct": 0.01,
-   "sharpe": 0.81,
-   "max_dd_pct": -0.06,
+   "equity": 998.64,
+   "return_pct": -0.14,
+   "sharpe": -3.7,
+   "max_dd_pct": -0.16,
    "wiped": false,
    "normal_range": null,
    "gross_leverage": 0.023,
    "positions": {
-    "AAVE": 0.0227
+    "AAVE": 0.0235
    },
    "dollars": {
-    "AAVE": 22.7
+    "AAVE": 23.47
    },
    "ref_prices": {
-    "AAVE": 97.108
+    "AAVE": 90.607
    }
   },
   "challenger/mb_ensemble_10_20_50": {
@@ -97,35 +88,26 @@
    },
    "target_vol": 0.1,
    "start": "2026-12-16",
-   "days": 13,
+   "days": 14,
    "start_cash": 1000.0,
-   "equity": 999.52,
-   "return_pct": -0.05,
-   "sharpe": -0.35,
-   "max_dd_pct": -0.7,
+   "equity": 995.53,
+   "return_pct": -0.45,
+   "sharpe": -2.84,
+   "max_dd_pct": -1.1,
    "wiped": false,
    "normal_range": null,
-   "gross_leverage": 0.085,
-   "positions": {
-    "UNI": 0.0417,
-    "AAVE": 0.0428
-   },
-   "dollars": {
-    "UNI": 41.68,
-    "AAVE": 42.78
-   },
-   "ref_prices": {
-    "UNI": 4.633,
-    "AAVE": 97.108
-   }
+   "gross_leverage": 0.0,
+   "positions": {},
+   "dollars": {},
+   "ref_prices": {}
   }
  },
  "new_rows": 3,
  "revisions": [],
- "run_utc": "2026-12-29 01:52",
+ "run_utc": "2026-12-30 01:02",
  "prices": {
   "tried": {
-   "Lighter": "ok (18 coins, 17 s)"
+   "Lighter": "ok (18 coins, 15 s)"
   },
   "source": "Lighter",
   "coins": [
@@ -155,6 +137,6 @@
  "selftests": "passed",
  "btc_since_start": [
   "2026-12-14",
-  2.99
+  1.02
  ]
 }
