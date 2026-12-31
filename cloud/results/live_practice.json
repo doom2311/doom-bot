@@ -1,0 +1,25 @@
+{
+ "state": {
+  "last_date": "2026-12-30",
+  "last_price": 49978.6,
+  "account": 15.0,
+  "stopped": null,
+  "start": "2026-12-18",
+  "start_price": 45721.3
+ },
+ "trades": [
+  {
+   "entry_date": "2026-12-30",
+   "entry_price": 49978.6,
+   "exit_date": "2026-12-30",
+   "exit_price": 49978.6,
+   "status": "open",
+   "btc": 0.0006002569099574618,
+   "usd": 30.0,
+   "btc_move_pct": 0.0,
+   "pnl_usd": 0.0,
+   "hold_pnl_usd": 0.0,
+   "account_after": 15.0
+  }
+ ]
+}

@@ -47,6 +47,10 @@ jobs:
           SELFTESTS: ${{ steps.tests.outcome == 'success' && 'passed' || 'failed' }}
         run: python daily.py
 
+      - name: Practice ledger for the live BTC bot (pretend money)
+        if: ${{ always() && !inputs.probe }}
+        run: python live_practice.py
+
       - name: Weekly review (Sundays, read-only)
         if: ${{ always() && !inputs.probe }}
         run: |
