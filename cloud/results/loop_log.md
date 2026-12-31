@@ -965,3 +965,6 @@ One entry per research cycle (times in IST). History tests only, fake money. A N
 - The live BTC bot 2.2.1 stays in dry run; no key step needed now.
 - New: cloud/live_practice.py rebuilds the bot's pretend BTC trades from Lighter's daily closes (each dry run starts fresh, so it keeps no memory) and compares each with plain $15 of BTC over the same days. It runs in the daily paper run and writes cloud/results/live_practice.md for the daily report. Self-test passes.
 - Today: trade 1 opened at the Dec 30 close (49,978.6), still open. Since Dec 18, holding $15 of BTC would be $16.40; the pretend account is $15.00.
+
+## 2026-12-31 1:07 PM IST: rule round, no new rule on purpose
+- No clearly new idea; last runs: 0 failed. Nothing to change. The practice ledger first runs in tomorrow's daily paper run.
