@@ -17,3 +17,4 @@ run_utc,as_of,source,coins,funding_unit,selftests,status,note
 2026-12-29 01:52,2026-12-28,Lighter,18,percent,passed,ok,3 new log rows
 2026-12-30 01:02,2026-12-29,Lighter,18,percent,passed,ok,3 new log rows
 2026-12-31 00:59,2026-12-30,Lighter,18,percent,passed,ok,3 new log rows
+2027-01-01 01:09,2026-12-31,Lighter,18,percent,passed,ok,3 new log rows
