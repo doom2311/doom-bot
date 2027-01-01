@@ -8,8 +8,8 @@ Average size of one coin's daily move (up or down), all coins, by UTC day:
 |---|---|---|
 | Mon | 3.04 % | 2.44 % |
 | Tue | 2.74 % | 2.39 % |
-| Wed | 3.09 % | 2.48 % |
-| Thu | 3.01 % | 3.16 % |
+| Wed | 3.09 % | 2.49 % |
+| Thu | 3.01 % | 3.13 % |
 | Fri | 3.16 % | 3.08 % |
 | Sat | 2.20 % | 1.98 % |
 | Sun | 2.45 % | 2.12 % |
