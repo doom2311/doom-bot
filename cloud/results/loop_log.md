@@ -1037,3 +1037,6 @@ One entry per research cycle (times in IST). History tests only, fake money. A N
 - Practice ledger: no new BTC trade (the live bot sat in cash through the drop). Pretend account $14.63; holding $15 of BTC since Dec 18 would now be $15.53.
 - champion/max_breakout $992.07 (NEAR). champion/tsmom_28_5 $998.49 (its 5-day rebalance spread it across 14 coins, small sizes). Challenger mb_ensemble_10_20_50 $992.45.
 - Nothing to change.
+
+## 2027-01-02 9:07 AM IST: check cycle (run health), no new rules
+- No new closed day since 7 AM; last runs (including the backup 2.2.1 dry run): 0 failed. Nothing to change.
