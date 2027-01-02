@@ -1,8 +1,8 @@
 # Doom Bot 2.2 practice ledger (pretend money, nothing real sent)
 
-- Prices to the **2026-12-31** close (BTC 49,360.4).
+- Prices to the **2027-01-01** close (BTC 47,347.8).
 - Pretend account: **$14.63** (started $15.00 on 2026-12-18).
-- Holding $15 of BTC since 2026-12-18 instead: $16.19.
+- Holding $15 of BTC since 2026-12-18 instead: $15.53.
 
 ## Pretend trades
 
